@@ -9,8 +9,8 @@ SRC=ROOT/'src'
 DIST=ROOT/'dist'
 DIST.mkdir(exist_ok=True)
 import base64, json, re
-B='data:image/jpeg;base64,'+base64.b64encode(open(ROOT/'assets/banner.jpg','rb').read()).decode()
-I='data:image/png;base64,'+base64.b64encode(open(ROOT/'assets/icon64.png','rb').read()).decode()
+B='data:image/jpeg;base64,'+base64.b64encode(open(ROOT/'assets/hero/hero-herbs-portrait.jpg','rb').read()).decode()
+I='data:image/png;base64,'+base64.b64encode(open(ROOT/'assets/brand/favicon.png','rb').read()).decode()
 css=open(SRC/'shared.css').read()
 parts=open(SRC/'partials.html').read()
 header=parts.split('<!--HEADER-->')[1].split('<!--FOOTER-->')[0]

@@ -6,13 +6,13 @@ window.KAPIVA_LAB = (function(){
   const range = (p,a,b,skip=[]) => { const o=[]; for(let i=a;i<=b;i++) if(!skip.includes(i)) o.push(`${p}-${i}`); return o; };
   const CATALOG = [
     {id:"mens-health", name:"Men's Health", products:[
-      {id:"CAP114", slug:"shilajit-gold-capsules", name:"Shilajit Gold Capsules", verified:true, tests:["Heavy metals","Microbiology"], batches:range("KSGC",130,142,[139])},
-      {id:"SHR20", slug:"himalayan-shilajit-resin", name:"Himalayan Shilajit Resin", sample:true, tests:["Heavy metals","Microbiology","Bioactives"], batches:range("KSHR",201,208)}
+      {id:"CAP114", img:"assets/products/CAP114-front.jpg", url:"https://www.kapiva.in/mens-health/shilajit-gold-capsules-60-caps/", slug:"shilajit-gold-capsules", name:"Shilajit Gold Capsules", verified:true, tests:["Heavy metals","Microbiology"], batches:range("KSGC",130,142,[139])},
+      {id:"SHR20", img:"assets/products/SHR20-front.jpg", url:"https://www.kapiva.in/mens-health/kapiva-himalayan-shilajit-resin-20g/", slug:"himalayan-shilajit-resin", name:"Himalayan Shilajit Resin", sample:true, tests:["Heavy metals","Microbiology","Bioactives"], batches:range("KSHR",201,208)}
     ]},
     {id:"sugar-management", name:"Sugar Management", products:[
-      {id:"DFJ", slug:"dia-free-juice", name:"Dia Free Juice", verified:true, tests:["Microbiology"], batches:["KDFJ-268"]},
-      {id:"KJJ", slug:"karela-jamun-juice", name:"Karela Jamun Juice", sample:true, tests:["Microbiology","Aflatoxins & pesticides"], batches:range("KKJJ",410,415)},
-      {id:"DFT", slug:"dia-free-tablets", name:"Dia Free Tablets", sample:true, tests:["Heavy metals","Microbiology"], batches:range("KDFT",88,92)}
+      {id:"DFJ", img:"assets/products/DFJ-front.jpg", url:"https://www.kapiva.in/kapiva-dia-free-juice-1-l/", slug:"dia-free-juice", name:"Dia Free Juice", verified:true, tests:["Microbiology"], batches:["KDFJ-268"]},
+      {id:"KJJ", img:"assets/products/KJJ-front.jpg", url:"https://www.kapiva.in/diabetes-care/kapiva-karela-jamun-juice-1-l/", slug:"karela-jamun-juice", name:"Karela Jamun Juice", sample:true, tests:["Microbiology","Aflatoxins & pesticides"], batches:range("KKJJ",410,415)},
+      {id:"DFT", img:"assets/products/DFT-front.jpg", url:"https://www.kapiva.in/blood-sugar-chronic-care/dia-free-capsules-helps-manage-sugar-levels/", slug:"dia-free-tablets", name:"Dia Free 2X Tablets", sample:true, tests:["Heavy metals","Microbiology"], batches:range("KDFT",88,92)}
     ]}
   ];
   // Placeholder test dates: KSGC-130 = 14 Apr 2026 (real); others spaced for layout.
@@ -21,7 +21,7 @@ window.KAPIVA_LAB = (function(){
   const files = [];
   CATALOG.forEach(c=>c.products.forEach(p=>p.batches.forEach((b,i)=>{
     const d = new Date(base); d.setDate(d.getDate() + i*11 + (p.sample?7:0));
-    files.push({batch:b, productId:p.id, product:p.name, categoryId:c.id, category:c.name, tests:p.tests, date:d, dateLabel:fmt(d), lab:LAB, sample:!!p.sample,
+    files.push({batch:b, productId:p.id, product:p.name, categoryId:c.id, category:c.name, tests:p.tests, date:d, dateLabel:fmt(d), lab:LAB, sample:!!p.sample, img:p.img, url:p.url,
       fileName:`${b} · ${p.tests.join(" & ")}.pdf`});
   })));
   files.sort((a,b)=>b.date-a.date);
