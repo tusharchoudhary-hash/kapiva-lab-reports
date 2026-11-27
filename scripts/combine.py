@@ -1,0 +1,95 @@
+"""Merges src/lookup.src.html + src/library.src.html into src/combined.src.html."""
+from pathlib import Path
+import builtins as _b
+def open(f,m='r',*a,**k):
+    if 'b' not in m: k.setdefault('encoding','utf-8')
+    return _b.open(f,m,*a,**k)
+ROOT=Path(__file__).resolve().parent.parent
+SRC=ROOT/'src'
+DIST=ROOT/'dist'
+DIST.mkdir(exist_ok=True)
+import re
+L=open(SRC/'lookup.src.html').read(); B=open(SRC/'library.src.html').read()
+def between(s,a,b,start=0):
+    i=s.index(a,start)+len(a); return s[i:s.index(b,i)]
+# CSS
+l_css=between(L,'{{SHARED_CSS}}','</style>')
+b_css=between(B,'{{SHARED_CSS}}','</style>')
+# scope lookup table styles
+l_css=l_css.replace('table{width:100%','.tbl-wrap table{width:100%').replace('\nth,td{','\n.tbl-wrap th,.tbl-wrap td{').replace('\nth{font','\n.tbl-wrap th{font').replace('\ntr:last-child td','\n.tbl-wrap tr:last-child td')
+# mains
+l_main=between(L,'{{HEADER}}','{{FOOTER}}').strip()
+b_main=between(B,'{{HEADER}}','{{FOOTER}}').strip()
+l_main=l_main.replace('<main class="wrap">','<main class="wrap" id="view-lookup">',1)
+b_main=b_main.replace('<main class="wrap">','<main class="wrap" id="view-library" hidden>',1)
+# move bulk bar inside library main
+bulk_start=b_main.index('<div class="bulk"'); bulk_end=b_main.index('</div>',b_main.index('Download .zip'))+6
+bulk=b_main[bulk_start:bulk_end]; b_main=b_main[:bulk_start]+b_main[bulk_end:]
+b_main=b_main.replace('</main>',bulk+'</main>',1)
+# links
+l_main=l_main.replace('href="lab-reports-library.html"','href="#/library"')
+b_main=b_main.replace('href="lab-reports.html"','href="#batch-lookup"')
+# scripts
+l_js=between(L,'<script>{{DATA_JS}}</script>\n<script>','</script>\n</body>')
+b_js=between(B,'<script>{{DATA_JS}}</script>\n<script>','</script>\n</body>')
+l_js=l_js.replace('`lab-reports-library.html#/${d.categoryId}/${d.productId}`','`#/library/${d.categoryId}/${d.productId}`')
+l_js=l_js.replace("const pb=$(\"#proto-btn\"), pp=$(\"#proto-panel\"); pb.onclick=()=>{ pp.hidden=!pp.hidden; pb.setAttribute(\"aria-expanded\",String(!pp.hidden)); };","window.kapivaLookup = code=>{ input.value=norm(code); const v=validate(); if(v) lookup(v); };")
+b_js=b_js.replace("const pb=$(\"#proto-btn\"), pp=$(\"#proto-panel\"); pb.onclick=()=>{ pp.hidden=!pp.hidden; pb.setAttribute(\"aria-expanded\",String(!pp.hidden)); };","")
+b_js=b_js.replace('const [,c,p] = location.hash','const [,lib,c,p] = location.hash')
+b_js=b_js.replace('`#/${cat}${prod?"/"+prod:""}` : "#/"','`#/library/${cat}${prod?"/"+prod:""}` : "#/library"')
+b_js=b_js.replace('href="#/"','href="#/library"').replace('`#/${','`#/library/${').replace('href="#/${','href="#/library/${')
+b_js=b_js.replace('lab-reports.html?batch=${encodeURIComponent(f.batch)}','#check/${encodeURIComponent(f.batch)}')
+b_js=b_js.replace('window.addEventListener("hashchange",()=>{ readHash(); render(); });','window.addEventListener("hashchange",()=>{ if(!location.hash.startsWith("#/library")) return; readHash(); render(); });')
+assert 'lab-reports' not in b_js and 'lab-reports-library' not in l_js
+router='''
+(function(){
+  const vL=document.getElementById("view-lookup"), vB=document.getElementById("view-library");
+  const segL=document.getElementById("seg-lookup"), segB=document.getElementById("seg-lib"), crumb=document.getElementById("crumb-tail");
+  let cur=null;
+  function route(){
+    const h=location.hash; const lib=h.startsWith("#/library");
+    const next = lib?"lib":"lookup";
+    vL.hidden=lib; vB.hidden=!lib;
+    segL.toggleAttribute("aria-current",!lib); segB.toggleAttribute("aria-current",lib);
+    if(!lib){ segL.setAttribute("aria-current","page"); } else { segB.setAttribute("aria-current","page"); }
+    crumb.innerHTML = lib ? '<a href="#batch-lookup">Lab Reports</a><span class="sep">/</span><span aria-current="page">All reports</span>' : '<span aria-current="page">Lab Reports</span>';
+    document.title = lib ? "All Lab Reports | Kapiva" : "Lab Reports by Batch Number | Kapiva";
+    if(h.startsWith("#check/")){ const code=decodeURIComponent(h.slice(7)); history.replaceState(null,"","#batch-lookup"); window.kapivaLookup(code); }
+    else if(next!==cur){
+      const id=h.slice(1); const el = !lib && id && document.getElementById(id);
+      if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:"auto"})); else window.scrollTo(0,0);
+    }
+    if(!lib) document.getElementById("bulk").classList.remove("show");
+    else if(window.kapivaLibRender) window.kapivaLibRender();
+    cur=next;
+  }
+  window.addEventListener("hashchange",route); route();
+  const pb=document.getElementById("proto-btn"), pp=document.getElementById("proto-panel"); pb.onclick=()=>{ pp.hidden=!pp.hidden; pb.setAttribute("aria-expanded",String(!pp.hidden)); };
+})();
+'''
+b_js=b_js.replace('  readHash(); render();\n','  window.kapivaLibRender=()=>{ readHash(); render(); };\n  readHash(); render();\n')
+proto='''<div class="proto">
+  <div class="proto-panel" id="proto-panel" hidden>
+    <h4>Prototype notes</h4>
+    <ul>
+      <li>Try: <b>KSGC-130</b> (results), <b>KDFJ-268</b> (single report), <b>KSGC-139</b> (not found), <b>ERR-1</b> (network error), <b>AB</b> (bad format).</li>
+      <li>Real data: KSGC-130 heavy metals (NAWaL, TC-17375), KDFJ-268 microbiology, and batch codes KSGC-130–142 (no 139) and KDFJ-268. Everything marked "sample" is placeholder, as are test dates except KSGC-130.</li>
+      <li>Downloads and .zip are disabled: the live KSGC-130 PDF also contains a Dia Free Juice (KDFJ-268) report.</li>
+      <li>Certification badges are original placeholders; drop official logo files in assets/certs/ to replace them.</li>
+      <li>Shilajit filed under Men's Health from its kapiva.in URL. Confirm folder taxonomy.</li>
+      <li>"100% batches tested" and pack illustrations need confirmation and real photos.</li>
+    </ul>
+  </div>
+  <button class="proto-btn" id="proto-btn" aria-expanded="false" aria-controls="proto-panel">Prototype notes</button>
+</div>'''
+l_main=re.sub(r'<div class="proto">.*?</div>\s*</div>\s*$','',l_main,flags=re.S) if '<div class="proto">' in l_main else l_main
+b_main=re.sub(r'<div class="proto">.*?</button>\s*</div>','',b_main,flags=re.S)
+head=L[:L.index('{{SHARED_CSS}}')]
+out=head+'{{SHARED_CSS}}'+l_css+'\n/* ===== Library view ===== */'+b_css+'''</style>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+{{HEADER}}
+'''+l_main+'\n'+b_main+'\n{{FOOTER}}\n'+proto+'\n<script>{{DATA_JS}}</script>\n<script>'+l_js+'</script>\n<script>'+b_js+'</script>\n<script>'+router+'</script>\n</body>\n</html>\n'
+open(SRC/'combined.src.html','w').write(out)
+print('proto in mains:', '<div class="proto">' in l_main, '<div class="proto">' in b_main)
