@@ -270,7 +270,10 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
 .bulk{visibility:hidden}
 .bulk.show{transform:translate(-50%,0);visibility:visible}
 .bulk b{white-space:nowrap}
-@media (max-width:639px){ .bulk #bulk-sub{display:none} .bulk{padding-left:var(--s-4)} }
+@media (max-width:639px){ .bulk #bulk-sub{display:none} .bulk{padding-left:var(--s-4);gap:var(--s-2)} .bulk>div{flex:1;min-width:0} .bulk b{white-space:normal;font:var(--t-body-sm);font-weight:700;line-height:1.25} .bulk .btn-primary{margin-left:0;padding-inline:14px} .bulk .btn-primary svg{display:none} }
+@media (max-width:767px){ .files .c-name{width:100%;max-width:0} .files td:last-child{white-space:nowrap;padding-left:0} }
+.selall{display:inline-flex;align-items:center;gap:8px;font:var(--t-body-sm);color:var(--ink-70);margin-bottom:var(--s-3);cursor:pointer}
+body:has(.bulk.show) .proto{display:none}
 .bulk b{font:var(--t-body);font-weight:700}
 .bulk span{font:var(--t-caption);color:var(--ink-70);display:block}
 .bulk .btn-primary{margin-left:auto;border-radius:var(--r-md)}
@@ -504,7 +507,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
   <div class="proto-panel" id="proto-panel" hidden>
     <h4>Prototype notes</h4>
     <ul>
-      <li>Try: <b>KSGC-130</b> (results), <b>KDFJ-268</b> (single report), <b>KSGC-139</b> (not found), <b>ERR-1</b> (network error), <b>AB</b> (bad format).</li>
+      <li>Try: <b>KSGC-130</b> (results), <b>KDFJ-268</b> (single report), <b>KSGC-139</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
       <li>Real data: KSGC-130 heavy metals (NAWaL, TC-17375), KDFJ-268 microbiology, and batch codes KSGC-130–142 (no 139) and KDFJ-268. Everything marked "sample" is placeholder, as are test dates except KSGC-130.</li>
       <li>Downloads and .zip are disabled: the live KSGC-130 PDF also contains a Dia Free Juice (KDFJ-268) report.</li>
       <li>Certification badges are original placeholders; drop official logo files in assets/certs/ to replace them.</li>
@@ -550,7 +553,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
   const form=$("#lookup-form"), input=$("#batch"), field=$("#batch-field"), hint=$("#batch-hint"), btn=$("#submit-btn"), errorSlot=$("#error-slot"), skel=$("#skeleton"), results=$("#results");
   const DEFAULT_HINT = hint.innerHTML, FORMAT=/^[A-Z]{2,6}-?\d{2,6}$/;
   let last="";
-  const norm = v => v.trim().toUpperCase().replace(/\s+/g,"");
+  const norm = v => v.trim().toUpperCase().replace(/\s+/g,"").replace(/^([A-Z]{2,6})-?(\d{2,6})$/,"$1-$2");
   function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.add("error");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
   function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View reports'; }
   function validate(){ const v=norm(input.value); input.value=v;
@@ -565,7 +568,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
     const st=setTimeout(()=>skel.hidden=false,300);
     try{
       const d=await api(code);
-      if(!d){ setErr(`We couldn't find batch <b>${esc(code)}</b>. Check the code on your pack. <a href="#find-batch">How to find it</a>`); input.focus(); return; }
+      if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`We couldn't find batch <b>${esc(code)}</b>. Check the code on your pack. <a href="#find-batch">How to find it</a>`); input.focus(); return; }
+      clearTimeout(st); skel.hidden=true;
       render(d);
       try{ const u=new URL(location.href); u.searchParams.set("batch",code); history.replaceState(null,"",u);}catch(e){}
     }catch(e){
@@ -625,7 +629,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
     jar:{cap:"Illustration: side label of a jar",s1:"Check the side or base of the jar",s1d:"Look near the barcode, or on the base.",svg:`<svg viewBox="0 0 200 240" width="200" height="240" role="img" aria-label="Jar label, batch number highlighted"><rect x="36" y="30" width="128" height="30" rx="8" fill="#2A3300"/><rect x="30" y="60" width="140" height="160" rx="20" fill="#506000"/><rect x="42" y="84" width="116" height="112" rx="10" fill="#FDFCF9"/><rect x="52" y="96" width="60" height="6" rx="3" fill="#CDD4B3"/><rect x="52" y="108" width="80" height="6" rx="3" fill="#CDD4B3"/>${label(48,128,104,54)}<text x="58" y="146" font-family="Jost" font-size="9" fill="#1E1E1E" font-weight="700">B.No.: KSHR-201</text><text x="58" y="160" font-family="Jost" font-size="8" fill="#1E1E1E">Mfg: 05/2026</text><text x="58" y="172" font-family="Jost" font-size="8" fill="#1E1E1E">Exp: 04/2029</text></svg>`},
     box:{cap:"Illustration: side flap of the outer box",s1:"Check the side or bottom flap",s1d:"The batch is printed or stamped on a carton flap.",svg:`<svg viewBox="0 0 200 240" width="200" height="240" role="img" aria-label="Box flap, batch number highlighted"><path d="M40 60 100 30 160 60 160 200 100 230 40 200Z" fill="#506000"/><path d="M100 90 160 60 160 200 100 230Z" fill="#3D4A00"/><path d="M40 60 100 90 160 60 100 30Z" fill="#909A5D"/><g transform="translate(48,104) skewY(26)">${label(0,0,46,58)}<text x="6" y="16" font-family="Jost" font-size="7" fill="#1E1E1E" font-weight="700">B.No.</text><text x="6" y="28" font-family="Jost" font-size="7" fill="#1E1E1E">KDFT-90</text><text x="6" y="40" font-family="Jost" font-size="6" fill="#1E1E1E">Exp 03/29</text></g></svg>`}
   };
-  const tabs=document.querySelectorAll('[role="tab"]');
+  const tabs=document.querySelectorAll('[role="tab"][data-pack]');
   function show(k){ const p=PACKS[k]; $("#pack-art").innerHTML=p.svg; $("#pack-cap").textContent=p.cap; $("#step1").textContent=p.s1; $("#step1d").textContent=p.s1d; tabs.forEach(t=>t.setAttribute("aria-selected",String(t.dataset.pack===k))); }
   tabs.forEach((t,i)=>{ t.onclick=()=>show(t.dataset.pack); t.onkeydown=e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n=tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length]; n.focus(); show(n.dataset.pack);} }; });
   show("bottle");
@@ -659,7 +663,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
 
   /* Routing via hash: #/cat/prod */
   function readHash(){ const [,lib,c,p] = location.hash.replace(/^#/,"").split("/"); state.cat = catById[c]?c:null; state.prod = state.cat && prodById[p] && prodById[p].catId===c ? p : null; }
-  function go(cat,prod){ const h = cat ? `#/library/${cat}${prod?"/"+prod:""}` : "#/library"; if(location.hash!==h) location.hash=h; else render(); }
+  function go(cat,prod){ clearQ(); const h = cat ? `#/library/${cat}${prod?"/"+prod:""}` : "#/library"; if(location.hash!==h) location.hash=h; else render(); }
   window.addEventListener("hashchange",()=>{ if(!location.hash.startsWith("#/library")) return; readHash(); render(); });
 
   /* Chips */
@@ -699,13 +703,13 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
   function folderCard(href,name,sub){ return `<a class="folder" href="${href}"><span class="fi">${ICON.folder}</span><span><b>${esc(name)}</b><span>${sub}</span></span><span class="go">${ICON.chev}</span></a>`; }
 
   function fileRows(list, showPath){
-    if(state.view==="grid") return `<div class="fgrid">${list.map(f=>`
+    const all = list.length && list.every(f=>state.sel.has(f.batch));
+    if(state.view==="grid") return `<label class="selall"><input type="checkbox" id="sel-all" ${all?"checked":""}> Select all (${list.length})</label><div class="fgrid">${list.map(f=>`
       <div class="fcard ${state.sel.has(f.batch)?"sel":""}">
         <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div><b>${esc(f.batch)}</b><br><small>${esc(showPath?f.product:f.tests.join(" · "))}</small></div>
         <div class="acts"><small>${esc(f.dateLabel)}${f.sample?' · <span class="sample">sample</span>':""}</small><span><a class="btn-icon" href="#check/${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} results">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
       </div>`).join("")}</div>`;
-    const all = list.length && list.every(f=>state.sel.has(f.batch));
     return `<table class="files"><thead><tr>
         <th class="c-check"><input type="checkbox" id="sel-all" ${all?"checked":""} aria-label="Select all"></th>
         <th>Name</th><th class="col-hide">Tests</th><th class="col-hide">Tested on</th><th class="col-hide">Lab</th><th><span class="sr-only">Actions</span></th></tr></thead>
@@ -767,6 +771,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
   /* Search, sort, view */
   let tmr; $("#q").addEventListener("input",e=>{ clearTimeout(tmr); tmr=setTimeout(()=>{ state.q=e.target.value.trim(); $("#clear-q").hidden=!state.q; render(); },150); });
   $("#clear-q").onclick=()=>{ $("#q").value=""; state.q=""; $("#clear-q").hidden=true; render(); $("#q").focus(); };
+  function clearQ(){ if(!state.q) return; state.q=""; $("#q").value=""; $("#clear-q").hidden=true; }
+  ["#tree","#path"].forEach(s=>$(s).addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(!a||!state.q) return; clearQ(); if(a.getAttribute("href")===location.hash){ e.preventDefault(); render(); } }));
   $("#sort").onchange=e=>{ state.sort=e.target.value; render(); };
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ state.view=b.dataset.view; document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-selected",String(x===b))); render(); });
 

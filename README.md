@@ -12,7 +12,7 @@ Two views in one page:
 
 Open `index.html` in a browser. No server or install is needed.
 
-Test batches: `KSGC-130` (results), `KDFJ-268` (single report), `KSGC-139` (not found), `ERR-1` (network error), `AB` (bad format).
+Test batches: `KSGC-130` (results), `KDFJ-268` (single report), `KSGC-139` (not found), `ERR-10` (network error), `AB` (bad format).
 
 ## Structure
 
