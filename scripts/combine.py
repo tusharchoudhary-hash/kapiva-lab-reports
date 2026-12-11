@@ -72,9 +72,9 @@ proto='''<div class="proto">
   <div class="proto-panel" id="proto-panel" hidden>
     <h4>Prototype notes</h4>
     <ul>
-      <li>Try: <b>KSGC-130</b> (results), <b>KDFJ-268</b> (single report), <b>KSGC-139</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
-      <li>Real data: KSGC-130 heavy metals (NAWaL, TC-17375), KDFJ-268 microbiology, and batch codes KSGC-130–142 (no 139) and KDFJ-268. Everything marked "sample" is placeholder, as are test dates except KSGC-130.</li>
-      <li>Downloads and .zip are disabled: the live KSGC-130 PDF also contains a Dia Free Juice (KDFJ-268) report.</li>
+      <li>Live data from Kapiva's lab-reports API (read-only) for Shilajit Gold Capsules, Shilajit Gold Resin, Dia Free Juice and Karela Jamun Juice. Dia Free 2X Tablets is sample data.</li>
+      <li>Try: <b>KSGC-130</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b> (real PDFs), <b>KSGC-139</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
+      <li>PDF download and "View original report" open the real lab PDF. Parameter tables and test dates are still placeholders. Bulk .zip needs a backend endpoint.</li>
       <li>Certification badges are original placeholders; drop official logo files in assets/certs/ to replace them.</li>
       <li>Shilajit filed under Men's Health from its kapiva.in URL. Confirm folder taxonomy.</li>
       <li>"100% batches tested" and pack illustrations need confirmation and real photos.</li>

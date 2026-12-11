@@ -345,9 +345,10 @@ td.good{color:var(--success);font-weight:600}
   <div class="proto-panel" id="proto-panel" hidden>
     <h4>Prototype notes</h4>
     <ul>
-      <li>Try: <b>KSGC-130</b> (results), <b>KDFJ-268</b> (single report), <b>KSGC-139</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
+      <li>Live data from Kapiva's lab-reports API for Shilajit Gold Capsules, Shilajit Gold Resin, Dia Free Juice and Karela Jamun Juice. Dia Free 2X Tablets is sample data.</li>
+      <li>Try: <b>KSGC-130</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b> (real PDFs), <b>KSGC-139</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
       <li>Only KSGC-130 heavy-metal values are real (NAWaL, TC-17375). Everything marked "sample" is placeholder.</li>
-      <li>Downloads disabled: the live KSGC-130 PDF also contains a Dia Free Juice (KDFJ-268) report.</li>
+      <li>PDF download and "View original report" open the real lab PDF. Parameter tables and test dates are still placeholders.</li>
       <li>"100% batches tested", certification marks and pack illustrations need confirmation and real assets.</li>
     </ul>
   </div>
@@ -384,13 +385,13 @@ td.good{color:var(--success);font-weight:600}
       return {id:t.replace(/\W+/g,"-").toLowerCase(), title:t, tests:tp.tests, method:tp.method, rows, real, ulr: f.batch==="KSGC-130"&&real ? "TC1737526000001029F" : "—"};
     })};
   }
-  async function api(code){ if(code.startsWith("ERR")) throw new Error("net"); await window.KAPIVA_LAB.ready; const f=byBatch[code]; return f?buildBatch(f):null; }
+  async function api(code){ if(code.startsWith("ERR")) throw new Error("net"); await window.KAPIVA_LAB.ready; const f=window.KAPIVA_LAB.findBatch(code); return f?buildBatch(f):null; }
 
   /* Elements */
   const form=$("#lookup-form"), input=$("#batch"), field=$("#batch-field"), hint=$("#batch-hint"), btn=$("#submit-btn"), errorSlot=$("#error-slot"), skel=$("#skeleton"), results=$("#results");
-  const DEFAULT_HINT = hint.innerHTML, FORMAT=/^[A-Z]{2,6}-?\d{2,6}$/;
+  const DEFAULT_HINT = hint.innerHTML, FORMAT=/^(?=.*[A-Z])(?=.*\d)[A-Z0-9-]{4,20}$/;
   let last="";
-  const norm = v => v.trim().toUpperCase().replace(/\s+/g,"").replace(/^([A-Z]{2,6})-?(\d{2,6})$/,"$1-$2");
+  const norm = v => v.trim().toUpperCase().replace(/\s+/g,"");
   function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.add("error");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
   function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View reports'; }
   function validate(){ const v=norm(input.value); input.value=v;
