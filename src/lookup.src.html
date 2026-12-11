@@ -345,8 +345,8 @@ td.good{color:var(--success);font-weight:600}
   <div class="proto-panel" id="proto-panel" hidden>
     <h4>Prototype notes</h4>
     <ul>
-      <li>Live data from Kapiva's lab-reports API for Shilajit Gold Capsules, Shilajit Gold Resin, Dia Free Juice and Karela Jamun Juice. Dia Free 2X Tablets is sample data.</li>
-      <li>Try: <b>KSGC-130</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b> (real PDFs), <b>KSGC-139</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
+      <li>Real data: a snapshot of Kapiva's public lab-reports API for every SKU in D2C skus.xlsx: 38 SKUs with reports, 1,223 batch PDFs. Categories are kapiva.in's concern categories, matched by SKU name.</li>
+      <li>Try: <b>KSGC-130</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b> (real PDFs), <b>KSGC-999</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
       <li>Only KSGC-130 heavy-metal values are real (NAWaL, TC-17375). Everything marked "sample" is placeholder.</li>
       <li>PDF download and "View original report" open the real lab PDF. Parameter tables and test dates are still placeholders.</li>
       <li>"100% batches tested", certification marks and pack illustrations need confirmation and real assets.</li>
@@ -373,6 +373,7 @@ td.good{color:var(--success);font-weight:600}
     "Heavy metals":{tests:"Lead, Arsenic, Cadmium, Mercury",method:"AOAC 22nd Ed.",rows:[["Lead (Pb)","—","NMT 10.0","mg/kg"],["Arsenic (As)","—","NMT 3.0","mg/kg"],["Cadmium (Cd)","—","NMT 0.3","mg/kg"],["Mercury (Hg)","—","NMT 1.0","mg/kg"]]},
     "Microbiology":{tests:"Plate count, Yeast & mould, Pathogens",method:"USP 47",rows:[["Total plate count","—","NMT 10,000","cfu/g"],["Yeast & mould","—","NMT 1,000","cfu/g"],["E. coli","—","Absent","/g"],["Salmonella","—","Absent","/25g"]]},
     "Aflatoxins & pesticides":{tests:"Aflatoxin B1, Total aflatoxins, Residues",method:"—",rows:[["Aflatoxin B1","—","—","µg/kg"],["Total aflatoxins","—","—","µg/kg"],["Pesticide residues","—","—","mg/kg"]]},
+    "Lab report":{tests:"Full lab results (PDF)",method:"See PDF",rows:[]},
     "Bioactives":{tests:"Active compound content",method:"—",rows:[["Fulvic acid","—","—","%"]]}
   };
   const REAL_MICRO_KDFJ = [["Total plate count","420","NMT 10,000","cfu/ml"],["Yeast & mould","<1","NMT 1,000","cfu/ml"],["Salmonella","Absent","Absent","—"],["E. coli","Absent","Absent","—"],["S. aureus","Absent","Absent","—"]];
@@ -433,8 +434,8 @@ td.good{color:var(--success);font-weight:600}
       </div>
       <div class="report-body" id="rb-${r.id}" role="region" aria-labelledby="rh-${r.id}" ${open?"":"hidden"}>
         ${r.real?'<div class="pass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>All parameters within limits</div>':""}
-        <div class="tbl-wrap"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Result</th><th scope="col">Limit</th><th scope="col">Unit</th></tr></thead>
-        <tbody>${r.rows.map(x=>`<tr><td>${esc(x[0])}</td><td class="${r.real?"good":""}">${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join("")}</tbody></table></div>
+        ${r.rows.length?`<div class="tbl-wrap"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Result</th><th scope="col">Limit</th><th scope="col">Unit</th></tr></thead>
+        <tbody>${r.rows.map(x=>`<tr><td>${esc(x[0])}</td><td class="${r.real?"good":""}">${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join("")}</tbody></table></div>`:`<p class="t-caption">Full results are in the lab PDF. Use “View original report” or PDF to open it.</p>`}
         <div class="report-foot"><span class="t-caption">Method: ${esc(r.method)} · ULR: ${esc(r.ulr)}</span>
           <button class="btn btn-ghost btn-sm" type="button" data-preview aria-expanded="false" aria-controls="pv-${r.id}">View original report</button></div>
         <div class="preview" id="pv-${r.id}" hidden>${d.pdf?`<iframe src="${esc(encodeURI(d.pdf))}" title="Lab report ${esc(d.batch)}" loading="lazy" style="width:100%;height:70vh;border:0"></iframe>`:"The lab-issued PDF opens here in an embedded viewer."}</div>

@@ -12,9 +12,9 @@ Two views in one page:
 
 Open `index.html` in a browser. No server or install is needed.
 
-Live data: batches and PDFs load read-only from `https://dashboard.kapiva.tech/kapiva/lab-reports?productId=<UC code>` (the public endpoint kapivalife.com uses) for CAP114, MIS033, JUI122 and JUI119 (UC codes from "D2C skus.xlsx"). Dia Free 2X Tablets (CAP128) has no reports yet and stays sample data. If the API fails, sample data is shown.
+Real data: `src/catalog.js` is a snapshot of Kapiva's public lab-reports API (`https://dashboard.kapiva.tech/kapiva/lab-reports?productId=<UC code>`, read-only, the endpoint kapivalife.com uses) for every SKU in "D2C skus.xlsx": 38 of 135 SKUs have reports, 1,223 batch PDFs in all. SKUs are grouped into kapiva.in's concern categories by keywords in their names. To refresh, fetch the API for each UC code into a JSON file and run `python scripts/build_catalog.py <file>`, then rebuild.
 
-Test batches: `KSGC-130`, `KSGR-107`, `DF260301`, `VHKP26KJ008` (real PDFs), `KSGC-139` (not found), `ERR-10` (network error), `AB` (bad format).
+Test batches: `KSGC-130`, `KSGR-107`, `DF260301`, `VHKP26KJ008` (real PDFs), `KSGC-999` (not found), `ERR-10` (network error), `AB` (bad format).
 
 ## Structure
 
