@@ -19,12 +19,34 @@ window.KAPIVA_LAB = (function(){
   const base = new Date(2026,3,14);
   const fmt = d => d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
   const files = [];
-  CATALOG.forEach(c=>c.products.forEach(p=>p.batches.forEach((b,i)=>{
+  const makeFile = (c,p,b,i) => {
     const d = new Date(base); d.setDate(d.getDate() + i*11 + (p.sample?7:0));
-    files.push({batch:b, productId:p.id, product:p.name, categoryId:c.id, category:c.name, tests:p.tests, date:d, dateLabel:fmt(d), lab:LAB, sample:!!p.sample, img:p.img, url:p.url,
-      fileName:`${b} · ${p.tests.join(" & ")}.pdf`});
-  })));
-  files.sort((a,b)=>b.date-a.date);
-  const byBatch = Object.fromEntries(files.map(f=>[f.batch,f]));
-  return {LAB, CATALOG, files, byBatch, fmt};
+    return {batch:b, productId:p.id, product:p.name, categoryId:c.id, category:c.name, tests:p.tests, date:d, dateLabel:fmt(d), lab:LAB, sample:!!p.sample, img:p.img, url:p.url,
+      fileName:`${b} · ${p.tests.join(" & ")}.pdf`};
+  };
+  CATALOG.forEach(c=>c.products.forEach(p=>p.batches.forEach((b,i)=>files.push(makeFile(c,p,b,i)))));
+  const byBatch = {};
+  const reindex = () => { files.sort((a,b)=>b.date-a.date); Object.keys(byBatch).forEach(k=>delete byBatch[k]); files.forEach(f=>byBatch[f.batch]=f); };
+  reindex();
+
+  /* ---------- Live data: Kapiva's public lab-reports API (read-only, same one kapivalife.com uses) ----------
+     Only products whose real backend productId is confirmed are fetched; the rest stay sample data.
+     If the API is unreachable, the sample data above is kept so the demo still works. */
+  const API = "https://dashboard.kapiva.tech/kapiva/lab-reports";
+  const LIVE_IDS = ["CAP114"];
+  const getJson = (url, ms=8000) => { const ac = new AbortController(); const t = setTimeout(()=>ac.abort(), ms);
+    return fetch(url, {signal:ac.signal}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).finally(()=>clearTimeout(t)); };
+  const ready = Promise.all(LIVE_IDS.map(id => getJson(`${API}?productId=${encodeURIComponent(id)}`).then(j=>[id, j.data.batches || []])))
+    .then(rows => {
+      rows.forEach(([id, batches]) => {
+        const c = CATALOG.find(c=>c.products.some(p=>p.id===id)); const p = c.products.find(p=>p.id===id);
+        for (let i=files.length-1; i>=0; i--) if (files[i].productId===id) files.splice(i,1);
+        p.batches = batches.map(b=>b.batchNumber); p.live = true; delete p.sample;
+        batches.forEach((b,i)=>{ const f = makeFile(c,p,b.batchNumber,i); f.pdf = b.reportLink; f.live = true; files.push(f); });
+      });
+      reindex(); return true;
+    })
+    .catch(e => { console.warn("Lab reports API unavailable, showing sample data", e); return false; });
+
+  return {LAB, CATALOG, files, byBatch, fmt, ready};
 })();

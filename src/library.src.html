@@ -214,7 +214,7 @@ body:has(.bulk.show) .proto{display:none}
 <script>{{DATA_JS}}</script>
 <script>
 (function(){
-  const {CATALOG, files} = window.KAPIVA_LAB;
+  const {CATALOG, files, byBatch} = window.KAPIVA_LAB;
   const $ = s=>document.querySelector(s);
   const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const toast = m=>{ const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); };
@@ -233,7 +233,8 @@ body:has(.bulk.show) .proto{display:none}
   const latest = list => list.reduce((m,f)=>f.date>m?f.date:m, new Date(0));
 
   /* Stats */
-  $("#stats").innerHTML = [[Object.keys(prodById).length,"products"],[files.length,"batches"],[files.reduce((n,f)=>n+f.tests.length,0),"test reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  const renderStats = ()=>{ $("#stats").innerHTML = [[Object.keys(prodById).length,"products"],[files.length,"batches"],[files.reduce((n,f)=>n+f.tests.length,0),"test reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
+  renderStats();
 
   /* Routing via hash: #/cat/prod */
   function readHash(){ const [,c,p] = location.hash.replace(/^#/,"").split("/"); state.cat = catById[c]?c:null; state.prod = state.cat && prodById[p] && prodById[p].catId===c ? p : null; }
@@ -338,7 +339,7 @@ body:has(.bulk.show) .proto{display:none}
     if(e.target.id==="sel-all"){ visible.forEach(f=>e.target.checked?state.sel.add(f.batch):state.sel.delete(f.batch)); render(); return; }
     const b=e.target.dataset.sel; if(b){ e.target.checked?state.sel.add(b):state.sel.delete(b); render(); }
   });
-  $("#pane").addEventListener("click",e=>{ const d=e.target.closest("[data-dl]"); if(d) toast(`Download of ${d.dataset.dl} disabled in prototype`); });
+  $("#pane").addEventListener("click",e=>{ const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
   $("#bulk-clear").onclick=()=>{ state.sel.clear(); render(); };
   $("#bulk-dl").onclick=()=>toast(`Zip of ${state.sel.size} reports disabled in prototype`);
 
@@ -353,6 +354,7 @@ body:has(.bulk.show) .proto{display:none}
   const pb=$("#proto-btn"), pp=$("#proto-panel"); pb.onclick=()=>{ pp.hidden=!pp.hidden; pb.setAttribute("aria-expanded",String(!pp.hidden)); };
 
   readHash(); render();
+  window.KAPIVA_LAB.ready.then(()=>{ renderStats(); render(); });
 })();
 </script>
 </body>

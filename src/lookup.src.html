@@ -384,7 +384,7 @@ td.good{color:var(--success);font-weight:600}
       return {id:t.replace(/\W+/g,"-").toLowerCase(), title:t, tests:tp.tests, method:tp.method, rows, real, ulr: f.batch==="KSGC-130"&&real ? "TC1737526000001029F" : "—"};
     })};
   }
-  function api(code){ return new Promise((res,rej)=>setTimeout(()=>{ if(code.startsWith("ERR")) return rej(new Error("net")); const f=byBatch[code]; res(f?buildBatch(f):null); },900)); }
+  async function api(code){ if(code.startsWith("ERR")) throw new Error("net"); await window.KAPIVA_LAB.ready; const f=byBatch[code]; return f?buildBatch(f):null; }
 
   /* Elements */
   const form=$("#lookup-form"), input=$("#batch"), field=$("#batch-field"), hint=$("#batch-hint"), btn=$("#submit-btn"), errorSlot=$("#error-slot"), skel=$("#skeleton"), results=$("#results");
@@ -428,7 +428,7 @@ td.good{color:var(--success);font-weight:600}
           <span><span class="report-title">${esc(r.title)}${r.real?"":' <span class="t-caption">(sample)</span>'}</span><span class="report-meta">${esc(r.tests)}</span></span>
           <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <a class="btn btn-ghost btn-sm report-dl" href="#" data-dl aria-label="Download ${esc(r.title)} report PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">PDF</span></a>
+        <a class="btn btn-ghost btn-sm report-dl" href="${d.pdf?esc(encodeURI(d.pdf)):"#"}" ${d.pdf?'target="_blank" rel="noopener"':""} data-dl aria-label="Download ${esc(r.title)} report PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">PDF</span></a>
       </div>
       <div class="report-body" id="rb-${r.id}" role="region" aria-labelledby="rh-${r.id}" ${open?"":"hidden"}>
         ${r.real?'<div class="pass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>All parameters within limits</div>':""}
@@ -436,7 +436,7 @@ td.good{color:var(--success);font-weight:600}
         <tbody>${r.rows.map(x=>`<tr><td>${esc(x[0])}</td><td class="${r.real?"good":""}">${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join("")}</tbody></table></div>
         <div class="report-foot"><span class="t-caption">Method: ${esc(r.method)} · ULR: ${esc(r.ulr)}</span>
           <button class="btn btn-ghost btn-sm" type="button" data-preview aria-expanded="false" aria-controls="pv-${r.id}">View original report</button></div>
-        <div class="preview" id="pv-${r.id}" hidden>The lab-issued PDF opens here in an embedded viewer.</div>
+        <div class="preview" id="pv-${r.id}" hidden>${d.pdf?`<iframe src="${esc(encodeURI(d.pdf))}" title="Lab report ${esc(d.batch)}" loading="lazy" style="width:100%;height:70vh;border:0"></iframe>`:"The lab-issued PDF opens here in an embedded viewer."}</div>
       </div></li>`; }).join("");
     $("#all-batches").href = `lab-reports-library.html#/${d.categoryId}/${d.productId}`;
     results.hidden=false; $("#results-h").focus({preventScroll:true}); results.scrollIntoView({behavior:"smooth",block:"start"});
@@ -445,7 +445,7 @@ td.good{color:var(--success);font-weight:600}
   $("#reports").addEventListener("click",e=>{
     const t=e.target.closest(".report-toggle"); if(t){ const o=t.getAttribute("aria-expanded")==="true"; t.setAttribute("aria-expanded",String(!o)); document.getElementById(t.getAttribute("aria-controls")).hidden=o; return; }
     const p=e.target.closest("[data-preview]"); if(p){ const o=p.getAttribute("aria-expanded")==="true"; p.setAttribute("aria-expanded",String(!o)); document.getElementById(p.getAttribute("aria-controls")).hidden=o; p.textContent=o?"View original report":"Hide original report"; return; }
-    if(e.target.closest("[data-dl]")){ e.preventDefault(); toast("Download disabled in prototype"); }
+    const dl=e.target.closest("[data-dl]"); if(dl && dl.getAttribute("href")==="#"){ e.preventDefault(); toast("Sample report: no PDF yet"); }
   });
   form.addEventListener("submit",e=>{ e.preventDefault(); const v=validate(); if(v) lookup(v); else input.focus(); });
   $("#reset-btn").onclick=()=>{ results.hidden=true; input.value=""; setErr(null); errorSlot.innerHTML=""; try{const u=new URL(location.href);u.searchParams.delete("batch");history.replaceState(null,"",u);}catch(e){} $("#batch-lookup").scrollIntoView({behavior:"smooth"}); input.focus({preventScroll:true}); };
