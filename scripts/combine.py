@@ -72,12 +72,10 @@ proto='''<div class="proto">
   <div class="proto-panel" id="proto-panel" hidden>
     <h4>Prototype notes</h4>
     <ul>
-      <li>Real data: a snapshot of Kapiva's public lab-reports API for every SKU in D2C skus.xlsx: 38 SKUs with reports, 1,223 batch PDFs. Categories are kapiva.in's concern categories, matched by SKU name.</li>
-      <li>Try: <b>KSGC-130</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b> (real PDFs), <b>KSGC-999</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
-      <li>PDF download and "View original report" open the real lab PDF. Parameter tables and test dates are still placeholders. Bulk .zip needs a backend endpoint.</li>
-      <li>Certification badges are original placeholders; drop official logo files in assets/certs/ to replace them.</li>
-      <li>Shilajit filed under Men's Health from its kapiva.in URL. Confirm folder taxonomy.</li>
-      <li>"100% batches tested" and pack illustrations need confirmation and real photos.</li>
+      <li>Real data: a snapshot of Kapiva's public lab-reports API for every SKU in D2C skus.xlsx: 38 SKUs, 1,223 batch PDFs. Categories are kapiva.in's concern categories, matched by SKU name.</li>
+      <li>The page shows only product, batch and category. Results, tests, dates and lab details live in the PDF only: a review of 50 sample PDFs found they vary by batch.</li>
+      <li>Try: <b>KAGC-138</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b>, <b>KSGC-999</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
+      <li>Certification marks need confirmation and usage rights. Bulk .zip download needs a backend endpoint.</li>
     </ul>
   </div>
   <button class="proto-btn" id="proto-btn" aria-expanded="false" aria-controls="proto-panel">Prototype notes</button>

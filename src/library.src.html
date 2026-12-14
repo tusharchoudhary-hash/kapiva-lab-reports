@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Lab Reports | Kapiva</title>
-<meta name="description" content="Browse and download NABL-accredited lab reports for every Kapiva product and batch.">
+<meta name="description" content="Browse and download batch-wise lab reports for Kapiva products.">
 <link rel="canonical" href="https://www.kapiva.in/lab-reports/all/">
 <link rel="icon" href="{{ICON}}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,8 +143,8 @@ body:has(.bulk.show) .proto{display:none}
 <main class="wrap">
   <section class="lib-hero" aria-labelledby="lib-h">
     <span class="t-overline">Lab reports library</span>
-    <h1 class="t-display" id="lib-h">Every batch. Every report.</h1>
-    <p>Browse and download NABL-accredited lab reports for all Kapiva products, organised like a folder.</p>
+    <h1 class="t-display" id="lib-h">All lab reports, by product.</h1>
+    <p>Browse and download the lab report for each batch, organised like a folder. Each report is the original PDF, as issued.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -152,14 +152,14 @@ body:has(.bulk.show) .proto{display:none}
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <label class="sr-only" for="q">Search reports</label>
-      <input id="q" type="search" placeholder="Search product or batch, e.g. KSGC-130" autocomplete="off">
+      <input id="q" type="search" placeholder="Search product or batch, e.g. KAGC-138" autocomplete="off">
       <button class="btn-icon clear" id="clear-q" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="tool-row">
       <div class="chips" id="cat-chips" role="group" aria-label="Filter by category"></div>
       <span class="spacer"></span>
       <label class="sr-only" for="sort">Sort</label>
-      <select class="sort" id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Batch A–Z</option></select>
+      <select class="sort" id="sort"><option value="za">Batch Z–A</option><option value="az">Batch A–Z</option></select>
       <div class="seg view" role="tablist" aria-label="View">
         <button role="tab" aria-selected="true" data-view="list" aria-label="List view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
         <button role="tab" aria-selected="false" data-view="grid" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
@@ -201,11 +201,9 @@ body:has(.bulk.show) .proto{display:none}
   <div class="proto-panel" id="proto-panel" hidden>
     <h4>Prototype notes</h4>
     <ul>
-      <li>Real data: a snapshot of Kapiva's public lab-reports API for every SKU in D2C skus.xlsx: 38 SKUs with reports, 1,223 batch PDFs. Categories are kapiva.in's concern categories, matched by SKU name. Dates are placeholders: the API has none.</li>
-      <li>Test dates are placeholders except KSGC-130 (14 Apr 2026).</li>
-      <li>Category for Shilajit taken from its kapiva.in URL (/mens-health/). Confirm the folder taxonomy.</li>
-      <li>Download and .zip are disabled; backend needs a bulk-zip endpoint and per-batch PDFs (one PDF currently mixes two products).</li>
-      <li>URL hash keeps the folder (e.g. #/mens-health/CAP114) so links can be shared.</li>
+      <li>Real data: a snapshot of Kapiva's public lab-reports API (38 SKUs, 1,223 batch PDFs), grouped into kapiva.in's concern categories by SKU name.</li>
+      <li>Only product, batch and product code are shown. Tests, results, dates and lab details are in each PDF.</li>
+      <li>Bulk .zip download needs a backend endpoint.</li>
     </ul>
   </div>
   <button class="proto-btn" id="proto-btn" aria-expanded="false" aria-controls="proto-panel">Prototype notes</button>
@@ -226,14 +224,14 @@ body:has(.bulk.show) .proto{display:none}
     dl:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     eye:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
-  const state = {cat:null, prod:null, q:"", sort:"new", view:"list", sel:new Set()};
+  const state = {cat:null, prod:null, q:"", sort:"za", view:"list", sel:new Set()};
   const catById = Object.fromEntries(CATALOG.map(c=>[c.id,c]));
   const prodById = {}; CATALOG.forEach(c=>c.products.forEach(p=>prodById[p.id]={...p,catId:c.id,catName:c.name}));
   const countFor = (cat,prod)=>files.filter(f=>(!cat||f.categoryId===cat)&&(!prod||f.productId===prod)).length;
   const latest = list => list.reduce((m,f)=>f.date>m?f.date:m, new Date(0));
 
   /* Stats */
-  const renderStats = ()=>{ $("#stats").innerHTML = [[Object.keys(prodById).length,"products"],[files.length,"batches"],[files.reduce((n,f)=>n+f.tests.length,0),"test reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
+  const renderStats = ()=>{ $("#stats").innerHTML = [[CATALOG.length,"categories"],[Object.keys(prodById).length,"products"],[files.length.toLocaleString("en-IN"),"batch reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
   renderStats();
 
   /* Routing via hash: #/cat/prod */
@@ -269,8 +267,7 @@ body:has(.bulk.show) .proto{display:none}
 
   function sorted(list){
     const l=list.slice();
-    if(state.sort==="new") l.sort((a,b)=>b.date-a.date);
-    if(state.sort==="old") l.sort((a,b)=>a.date-b.date);
+    if(state.sort==="za") l.sort((a,b)=>b.batch.localeCompare(a.batch,undefined,{numeric:true}));
     if(state.sort==="az") l.sort((a,b)=>a.batch.localeCompare(b.batch,undefined,{numeric:true}));
     return l;
   }
@@ -282,19 +279,17 @@ body:has(.bulk.show) .proto{display:none}
     if(state.view==="grid") return `<label class="selall"><input type="checkbox" id="sel-all" ${all?"checked":""}> Select all (${list.length})</label><div class="fgrid">${list.map(f=>`
       <div class="fcard ${state.sel.has(f.batch)?"sel":""}">
         <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div><b>${esc(f.batch)}</b><br><small>${esc(showPath?f.product:f.tests.join(" · "))}</small></div>
-        <div class="acts"><small>${esc(f.dateLabel)}${f.sample?' · <span class="sample">sample</span>':""}</small><span><a class="btn-icon" href="lab-reports.html?batch=${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} results">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
+        <div><b>${esc(f.batch)}</b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small></div>
+        <div class="acts"><small>${esc(f.productId)}</small><span><a class="btn-icon" href="lab-reports.html?batch=${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} report">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
       </div>`).join("")}</div>`;
     return `<table class="files"><thead><tr>
         <th class="c-check"><input type="checkbox" id="sel-all" ${all?"checked":""} aria-label="Select all"></th>
-        <th>Name</th><th class="col-hide">Tests</th><th class="col-hide">Tested on</th><th class="col-hide">Lab</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <th>Batch</th><th class="col-hide">Product code</th><th><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${list.map(f=>`<tr class="${state.sel.has(f.batch)?"sel":""}">
         <td><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"></td>
-        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b>${esc(f.batch)}${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:f.fileName)}</small></span></div></td>
-        <td class="col-hide"><div class="tests">${f.tests.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></td>
-        <td class="col-hide">${esc(f.dateLabel)}</td>
-        <td class="col-hide" style="white-space:nowrap"><span class="t-caption">NABL ${esc(f.lab.cert)}</span></td>
-        <td><div class="acts"><a class="btn-icon" href="lab-reports.html?batch=${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} results">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
+        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b>${esc(f.batch)}${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
+        <td class="col-hide"><span class="t-caption">${esc(f.productId)}</span></td>
+        <td><div class="acts"><a class="btn-icon" href="lab-reports.html?batch=${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} report">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
       </tr>`).join("")}</tbody></table>`;
   }
 
@@ -316,7 +311,7 @@ body:has(.bulk.show) .proto{display:none}
       const c=catById[state.cat];
       visible = sorted(files.filter(f=>f.categoryId===c.id));
       meta = `${c.products.length} folders · ${visible.length} files`;
-      html = `<div class="group-label">Products</div><div class="folders">${c.products.map(p=>{ const l=files.filter(f=>f.productId===p.id); return folderCard(`#/${c.id}/${p.id}`,p.name,`${l.length} batch${l.length===1?"":"es"} · updated ${window.KAPIVA_LAB.fmt(latest(l))}`, p.img); }).join("")}</div>
+      html = `<div class="group-label">Products</div><div class="folders">${c.products.map(p=>{ const l=files.filter(f=>f.productId===p.id); return folderCard(`#/${c.id}/${p.id}`,p.name,`${l.length} batch report${l.length===1?"":"s"}`, p.img); }).join("")}</div>
               <div class="group-label">All files in ${esc(c.name)}</div>${fileRows(visible,true)}`;
     } else {
       const p=prodById[state.prod];

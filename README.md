@@ -5,7 +5,7 @@ Target: next sprint, live by 15 Dec 2026.
 
 Two views in one page:
 
-- **Check your batch:** customer enters the batch number on the pack and sees and downloads that batch's NABL lab reports.
+- **Check your batch:** customer enters the batch number on the pack and views and downloads that batch's lab report PDF. The page shows only product, batch and category; tests, results, dates and lab details stay in the PDF (see docs/lab-report-qa-findings.md).
 - **All reports:** a Drive-style library (category → product → batch PDFs) with search, filters, a grid or list view, and bulk .zip download.
 
 ## Run
@@ -14,7 +14,7 @@ Open `index.html` in a browser. No server or install is needed.
 
 Real data: `src/catalog.js` is a snapshot of Kapiva's public lab-reports API (`https://dashboard.kapiva.tech/kapiva/lab-reports?productId=<UC code>`, read-only, the endpoint kapivalife.com uses) for every SKU in "D2C skus.xlsx": 38 of 135 SKUs have reports, 1,223 batch PDFs in all. SKUs are grouped into kapiva.in's concern categories by keywords in their names. To refresh, fetch the API for each UC code into a JSON file and run `python scripts/build_catalog.py <file>`, then rebuild.
 
-Test batches: `KSGC-130`, `KSGR-107`, `DF260301`, `VHKP26KJ008` (real PDFs), `KSGC-999` (not found), `ERR-10` (network error), `AB` (bad format).
+Test batches: `KAGC-138`, `KSGR-107`, `DF260301`, `VHKP26KJ008` (real PDFs), `KSGC-999` (not found), `ERR-10` (network error), `AB` (bad format).
 
 ## Structure
 
@@ -50,8 +50,7 @@ python scripts/build.py
 ## Before go-live
 
 - [ ] Backend: lookup by batch number (today's API is by productId), per-batch PDFs, bulk-zip endpoint.
-- [ ] Fix the KSGC-130 PDF, which also contains a Dia Free Juice (KDFJ-268) report.
-- [ ] Replace sample folders, dates and parameter values with real data. Only KSGC-130 heavy metals and KDFJ-268 microbiology are real.
+- [ ] Fix the source PDFs listed in docs/lab-report-qa-findings.md (mixed batches, conflicting results, manufacturer CoAs).
 - [ ] Official certification logos and usage rights (assets/certs/).
 - [ ] Real pack photos showing where the batch number is printed.
 - [ ] FAQ copy approved by QA/legal; confirm "every batch tested" and "100%" claims.
