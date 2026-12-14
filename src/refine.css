@@ -1,0 +1,94 @@
+/* ===== Design pass: quieter, more editorial, less template =====
+   Loaded after each page's own styles. Ink for text, olive only for actions,
+   no underlines at rest, one radius for controls, hierarchy from type not labels. */
+:root{--r-ctl:12px;--ink-line:rgba(30,30,30,.09)}
+body{font-size:15px}
+.t-display,.hero h1,.lib-hero h1{letter-spacing:-.035em;font-weight:700}
+.section-head h2{letter-spacing:-.025em}
+.t-overline,.group-label,.tree h2{display:none}
+
+/* Links: ink, semibold, a hairline that draws in on hover */
+.alt a,.hint a,.res-foot a,.res-foot button,.faq .ans a,.steps a,.lnk{
+  color:var(--ink);font-weight:600;text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;
+  transition:background-size .25s var(--ease),color .2s}
+.alt a:hover,.hint a:hover,.res-foot a:hover,.res-foot button:hover,.faq .ans a:hover,.steps a:hover,.lnk:hover{background-size:100% 1px}
+.alt a::after,.res-foot a::after{content:"\2192";display:inline-block;margin-left:4px;transition:transform .2s var(--ease)}
+.alt a:hover::after,.res-foot a:hover::after{transform:translateX(3px)}
+.field.error .hint a{color:var(--error)}
+
+/* Buttons: one radius, tactile press, ink secondary */
+.btn{border-radius:var(--r-ctl);font-weight:600;letter-spacing:0;min-height:52px;padding:14px 26px;transition:background-color .2s,box-shadow .2s,transform .12s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-sm{min-height:42px;padding:10px 18px}
+.btn-primary{background:var(--green-500);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(30,30,30,.18)}
+.btn-primary:hover{background:var(--green-600)}
+.btn-secondary{background:#fff;color:var(--ink);border:1px solid var(--ink-12);box-shadow:0 1px 2px rgba(30,30,30,.05)}
+.btn-secondary:hover{background:#fff;border-color:var(--ink-30)}
+.btn-ghost{color:var(--ink)}
+.btn-ghost:hover{background:var(--ink-06)}
+.btn-light{border-radius:var(--r-ctl)}
+.btn-icon{transition:background-color .2s,transform .12s var(--ease)}
+.btn-icon:active{transform:scale(.94)}
+
+/* Inputs and tabs share the control radius */
+.field input,.field select,.search input{border-radius:var(--r-ctl)}
+.field input:focus,.search input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(30,30,30,.06)}
+.seg{border-radius:calc(var(--r-ctl) + 2px);background:var(--ink-06)}
+.seg button,.seg a{border-radius:var(--r-ctl)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Fewer boxes: sections sit on the page; cards only where you click */
+.lookup{box-shadow:0 1px 2px rgba(30,30,30,.04),0 16px 40px -24px rgba(30,30,30,.25);border:1px solid var(--ink-line)}
+.alt{border-top:1px solid var(--ink-line)}
+.find{background:none;border:0;padding:0}
+.find figure{background:#fff;border:1px solid var(--ink-line)}
+.results-card{border-color:var(--ink-line);box-shadow:0 16px 40px -28px rgba(30,30,30,.3)}
+.res-foot{background:none}
+
+/* Steps: plain list with hairlines, no numbered circles */
+.steps{gap:0;counter-reset:none}
+.steps li{display:block;padding:var(--s-4) 0;border-top:1px solid var(--ink-line)}
+.steps li:last-child{border-bottom:1px solid var(--ink-line)}
+.steps li::before{content:none}
+.steps strong{font:var(--t-body-lg);font-weight:600;color:var(--ink)}
+.code{background:none;color:var(--ink);padding:0;font-size:inherit;font-family:var(--font-mono)}
+
+/* FAQ: hairline list, thin plus */
+.faq{gap:0}
+.faq details{background:none;border:0;border-radius:0;border-bottom:1px solid var(--ink-line)}
+.faq details:first-child{border-top:1px solid var(--ink-line)}
+.faq details[open]{border-color:var(--ink-line)}
+.faq summary{padding:var(--s-5) 0;font-weight:600;color:var(--ink)}
+.faq .ans{padding:0 var(--s-8) var(--s-5) 0}
+.faq .pm{background:none;width:16px;height:16px}
+.faq details[open] .pm{background:none}
+.faq details[open] .pm::before,.faq details[open] .pm::after{background:var(--ink-90)}
+
+/* Certifications: logos on the page, no tiles */
+.certs{gap:var(--s-8) var(--s-4)}
+.cert{background:none;border:0;padding:0}
+.cert:hover{box-shadow:none;transform:none}
+
+/* Help block: solid, quiet */
+.help{background:var(--green-700)}
+.help::after{display:none}
+
+/* Library */
+.lib-hero{background:var(--cream-200)}
+.stats{display:none}
+.lib-hero p.updated{color:var(--ink-70);font:var(--t-body);margin-top:var(--s-4)}
+.pane{border-color:var(--ink-line)}
+.pane-head{padding-top:var(--s-4);padding-bottom:var(--s-4)}
+.folder{border-color:var(--ink-line);border-radius:var(--r-ctl);transition:border-color .2s,box-shadow .2s,transform .12s var(--ease)}
+.folder:hover{border-color:var(--ink-30);box-shadow:0 8px 24px -16px rgba(30,30,30,.35)}
+.folder:active{transform:scale(.99)}
+.folder .fi{border-radius:10px}
+.folder .go{color:var(--ink-30)}
+.tree{border-color:var(--ink-line)}
+.tree a[aria-current="page"]{background:var(--ink-06);color:var(--ink)}
+.chip{border-color:var(--ink-line)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.files th{color:var(--ink-50);font-weight:500}
+.pdf{border-radius:6px}
+.sec-title{font:var(--t-body-lg);font-weight:600;color:var(--ink);margin:var(--s-2) 0 var(--s-3)}

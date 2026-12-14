@@ -150,12 +150,29 @@
 }
 @media (min-width:1100px){ .certs{grid-template-columns:repeat(5,1fr)} .cert .d{min-height:48px} }
 
+
 /* ===== Library view ===== */
 /* ===== Library header ===== */
 .lib-hero{margin-top:var(--s-6);border-radius:var(--r-2xl);background:var(--cream-200);padding:var(--s-6) var(--s-5);position:relative;overflow:hidden}
-.lib-hero::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:6px solid #fff;background:url("{{BANNER}}") center/cover;opacity:.9}
-@media (max-width:1023px){ .lib-hero::after{display:none} }
 .lib-hero > *{position:relative;z-index:1;max-width:620px}
+/* Collage of real pack shots (desktop) */
+.lib-visual{display:none}
+@media (min-width:1200px){
+  .lib-hero.lib-hero{min-height:340px;padding-right:460px}
+  .lib-hero > .lib-visual{position:absolute;z-index:0;max-width:none;top:-36px;bottom:-36px;right:48px;display:grid;grid-template-columns:repeat(3,128px);gap:14px;align-items:center;pointer-events:none}
+  .lib-visual .col{display:grid;gap:14px}
+  .lib-visual .col:nth-child(2){transform:translateY(-34px)}
+  .lib-visual .col:nth-child(3){transform:translateY(22px)}
+  .lib-visual img{width:128px;height:128px;object-fit:cover;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(30,30,30,.06),0 12px 28px -12px rgba(30,30,30,.22)}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:no-preference){
+  .lib-visual .col{animation:drift 9s ease-in-out infinite alternate}
+  .lib-visual .col:nth-child(2){animation-name:drift2;animation-duration:11s}
+  .lib-visual .col:nth-child(3){animation-name:drift3;animation-duration:10s}
+  @keyframes drift{to{transform:translateY(10px)}}
+  @keyframes drift2{from{transform:translateY(-34px)}to{transform:translateY(-46px)}}
+  @keyframes drift3{from{transform:translateY(22px)}to{transform:translateY(32px)}}
+}
 .lib-hero h1{margin:var(--s-2) 0 var(--s-2)}
 .lib-hero p{margin:0;color:var(--ink-70);font:var(--t-body-lg)}
 .stats{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-5)}
@@ -182,7 +199,7 @@
 
 /* ===== Layout: tree + pane ===== */
 .drive{display:grid;gap:var(--s-5);margin-top:var(--s-2)}
-.tree{display:none;background:#fff;border:1px solid var(--ink-06);border-radius:var(--r-lg);padding:var(--s-3);align-self:start;position:sticky;top:calc(var(--header-h) + 140px)}
+.tree{display:none;background:#fff;border:1px solid var(--ink-06);border-radius:var(--r-lg);padding:var(--s-3);align-self:start;position:sticky;top:calc(var(--header-h) + 140px);max-height:calc(100vh - var(--header-h) - 156px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ink-12) transparent}
 .tree h2{font:var(--t-overline);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-50);margin:var(--s-2) var(--s-2) var(--s-3)}
 .tree ul{list-style:none;margin:0;padding:0}
 .tree ul ul{padding-left:var(--s-5)}
@@ -198,6 +215,18 @@
 .tree .tw svg{color:inherit;transition:transform var(--t-base) var(--ease)}
 .tree .tw[aria-expanded="true"] svg{transform:rotate(90deg)}
 .tree ul ul[hidden]{display:none}
+/* Tree hierarchy: categories = parents, products = children */
+.tree .tn > a{font:var(--t-body);font-weight:600;color:var(--ink)}
+.tree .tn > a svg{color:var(--ink-50)}
+.tree ul ul{position:relative;padding:2px 0 8px 22px;margin-left:13px}
+.tree ul ul::before{content:"";position:absolute;left:0;top:0;bottom:10px;width:1px;background:var(--ink-12)}
+.tree ul ul a{font:var(--t-body-sm);font-weight:400;color:var(--ink-70);padding:6px 8px;gap:10px}
+.tree ul ul a:hover{color:var(--ink)}
+.tree ul ul a[aria-current="page"]{color:var(--ink);font-weight:600;background:var(--ink-06);box-shadow:inset 2px 0 0 var(--green-500)}
+.tree .pt{flex:0 0 24px;width:24px;height:24px;border-radius:6px;background:var(--cream-200);overflow:hidden}
+.tree .pt img{width:100%;height:100%;object-fit:cover}
+.tree .pn{min-width:0;line-height:1.35}
+.tree ul ul .ct{font-size:11px;color:var(--ink-30)}
 .lib-hero p.updated{margin-top:var(--s-2);font:var(--t-caption);color:var(--ink-50)}
 .lib-hero p.updated:empty{display:none}
 @media (prefers-reduced-motion:no-preference){ .tree ul ul:not([hidden]){animation:treein .2s var(--ease)} @keyframes treein{from{opacity:0;transform:translateY(-4px)}} }
@@ -290,7 +319,6 @@ body:has(.bulk.show) .proto{display:none}
 @media (min-width:640px){ .folders{grid-template-columns:repeat(2,1fr)} .fgrid{grid-template-columns:repeat(3,1fr)} }
 @media (min-width:768px){
   .lib-hero{padding:var(--s-8) var(--s-12)}
-  .lib-hero::after{width:220px;height:220px;right:56px;top:50%;transform:translateY(-50%)}
   .col-hide{display:table-cell}
 }
 @media (min-width:1024px){
@@ -300,6 +328,8 @@ body:has(.bulk.show) .proto{display:none}
   .fgrid{grid-template-columns:repeat(4,1fr)}
 }
 
+
+{{REFINE_CSS}}
 /* Pick the view before first paint, so a refresh on All reports never flashes the batch page */
 html.route-lib #view-lookup{display:none}
 html.route-lib #view-library{display:block}
@@ -313,23 +343,23 @@ html.route-lib #view-library{display:block}
   <!-- HERO + LOOKUP -->
   <section class="hero" id="batch-lookup" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1 class="t-display" id="hero-h">See the lab report for <em>your batch.</em></h1>
-      <p class="sub">Enter the batch number on your pack to view and download its lab report, exactly as it was issued.</p>
+      <h1 class="t-display" id="hero-h">Lab report for <em>your batch</em></h1>
+      <p class="sub">Enter the B.No. printed on your pack to open its lab report.</p>
 
       <div class="lookup">
         <form id="lookup-form" novalidate>
           <div class="lookup-row">
             <div class="field" id="batch-field">
-              <label for="batch">Batch number</label>
+              <label for="batch">Batch number (B.No.)</label>
               <input id="batch" name="batch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. KAGC-138" aria-describedby="batch-hint" maxlength="20">
-              <span class="hint" id="batch-hint">Printed near the MRP and expiry date. <a href="#find-batch">Where do I find it?</a></span>
+              <span class="hint" id="batch-hint">Next to the MFG and EXP dates. <a href="#find-batch">Show me where</a></span>
             </div>
             <button class="btn btn-primary" type="submit" id="submit-btn">View report</button>
           </div>
         </form>
         <div id="error-slot" aria-live="assertive"></div>
         <p class="recent" id="recent" hidden>Last checked:<button type="button" id="recent-btn"></button></p>
-        <p class="alt">No batch number to hand? <a href="#/library">Find your product in all reports</a></p>
+        <p class="alt">Don't have the pack? <a href="#/library">Browse all reports</a></p>
       </div>
     </div>
     <figure class="hero-pack" aria-hidden="true">
@@ -363,15 +393,14 @@ html.route-lib #view-library{display:block}
   <!-- HOW TO FIND -->
   <section class="section" id="find-batch" aria-labelledby="find-h">
     <div class="section-head center">
-      <h2 id="find-h">How to find your batch number</h2>
-      <p>It's printed on every pack, next to the manufacturing date, expiry date and MRP.</p>
+      <h2 id="find-h">Where to find the B.No.</h2>
+      <p>It's printed on every pack, beside the MFG and EXP dates.</p>
     </div>
     <div class="find">
       <figure><div id="pack-art"></div><figcaption id="pack-cap"></figcaption></figure>
       <div>
         <div class="seg" role="tablist" aria-label="Pack type">
           <button role="tab" aria-selected="true" data-pack="bottle">Bottle</button>
-          <button role="tab" aria-selected="false" data-pack="jar">Jar</button>
           <button role="tab" aria-selected="false" data-pack="box">Carton</button>
         </div>
         <ol class="steps">
@@ -386,7 +415,7 @@ html.route-lib #view-library{display:block}
   <!-- FAQ -->
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="section-head center">
-      <h2 id="faq-h">Questions about our lab reports</h2>
+      <h2 id="faq-h">Common questions</h2>
     </div>
     <div class="faq" id="faq-list"></div>
   </section>
@@ -418,11 +447,11 @@ html.route-lib #view-library{display:block}
 </main>
 <main class="wrap" id="view-library" hidden>
   <section class="lib-hero" aria-labelledby="lib-h">
-    <span class="t-overline">Lab reports library</span>
-    <h1 class="t-display" id="lib-h">All lab reports, by product.</h1>
-    <p>Browse and download the lab report for each batch, organised like a folder. Each report is the original PDF, as issued.</p>
+    <h1 class="t-display" id="lib-h">All lab reports</h1>
+    <p>Find any product and open the report for each of its batches.</p>
     <p class="updated" id="updated"></p>
     <div class="stats" id="stats"></div>
+    <div class="lib-visual" aria-hidden="true"><div class="col"><img src="assets/products/DFJ-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/GHE005.jpg" alt="" width="128" height="128" loading="lazy"></div><div class="col"><img src="assets/products/CAP114-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/JUI149.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/POW121.jpg" alt="" width="128" height="128" loading="lazy"></div><div class="col"><img src="assets/products/KJJ-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/CAP112.jpg" alt="" width="128" height="128" loading="lazy"></div></div>
   </section>
 
   <div class="toolbar">
@@ -570,7 +599,6 @@ html.route-lib #view-library{display:block}
   const label = (x,y,w,h,extra="") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#FFF8E0" stroke="#506000" stroke-width="1.5" stroke-dasharray="4 3" ${extra}/>`;
   const PACKS={
     bottle:{cap:"Dia Free 2X Tablets · back label",s1:"Turn the bottle around",s1d:"The batch number is in the white box at the bottom of the back label, next to the MFG and EXP dates.",img:"assets/packs/bottle.jpg",hl:[31,74.5,39,7.5],alt:"Back label of a Kapiva Dia Free 2X Tablets bottle, with the batch number box highlighted"},
-    jar:{cap:"Shilajit Gold Capsules · back label",s1:"Turn the jar around",s1d:"Look for the white box at the bottom of the back label, above the net quantity.",img:"assets/packs/jar.jpg",hl:[28,71,43,8.5],alt:"Back label of a Kapiva Shilajit Gold Capsules jar, with the batch number box highlighted"},
     box:{cap:"Dia Free Juice · carton side panel",s1:"Check the side of the carton",s1d:"The batch number is in the white box just above the barcode, with the MFG and expiry dates.",img:"assets/packs/box.jpg",hl:[52,67.5,37,8],alt:"Side panel of a Kapiva Dia Free Juice carton, with the batch number box highlighted"}
   };
   const tabs=document.querySelectorAll('[role="tab"][data-pack]');
@@ -606,7 +634,7 @@ html.route-lib #view-library{display:block}
   /* Stats */
   const renderStats = ()=>{ $("#stats").innerHTML = [[CATALOG.length,"categories"],[Object.keys(prodById).length,"products"],[files.length.toLocaleString("en-IN"),"batch reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
   renderStats();
-  { const d=window.KAPIVA_LAB.snapshotDate, u=$("#updated"); if(d&&u) u.textContent = "Reports updated "+new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
+  { const d=window.KAPIVA_LAB.snapshotDate, u=$("#updated"); if(d&&u) u.textContent = `${files.length.toLocaleString("en-IN")} reports across ${Object.keys(prodById).length} products. Updated ${new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}.`; }
 
   /* Routing via hash: #/cat/prod */
   function readHash(){ const [,lib,c,p] = location.hash.replace(/^#/,"").split("/"); state.cat = catById[c]?c:null; state.prod = state.cat && prodById[p] && prodById[p].catId===c ? p : null; }
@@ -626,7 +654,7 @@ html.route-lib #view-library{display:block}
     const cur = (c,p)=> (state.cat===c && state.prod===p && !state.q) ? 'aria-current="page"' : "";
     $("#tree").innerHTML = `<li><a href="#/library" ${cur(null,null)}>${ICON.home}All reports<span class="ct">${files.length}</span></a></li>` +
       CATALOG.map(c=>{ const o=treeOpen.has(c.id); return `<li><div class="tn"><button class="tw" type="button" data-tw="${c.id}" aria-expanded="${o}" aria-controls="tw-${c.id}" aria-label="${o?"Hide":"Show"} products in ${esc(c.name)}">${ICON.chevSm}</button><a href="#/library/${c.id}" ${cur(c.id,null)}>${ICON.folderSm}${esc(c.name)}<span class="ct">${countFor(c.id)}</span></a></div>
-        <ul id="tw-${c.id}" ${o?"":"hidden"}>${c.products.map(p=>`<li><a href="#/library/${c.id}/${p.id}" ${cur(c.id,p.id)}>${ICON.folderSm}${esc(p.name)}<span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`; }).join("");
+        <ul id="tw-${c.id}" ${o?"":"hidden"}>${c.products.map(p=>`<li><a href="#/library/${c.id}/${p.id}" ${cur(c.id,p.id)}><span class="pt">${/favicon/.test(p.img||"")||!p.img?"":`<img src="${p.img}" alt="" width="24" height="24" loading="lazy" onerror="this.remove()">`}</span><span class="pn">${esc(p.name)}</span><span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`; }).join("");
   }
   $("#tree").addEventListener("click",e=>{ const t=e.target.closest("[data-tw]"); if(!t) return; const id=t.dataset.tw, o=!treeOpen.has(id);
     o?treeOpen.add(id):treeOpen.delete(id); t.setAttribute("aria-expanded",String(o)); t.setAttribute("aria-label",`${o?"Hide":"Show"} products in ${catById[id].name}`); document.getElementById("tw-"+id).hidden=!o; });
@@ -688,14 +716,14 @@ html.route-lib #view-library{display:block}
     } else if(!state.cat){
       visible = sorted(files).slice(0,8);
       meta = `${CATALOG.length} folders`;
-      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(`#/library/${c.id}`,c.name,`${c.products.length} product${c.products.length===1?"":"s"} · ${countFor(c.id)} batches`,null,c.products.map(p=>p.img).filter(realImg))).join("")}</div>
-              <div class="group-label">Recently added</div>${fileRows(visible,true)}`;
+      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(`#/library/${c.id}`,c.name,`${c.products.length} product${c.products.length===1?"":"s"}, ${countFor(c.id)} reports`,null,c.products.map(p=>p.img).filter(realImg))).join("")}</div>
+              <h3 class="sec-title">Recently added</h3>${fileRows(visible,true)}`;
     } else if(!state.prod){
       const c=catById[state.cat];
       visible = sorted(files.filter(f=>f.categoryId===c.id));
       meta = `${c.products.length} folders · ${visible.length} files`;
       html = `<div class="group-label">Products</div><div class="folders">${c.products.map(p=>{ const l=files.filter(f=>f.productId===p.id); return folderCard(`#/library/${c.id}/${p.id}`,p.name,`${l.length} batch report${l.length===1?"":"s"}`, p.img); }).join("")}</div>
-              <div class="group-label">All files in ${esc(c.name)}</div>${fileRows(visible,true)}`;
+              <h3 class="sec-title">All reports in ${esc(c.name)}</h3>${fileRows(visible,true)}`;
     } else {
       const p=prodById[state.prod];
       visible = sorted(files.filter(f=>f.productId===p.id));

@@ -149,6 +149,7 @@
   .certs{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:1100px){ .certs{grid-template-columns:repeat(5,1fr)} .cert .d{min-height:48px} }
+{{REFINE_CSS}}
 </style>
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
@@ -159,23 +160,23 @@
   <!-- HERO + LOOKUP -->
   <section class="hero" id="batch-lookup" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1 class="t-display" id="hero-h">See the lab report for <em>your batch.</em></h1>
-      <p class="sub">Enter the batch number on your pack to view and download its lab report, exactly as it was issued.</p>
+      <h1 class="t-display" id="hero-h">Lab report for <em>your batch</em></h1>
+      <p class="sub">Enter the B.No. printed on your pack to open its lab report.</p>
 
       <div class="lookup">
         <form id="lookup-form" novalidate>
           <div class="lookup-row">
             <div class="field" id="batch-field">
-              <label for="batch">Batch number</label>
+              <label for="batch">Batch number (B.No.)</label>
               <input id="batch" name="batch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. KAGC-138" aria-describedby="batch-hint" maxlength="20">
-              <span class="hint" id="batch-hint">Printed near the MRP and expiry date. <a href="#find-batch">Where do I find it?</a></span>
+              <span class="hint" id="batch-hint">Next to the MFG and EXP dates. <a href="#find-batch">Show me where</a></span>
             </div>
             <button class="btn btn-primary" type="submit" id="submit-btn">View report</button>
           </div>
         </form>
         <div id="error-slot" aria-live="assertive"></div>
         <p class="recent" id="recent" hidden>Last checked:<button type="button" id="recent-btn"></button></p>
-        <p class="alt">No batch number to hand? <a href="lab-reports-library.html">Find your product in all reports</a></p>
+        <p class="alt">Don't have the pack? <a href="lab-reports-library.html">Browse all reports</a></p>
       </div>
     </div>
     <figure class="hero-pack" aria-hidden="true">
@@ -209,15 +210,14 @@
   <!-- HOW TO FIND -->
   <section class="section" id="find-batch" aria-labelledby="find-h">
     <div class="section-head center">
-      <h2 id="find-h">How to find your batch number</h2>
-      <p>It's printed on every pack, next to the manufacturing date, expiry date and MRP.</p>
+      <h2 id="find-h">Where to find the B.No.</h2>
+      <p>It's printed on every pack, beside the MFG and EXP dates.</p>
     </div>
     <div class="find">
       <figure><div id="pack-art"></div><figcaption id="pack-cap"></figcaption></figure>
       <div>
         <div class="seg" role="tablist" aria-label="Pack type">
           <button role="tab" aria-selected="true" data-pack="bottle">Bottle</button>
-          <button role="tab" aria-selected="false" data-pack="jar">Jar</button>
           <button role="tab" aria-selected="false" data-pack="box">Carton</button>
         </div>
         <ol class="steps">
@@ -232,7 +232,7 @@
   <!-- FAQ -->
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="section-head center">
-      <h2 id="faq-h">Questions about our lab reports</h2>
+      <h2 id="faq-h">Common questions</h2>
     </div>
     <div class="faq" id="faq-list"></div>
   </section>
@@ -364,7 +364,6 @@
   const label = (x,y,w,h,extra="") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#FFF8E0" stroke="#506000" stroke-width="1.5" stroke-dasharray="4 3" ${extra}/>`;
   const PACKS={
     bottle:{cap:"Dia Free 2X Tablets · back label",s1:"Turn the bottle around",s1d:"The batch number is in the white box at the bottom of the back label, next to the MFG and EXP dates.",img:"assets/packs/bottle.jpg",hl:[31,74.5,39,7.5],alt:"Back label of a Kapiva Dia Free 2X Tablets bottle, with the batch number box highlighted"},
-    jar:{cap:"Shilajit Gold Capsules · back label",s1:"Turn the jar around",s1d:"Look for the white box at the bottom of the back label, above the net quantity.",img:"assets/packs/jar.jpg",hl:[28,71,43,8.5],alt:"Back label of a Kapiva Shilajit Gold Capsules jar, with the batch number box highlighted"},
     box:{cap:"Dia Free Juice · carton side panel",s1:"Check the side of the carton",s1d:"The batch number is in the white box just above the barcode, with the MFG and expiry dates.",img:"assets/packs/box.jpg",hl:[52,67.5,37,8],alt:"Side panel of a Kapiva Dia Free Juice carton, with the batch number box highlighted"}
   };
   const tabs=document.querySelectorAll('[role="tab"][data-pack]');

@@ -15,6 +15,7 @@ def between(s,a,b,start=0):
 # CSS
 l_css=between(L,'{{SHARED_CSS}}','</style>')
 b_css=between(B,'{{SHARED_CSS}}','</style>')
+l_css=l_css.replace('{{REFINE_CSS}}',''); b_css=b_css.replace('{{REFINE_CSS}}','')
 # scope lookup table styles
 l_css=l_css.replace('table{width:100%','.tbl-wrap table{width:100%').replace('\nth,td{','\n.tbl-wrap th,.tbl-wrap td{').replace('\nth{font','\n.tbl-wrap th{font').replace('\ntr:last-child td','\n.tbl-wrap tr:last-child td')
 # mains
@@ -84,6 +85,7 @@ l_main=re.sub(r'<div class="proto">.*?</div>\s*</div>\s*$','',l_main,flags=re.S)
 b_main=re.sub(r'<div class="proto">.*?</button>\s*</div>','',b_main,flags=re.S)
 head=L[:L.index('{{SHARED_CSS}}')]
 out=head+'{{SHARED_CSS}}'+l_css+'\n/* ===== Library view ===== */'+b_css+'''
+{{REFINE_CSS}}
 /* Pick the view before first paint, so a refresh on All reports never flashes the batch page */
 html.route-lib #view-lookup{display:none}
 html.route-lib #view-library{display:block}

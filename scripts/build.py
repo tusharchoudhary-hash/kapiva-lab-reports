@@ -12,6 +12,7 @@ import base64, json, re
 B='data:image/jpeg;base64,'+base64.b64encode(open(ROOT/'assets/hero/hero-herbs-portrait.jpg','rb').read()).decode()
 I='data:image/png;base64,'+base64.b64encode(open(ROOT/'assets/brand/favicon.png','rb').read()).decode()
 css=open(SRC/'shared.css').read()
+refine=open(SRC/'refine.css').read()
 parts=open(SRC/'partials.html').read()
 header=parts.split('<!--HEADER-->')[1].split('<!--FOOTER-->')[0]
 footer=parts.split('<!--FOOTER-->')[1].split('<!--END-->')[0]
@@ -34,7 +35,7 @@ jsonld=json.dumps({"@context":"https://schema.org","@graph":[
 def build(src,out,crumbs,cur):
     h=header.replace('{{CRUMBS}}',crumbs).replace('{{CUR_LOOKUP}}','aria-current="page"' if cur=='l' else '').replace('{{CUR_LIB}}','aria-current="page"' if cur=='b' else '')
     s=open(SRC/src).read()
-    for k,v in [('{{SHARED_CSS}}',css),('{{HEADER}}',h),('{{FOOTER}}',footer),('{{DATA_JS}}',data),('{{FAQS}}',faqjs),('{{JSONLD}}',jsonld)]:
+    for k,v in [('{{REFINE_CSS}}',refine),('{{SHARED_CSS}}',css),('{{HEADER}}',h),('{{FOOTER}}',footer),('{{DATA_JS}}',data),('{{FAQS}}',faqjs),('{{JSONLD}}',jsonld)]:
         s=s.replace(k,v)
     s=s.replace('url("{{BANNER}}")','var(--leaf)').replace('<style>','<style>\n:root{--leaf:url("'+B+'")}',1)
     s=s.replace('{{BANNER}}',B).replace('{{ICON}}',I)
@@ -47,7 +48,7 @@ hc=header.replace('{{CRUMBS}}','<a href="https://www.kapiva.in">Home</a><span cl
 hc=hc.replace('<a href="lab-reports.html" {{CUR_LOOKUP}}>','<a href="#batch-lookup" id="seg-lookup">').replace('<a href="lab-reports-library.html" {{CUR_LIB}}>','<a href="#/library" id="seg-lib">')
 fc=footer.replace('href="lab-reports.html"','href="#batch-lookup"')
 s=open(SRC/'combined.src.html').read()
-for k,v in [('{{SHARED_CSS}}',css),('{{HEADER}}',hc),('{{FOOTER}}',fc),('{{DATA_JS}}',data),('{{FAQS}}',faqjs),('{{JSONLD}}',jsonld)]:
+for k,v in [('{{REFINE_CSS}}',refine),('{{SHARED_CSS}}',css),('{{HEADER}}',hc),('{{FOOTER}}',fc),('{{DATA_JS}}',data),('{{FAQS}}',faqjs),('{{JSONLD}}',jsonld)]:
     s=s.replace(k,v)
 s=s.replace('url("{{BANNER}}")','var(--leaf)').replace('<style>','<style>\n:root{--leaf:url("'+B+'")}',1).replace('{{BANNER}}',B).replace('{{ICON}}',I)
 s=s.replace('lab-reports-library.html','#/library').replace('href="lab-reports.html"','href="#batch-lookup"')
