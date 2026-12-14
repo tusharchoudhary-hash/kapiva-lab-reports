@@ -14,7 +14,7 @@
 /* ===== Hero — promo-card language (cream-200 ground + leaf orb) ===== */
 .hero{position:relative;overflow:hidden;margin-top:var(--s-6);border-radius:var(--r-2xl);background:var(--cream-200);padding:var(--s-8) var(--s-5) var(--s-6);display:grid;gap:var(--s-6)}
 .hero .devanagari{position:absolute;right:-8px;bottom:-14px;font:400 110px/1 "Tiro Devanagari Hindi",serif;color:var(--green-500);opacity:.06;pointer-events:none;user-select:none;white-space:nowrap}
-.hero-copy{position:relative;z-index:1}
+.hero-copy{position:relative;z-index:1;min-width:0}
 .hero h1{margin:var(--s-2) 0 var(--s-3);color:var(--ink-90)}
 .hero h1 em{font-style:normal;color:var(--green-500)}
 .hero .sub{margin:0;font:var(--t-body-lg);color:var(--ink-70);max-width:520px}
@@ -31,13 +31,8 @@
 .lookup-row{display:grid;gap:var(--s-3)}
 .lookup .field input{text-transform:uppercase;letter-spacing:.06em;font-weight:500}
 .lookup .field input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
-.alt{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px dashed var(--ink-12);font:var(--t-body-sm)}
-.cat-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-3)}
-.cat-links a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--ink-12);border-radius:var(--r-pill);background:#fff;font:var(--t-body-sm);font-weight:600;color:var(--green-600);text-decoration:none}
-.cat-links a:hover{border-color:var(--green-500);background:var(--green-50)}
-.alt a,.alt button{font:var(--t-body-sm);font-weight:600;color:var(--green-500);text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0}
-.browse{display:none;gap:var(--s-3);margin-top:var(--s-3)}
-.browse.open{display:grid}
+.alt{margin-bottom:0;color:var(--ink-70);margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px dashed var(--ink-12);font:var(--t-body-sm)}
+.alt a{font:var(--t-body-sm);font-weight:600;color:var(--green-500);text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0}
 .trust{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
 .trust .tag{background:transparent}
 
@@ -204,18 +199,10 @@ td.good{color:var(--success);font-weight:600}
               <input id="batch" name="batch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. KAGC-138" aria-describedby="batch-hint" maxlength="20">
               <span class="hint" id="batch-hint">Printed near the MRP and expiry date. <a href="#find-batch">Where do I find it?</a></span>
             </div>
-            <button class="btn btn-primary" type="submit" id="submit-btn">View reports</button>
+            <button class="btn btn-primary" type="submit" id="submit-btn">View report</button>
           </div>
         </form>
-        <div class="alt">
-          <button type="button" id="browse-toggle" aria-expanded="false" aria-controls="browse">Can't read it? Pick your product</button>
-          <a href="lab-reports-library.html">Browse all reports →</a>
-        </div>
-        <nav class="cat-links" id="cat-links" aria-label="Browse reports by category"></nav>
-        <div class="browse" id="browse">
-          <div class="field"><label for="product-sel">Product</label><select id="product-sel"><option value="">Select a product</option></select></div>
-          <div class="field"><label for="batch-sel">Batch</label><select id="batch-sel" disabled><option value="">Select a product first</option></select></div>
-        </div>
+        <p class="alt">No batch number to hand? <a href="lab-reports-library.html">Find your product in all reports</a></p>
         <div id="error-slot" aria-live="assertive"></div>
       </div>
       <div class="trust" aria-label="Highlights">
@@ -381,7 +368,7 @@ td.good{color:var(--success);font-weight:600}
   let last="";
   const norm = v => v.trim().toUpperCase().replace(/\s+/g,"");
   function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.add("error");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
-  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View reports'; }
+  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View report'; }
   function validate(){ const v=norm(input.value); input.value=v;
     if(!v){ setErr('Enter the batch number from your pack. <a href="#find-batch">Where do I find it?</a>'); return null; }
     if(!FORMAT.test(v)){ setErr('That doesn\'t look like a batch number. It\'s usually letters and numbers, like KAGC-138. <a href="#find-batch">Where do I find it?</a>'); return null; }
@@ -428,16 +415,6 @@ td.good{color:var(--success);font-weight:600}
   $("#reports").addEventListener("click",e=>{ if(e.target.closest("[data-view-pdf]")) window.KAPIVA_VIEW(current); });
   form.addEventListener("submit",e=>{ e.preventDefault(); const v=validate(); if(v) lookup(v); else input.focus(); });
   $("#reset-btn").onclick=()=>{ results.hidden=true; input.value=""; setErr(null); errorSlot.innerHTML=""; try{const u=new URL(location.href);u.searchParams.delete("batch");history.replaceState(null,"",u);}catch(e){} $("#batch-lookup").scrollIntoView({behavior:"smooth"}); input.focus({preventScroll:true}); };
-
-  /* Category shortcuts: one click to a category's reports */
-  $("#cat-links").innerHTML = CATALOG.map(c=>`<a href="lab-reports-library.html#/${c.id}">${esc(c.name)}</a>`).join("");
-
-  /* Browse by product */
-  const bt=$("#browse-toggle"), browse=$("#browse"), ps=$("#product-sel"), bs=$("#batch-sel"); const PRODS={};
-  CATALOG.forEach(c=>{ const g=document.createElement("optgroup"); g.label=c.name; c.products.forEach(p=>{PRODS[p.id]=p; g.insertAdjacentHTML("beforeend",`<option value="${p.id}">${esc(p.name)}</option>`);}); ps.appendChild(g); });
-  bt.onclick=()=>{ const o=browse.classList.toggle("open"); bt.setAttribute("aria-expanded",String(o)); if(o) ps.focus(); };
-  ps.onchange=()=>{ const p=PRODS[ps.value]; bs.innerHTML = p?'<option value="">Select a batch</option>'+p.batches.slice().reverse().map(b=>`<option>${b}</option>`).join(""):'<option value="">Select a product first</option>'; bs.disabled=!p; };
-  bs.onchange=()=>{ if(bs.value){ input.value=bs.value; setErr(null); lookup(bs.value);} };
 
   document.querySelectorAll("[data-focus-batch]").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); $("#batch-lookup").scrollIntoView({behavior:"smooth"}); setTimeout(()=>input.focus({preventScroll:true}),350); }));
   document.addEventListener("click",e=>{ const a=e.target.closest("[data-focus-batch]"); if(a && a.closest("#faq-list")){ e.preventDefault(); $("#batch-lookup").scrollIntoView({behavior:"smooth"}); setTimeout(()=>input.focus({preventScroll:true}),350);} });

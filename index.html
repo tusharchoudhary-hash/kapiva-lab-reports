@@ -155,6 +155,7 @@ footer .legal{border-top:1px solid rgba(253,252,249,.15);margin-top:var(--s-10);
 /* Prototype notes */
 .proto{position:fixed;left:16px;bottom:16px;z-index:70}
 .proto-btn{background:var(--ink);color:var(--cream-50);border:none;border-radius:var(--r-pill);padding:10px 16px;font:var(--t-caption);font-weight:600;box-shadow:var(--shadow-md)}
+@media (max-width:767px){ .proto{left:auto;right:12px;bottom:12px} .proto-btn{padding:6px 10px;font-size:11px;opacity:.85} }
 .proto-panel{position:absolute;left:0;bottom:52px;width:min(360px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:var(--s-5);font:var(--t-body-sm)}
 .proto-panel[hidden]{display:none}
 .proto-panel h4{margin:0 0 var(--s-2);font:var(--t-body);font-weight:700}
@@ -177,7 +178,7 @@ footer .legal{border-top:1px solid rgba(253,252,249,.15);margin-top:var(--s-10);
 /* ===== Hero — promo-card language (cream-200 ground + leaf orb) ===== */
 .hero{position:relative;overflow:hidden;margin-top:var(--s-6);border-radius:var(--r-2xl);background:var(--cream-200);padding:var(--s-8) var(--s-5) var(--s-6);display:grid;gap:var(--s-6)}
 .hero .devanagari{position:absolute;right:-8px;bottom:-14px;font:400 110px/1 "Tiro Devanagari Hindi",serif;color:var(--green-500);opacity:.06;pointer-events:none;user-select:none;white-space:nowrap}
-.hero-copy{position:relative;z-index:1}
+.hero-copy{position:relative;z-index:1;min-width:0}
 .hero h1{margin:var(--s-2) 0 var(--s-3);color:var(--ink-90)}
 .hero h1 em{font-style:normal;color:var(--green-500)}
 .hero .sub{margin:0;font:var(--t-body-lg);color:var(--ink-70);max-width:520px}
@@ -194,13 +195,8 @@ footer .legal{border-top:1px solid rgba(253,252,249,.15);margin-top:var(--s-10);
 .lookup-row{display:grid;gap:var(--s-3)}
 .lookup .field input{text-transform:uppercase;letter-spacing:.06em;font-weight:500}
 .lookup .field input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
-.alt{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px dashed var(--ink-12);font:var(--t-body-sm)}
-.cat-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-3)}
-.cat-links a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--ink-12);border-radius:var(--r-pill);background:#fff;font:var(--t-body-sm);font-weight:600;color:var(--green-600);text-decoration:none}
-.cat-links a:hover{border-color:var(--green-500);background:var(--green-50)}
-.alt a,.alt button{font:var(--t-body-sm);font-weight:600;color:var(--green-500);text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0}
-.browse{display:none;gap:var(--s-3);margin-top:var(--s-3)}
-.browse.open{display:grid}
+.alt{margin-bottom:0;color:var(--ink-70);margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px dashed var(--ink-12);font:var(--t-body-sm)}
+.alt a{font:var(--t-body-sm);font-weight:600;color:var(--green-500);text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0}
 .trust{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
 .trust .tag{background:transparent}
 
@@ -349,7 +345,7 @@ td.good{color:var(--success);font-weight:600}
 /* ===== Library header ===== */
 .lib-hero{margin-top:var(--s-6);border-radius:var(--r-2xl);background:var(--cream-200);padding:var(--s-6) var(--s-5);position:relative;overflow:hidden}
 .lib-hero::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;border:6px solid #fff;background:var(--leaf) center/cover;opacity:.9}
-@media (max-width:767px){ .lib-hero::after{display:none} }
+@media (max-width:1023px){ .lib-hero::after{display:none} }
 .lib-hero > *{position:relative;z-index:1;max-width:620px}
 .lib-hero h1{margin:var(--s-2) 0 var(--s-2)}
 .lib-hero p{margin:0;color:var(--ink-70);font:var(--t-body-lg)}
@@ -357,6 +353,7 @@ td.good{color:var(--success);font-weight:600}
 .stat{background:#fff;border-radius:var(--r-md);padding:var(--s-3) var(--s-4);min-width:100px}
 .stat b{display:block;font:700 22px/1 var(--font-display);color:var(--green-500)}
 .stat span{font:var(--t-caption);color:var(--ink-70)}
+@media (max-width:767px){ .lib-hero{margin-top:var(--s-4);padding:var(--s-5) var(--s-4)} .lib-hero p{font:var(--t-body)} .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-2);margin-top:var(--s-4)} .stat{min-width:0;padding:var(--s-2) var(--s-3)} .stat b{font-size:18px} }
 
 /* ===== Toolbar ===== */
 .toolbar{position:sticky;top:var(--header-h);z-index:15;background:var(--cream-100);padding:var(--s-4) 0 var(--s-3);margin-top:var(--s-4);display:grid;gap:var(--s-3)}
@@ -365,14 +362,18 @@ td.good{color:var(--success);font-weight:600}
 .search input{width:100%;min-height:48px;padding:12px 44px;border:1px solid var(--ink-12);border-radius:var(--r-pill);background:#fff;font:var(--t-body-lg);color:var(--ink-90)}
 .search input:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(80,96,0,.12)}
 .search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:36px}
+.toolbar>*{min-width:0}
+@media (max-width:767px){ .toolbar{position:static} }
 .tool-row{display:flex;gap:var(--s-2);align-items:center;flex-wrap:wrap}
+.tool-row .chips{flex:1 1 100%;min-width:0}
+@media (min-width:1024px){ .tool-row .chips,.tool-row .spacer{display:none} .toolbar{top:var(--header-h);grid-template-columns:minmax(0,1fr) auto;align-items:center} }
 .tool-row .spacer{flex:1}
 .sort{min-height:40px;padding:8px 32px 8px 14px;border:1px solid var(--ink-12);border-radius:var(--r-pill);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;font:var(--t-body-sm);font-weight:600;color:var(--ink-90)}
 .seg.view button{padding:8px 12px;min-height:36px}
 
 /* ===== Layout: tree + pane ===== */
 .drive{display:grid;gap:var(--s-5);margin-top:var(--s-2)}
-.tree{display:none;background:#fff;border:1px solid var(--ink-06);border-radius:var(--r-lg);padding:var(--s-3);align-self:start;position:sticky;top:calc(var(--header-h) + 150px)}
+.tree{display:none;background:#fff;border:1px solid var(--ink-06);border-radius:var(--r-lg);padding:var(--s-3);align-self:start;position:sticky;top:calc(var(--header-h) + 140px)}
 .tree h2{font:var(--t-overline);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-50);margin:var(--s-2) var(--s-2) var(--s-3)}
 .tree ul{list-style:none;margin:0;padding:0}
 .tree ul ul{padding-left:var(--s-5)}
@@ -519,18 +520,10 @@ body:has(.bulk.show) .proto{display:none}
               <input id="batch" name="batch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. KAGC-138" aria-describedby="batch-hint" maxlength="20">
               <span class="hint" id="batch-hint">Printed near the MRP and expiry date. <a href="#find-batch">Where do I find it?</a></span>
             </div>
-            <button class="btn btn-primary" type="submit" id="submit-btn">View reports</button>
+            <button class="btn btn-primary" type="submit" id="submit-btn">View report</button>
           </div>
         </form>
-        <div class="alt">
-          <button type="button" id="browse-toggle" aria-expanded="false" aria-controls="browse">Can't read it? Pick your product</button>
-          <a href="#/library">Browse all reports →</a>
-        </div>
-        <nav class="cat-links" id="cat-links" aria-label="Browse reports by category"></nav>
-        <div class="browse" id="browse">
-          <div class="field"><label for="product-sel">Product</label><select id="product-sel"><option value="">Select a product</option></select></div>
-          <div class="field"><label for="batch-sel">Batch</label><select id="batch-sel" disabled><option value="">Select a product first</option></select></div>
-        </div>
+        <p class="alt">No batch number to hand? <a href="#/library">Find your product in all reports</a></p>
         <div id="error-slot" aria-live="assertive"></div>
       </div>
       <div class="trust" aria-label="Highlights">
@@ -855,7 +848,7 @@ body.pv-open{overflow:hidden}`;
   let last="";
   const norm = v => v.trim().toUpperCase().replace(/\s+/g,"");
   function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.add("error");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
-  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View reports'; }
+  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View report'; }
   function validate(){ const v=norm(input.value); input.value=v;
     if(!v){ setErr('Enter the batch number from your pack. <a href="#find-batch">Where do I find it?</a>'); return null; }
     if(!FORMAT.test(v)){ setErr('That doesn\'t look like a batch number. It\'s usually letters and numbers, like KAGC-138. <a href="#find-batch">Where do I find it?</a>'); return null; }
@@ -902,16 +895,6 @@ body.pv-open{overflow:hidden}`;
   $("#reports").addEventListener("click",e=>{ if(e.target.closest("[data-view-pdf]")) window.KAPIVA_VIEW(current); });
   form.addEventListener("submit",e=>{ e.preventDefault(); const v=validate(); if(v) lookup(v); else input.focus(); });
   $("#reset-btn").onclick=()=>{ results.hidden=true; input.value=""; setErr(null); errorSlot.innerHTML=""; try{const u=new URL(location.href);u.searchParams.delete("batch");history.replaceState(null,"",u);}catch(e){} $("#batch-lookup").scrollIntoView({behavior:"smooth"}); input.focus({preventScroll:true}); };
-
-  /* Category shortcuts: one click to a category's reports */
-  $("#cat-links").innerHTML = CATALOG.map(c=>`<a href="#/library/${c.id}">${esc(c.name)}</a>`).join("");
-
-  /* Browse by product */
-  const bt=$("#browse-toggle"), browse=$("#browse"), ps=$("#product-sel"), bs=$("#batch-sel"); const PRODS={};
-  CATALOG.forEach(c=>{ const g=document.createElement("optgroup"); g.label=c.name; c.products.forEach(p=>{PRODS[p.id]=p; g.insertAdjacentHTML("beforeend",`<option value="${p.id}">${esc(p.name)}</option>`);}); ps.appendChild(g); });
-  bt.onclick=()=>{ const o=browse.classList.toggle("open"); bt.setAttribute("aria-expanded",String(o)); if(o) ps.focus(); };
-  ps.onchange=()=>{ const p=PRODS[ps.value]; bs.innerHTML = p?'<option value="">Select a batch</option>'+p.batches.slice().reverse().map(b=>`<option>${b}</option>`).join(""):'<option value="">Select a product first</option>'; bs.disabled=!p; };
-  bs.onchange=()=>{ if(bs.value){ input.value=bs.value; setErr(null); lookup(bs.value);} };
 
   document.querySelectorAll("[data-focus-batch]").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); $("#batch-lookup").scrollIntoView({behavior:"smooth"}); setTimeout(()=>input.focus({preventScroll:true}),350); }));
   document.addEventListener("click",e=>{ const a=e.target.closest("[data-focus-batch]"); if(a && a.closest("#faq-list")){ e.preventDefault(); $("#batch-lookup").scrollIntoView({behavior:"smooth"}); setTimeout(()=>input.focus({preventScroll:true}),350);} });
