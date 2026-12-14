@@ -78,6 +78,9 @@
 .files .c-check{width:40px}
 .files .c-name{min-width:0}
 .fname{display:flex;align-items:center;gap:var(--s-3);min-width:0}
+.fopen{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.fopen:hover{color:var(--green-500);text-decoration:underline;text-underline-offset:3px}
+.sheet[data-open]{cursor:pointer}
 .pdf{width:36px;height:40px;border-radius:6px;background:var(--cream-200);color:var(--green-600);display:grid;place-items:center;font:700 9px/1 var(--font-display);letter-spacing:.04em;flex:0 0 auto;position:relative}
 .pdf::after{content:"";position:absolute;right:0;top:0;width:10px;height:10px;background:linear-gradient(225deg,var(--cream-100) 50%,var(--cream-300) 50%);border-radius:0 6px 0 2px}
 .fname b{display:block;font:var(--t-body-sm);font-weight:700;color:var(--ink-90)}
@@ -183,7 +186,7 @@ body:has(.bulk.show) .proto{display:none}
     <div>
       <span class="t-overline" style="color:var(--green-200)">Have a pack in hand?</span>
       <h2>Check one batch in seconds</h2>
-      <p>Enter the batch number from your pack to see its results, parameter by parameter.</p>
+      <p>Enter the batch number from your pack to open its lab report.</p>
     </div>
     <div class="actions"><a class="btn btn-light" href="lab-reports.html">Check your batch</a></div>
   </div>
@@ -278,18 +281,18 @@ body:has(.bulk.show) .proto{display:none}
     const all = list.length && list.every(f=>state.sel.has(f.batch));
     if(state.view==="grid") return `<label class="selall"><input type="checkbox" id="sel-all" ${all?"checked":""}> Select all (${list.length})</label><div class="fgrid">${list.map(f=>`
       <div class="fcard ${state.sel.has(f.batch)?"sel":""}">
-        <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div><b>${esc(f.batch)}</b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small></div>
-        <div class="acts"><small>${esc(f.productId)}</small><span><a class="btn-icon" href="lab-reports.html?batch=${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} report">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
+        <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet" data-open="${f.batch}" title="View report"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button></b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small></div>
+        <div class="acts"><small>${esc(f.productId)}</small><span><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
       </div>`).join("")}</div>`;
     return `<table class="files"><thead><tr>
         <th class="c-check"><input type="checkbox" id="sel-all" ${all?"checked":""} aria-label="Select all"></th>
         <th>Batch</th><th class="col-hide">Product code</th><th><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${list.map(f=>`<tr class="${state.sel.has(f.batch)?"sel":""}">
         <td><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"></td>
-        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b>${esc(f.batch)}${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
+        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button>${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
         <td class="col-hide"><span class="t-caption">${esc(f.productId)}</span></td>
-        <td><div class="acts"><a class="btn-icon" href="lab-reports.html?batch=${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} report">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
+        <td><div class="acts"><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
       </tr>`).join("")}</tbody></table>`;
   }
 
@@ -334,7 +337,7 @@ body:has(.bulk.show) .proto{display:none}
     if(e.target.id==="sel-all"){ visible.forEach(f=>e.target.checked?state.sel.add(f.batch):state.sel.delete(f.batch)); render(); return; }
     const b=e.target.dataset.sel; if(b){ e.target.checked?state.sel.add(b):state.sel.delete(b); render(); }
   });
-  $("#pane").addEventListener("click",e=>{ const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
+  $("#pane").addEventListener("click",e=>{ const o=e.target.closest("[data-open]"); if(o){ window.KAPIVA_VIEW(byBatch[o.dataset.open]); return; } const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
   $("#bulk-clear").onclick=()=>{ state.sel.clear(); render(); };
   $("#bulk-dl").onclick=()=>toast(`Zip of ${state.sel.size} reports disabled in prototype`);
 

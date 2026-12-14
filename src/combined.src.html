@@ -32,6 +32,9 @@
 .lookup .field input{text-transform:uppercase;letter-spacing:.06em;font-weight:500}
 .lookup .field input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
 .alt{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px dashed var(--ink-12);font:var(--t-body-sm)}
+.cat-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-3)}
+.cat-links a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--ink-12);border-radius:var(--r-pill);background:#fff;font:var(--t-body-sm);font-weight:600;color:var(--green-600);text-decoration:none}
+.cat-links a:hover{border-color:var(--green-500);background:var(--green-50)}
 .alt a,.alt button{font:var(--t-body-sm);font-weight:600;color:var(--green-500);text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0}
 .browse{display:none;gap:var(--s-3);margin-top:var(--s-3)}
 .browse.open{display:grid}
@@ -83,12 +86,8 @@
 .tbl-wrap tr:last-child td{border-bottom:none}
 td.good{color:var(--success);font-weight:600}
 .report-foot{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;justify-content:space-between;margin-top:var(--s-3)}
-.preview{margin-top:var(--s-3);border:1px dashed var(--ink-30);border-radius:var(--r-md);background:var(--cream-50);aspect-ratio:3/4;max-height:420px;display:grid;place-items:center;text-align:center;color:var(--ink-50);font:var(--t-caption);padding:var(--s-4)}
-.preview[hidden]{display:none}
 .report-static{cursor:default}
 .note{margin:0 0 var(--s-3);font:var(--t-body-sm);color:var(--ink-70)}
-.preview.pdf{display:block;aspect-ratio:auto;max-height:none;padding:0;border-style:solid;background:#fff;overflow:hidden}
-.preview.pdf iframe{display:block;width:100%;height:75vh;border:0}
 .res-foot{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;justify-content:space-between;margin-top:var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--ink-06)}
 .skel{display:grid;gap:var(--s-3);margin-top:var(--s-6)}
 .skel[hidden]{display:none}
@@ -251,6 +250,9 @@ td.good{color:var(--success);font-weight:600}
 .files .c-check{width:40px}
 .files .c-name{min-width:0}
 .fname{display:flex;align-items:center;gap:var(--s-3);min-width:0}
+.fopen{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.fopen:hover{color:var(--green-500);text-decoration:underline;text-underline-offset:3px}
+.sheet[data-open]{cursor:pointer}
 .pdf{width:36px;height:40px;border-radius:6px;background:var(--cream-200);color:var(--green-600);display:grid;place-items:center;font:700 9px/1 var(--font-display);letter-spacing:.04em;flex:0 0 auto;position:relative}
 .pdf::after{content:"";position:absolute;right:0;top:0;width:10px;height:10px;background:linear-gradient(225deg,var(--cream-100) 50%,var(--cream-300) 50%);border-radius:0 6px 0 2px}
 .fname b{display:block;font:var(--t-body-sm);font-weight:700;color:var(--ink-90)}
@@ -337,6 +339,7 @@ body:has(.bulk.show) .proto{display:none}
           <button type="button" id="browse-toggle" aria-expanded="false" aria-controls="browse">Can't read it? Pick your product</button>
           <a href="#/library">Browse all reports →</a>
         </div>
+        <nav class="cat-links" id="cat-links" aria-label="Browse reports by category"></nav>
         <div class="browse" id="browse">
           <div class="field"><label for="product-sel">Product</label><select id="product-sel"><option value="">Select a product</option></select></div>
           <div class="field"><label for="batch-sel">Batch</label><select id="batch-sel" disabled><option value="">Select a product first</option></select></div>
@@ -509,7 +512,7 @@ body:has(.bulk.show) .proto{display:none}
     <div>
       <span class="t-overline" style="color:var(--green-200)">Have a pack in hand?</span>
       <h2>Check one batch in seconds</h2>
-      <p>Enter the batch number from your pack to see its results, parameter by parameter.</p>
+      <p>Enter the batch number from your pack to open its lab report.</p>
     </div>
     <div class="actions"><a class="btn btn-light" href="#batch-lookup">Check your batch</a></div>
   </div>
@@ -572,7 +575,7 @@ body:has(.bulk.show) .proto{display:none}
       const d=await api(code);
       if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`We couldn't find batch <b>${esc(code)}</b>. Check the code on your pack. <a href="#find-batch">How to find it</a>`); input.focus(); return; }
       clearTimeout(st); skel.hidden=true;
-      render(d);
+      render(d); window.KAPIVA_VIEW(d,{noPopup:true});
       try{ const u=new URL(location.href); u.searchParams.set("batch",code); history.replaceState(null,"",u);}catch(e){}
     }catch(e){
       errorSlot.innerHTML=`<div class="banner error" role="alert"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg><div>Something went wrong on our side. Your batch number is saved.<div class="actions"><button class="btn btn-secondary btn-sm" type="button" id="retry">Try again</button></div></div></div>`;
@@ -580,7 +583,9 @@ body:has(.bulk.show) .proto{display:none}
     }finally{ clearTimeout(st); skel.hidden=true; loading(false); }
   }
 
+  let current=null;
   function render(d){
+    current=d;
     const pdf = esc(encodeURI(d.pdf));
     $("#results-h").textContent = `${d.product} · ${d.batch}`;
     $("#res-prod").src=d.img; $("#res-prod").alt=d.product; $("#prod-link").href=d.url;
@@ -593,22 +598,18 @@ body:has(.bulk.show) .proto{display:none}
       </div>
       <div class="report-body">
         <p class="note">${NOTE}</p>
-        <div class="report-foot"><button class="btn btn-primary btn-sm" type="button" data-preview aria-expanded="false" aria-controls="pv-report">View report</button>
-          <a class="t-caption" href="${pdf}" target="_blank" rel="noopener">Open in a new tab</a></div>
-        <div class="preview pdf" id="pv-report" data-src="${pdf}" hidden></div>
+        <div class="report-foot"><button class="btn btn-primary" type="button" data-view-pdf>View report</button></div>
       </div></li>`;
     $("#all-batches").href = `#/library/${d.categoryId}/${d.productId}`;
     results.hidden=false; $("#results-h").focus({preventScroll:true}); results.scrollIntoView({behavior:"smooth",block:"start"});
   }
 
-  $("#reports").addEventListener("click",e=>{
-    const p=e.target.closest("[data-preview]"); if(!p) return;
-    const box=document.getElementById(p.getAttribute("aria-controls")), open=p.getAttribute("aria-expanded")==="true";
-    if(!open && !box.firstChild) box.innerHTML = `<iframe src="${box.dataset.src}" title="Lab report PDF"></iframe>`;
-    box.hidden=open; p.setAttribute("aria-expanded",String(!open)); p.textContent=open?"View report":"Hide report";
-  });
+  $("#reports").addEventListener("click",e=>{ if(e.target.closest("[data-view-pdf]")) window.KAPIVA_VIEW(current); });
   form.addEventListener("submit",e=>{ e.preventDefault(); const v=validate(); if(v) lookup(v); else input.focus(); });
   $("#reset-btn").onclick=()=>{ results.hidden=true; input.value=""; setErr(null); errorSlot.innerHTML=""; try{const u=new URL(location.href);u.searchParams.delete("batch");history.replaceState(null,"",u);}catch(e){} $("#batch-lookup").scrollIntoView({behavior:"smooth"}); input.focus({preventScroll:true}); };
+
+  /* Category shortcuts: one click to a category's reports */
+  $("#cat-links").innerHTML = CATALOG.map(c=>`<a href="#/library/${c.id}">${esc(c.name)}</a>`).join("");
 
   /* Browse by product */
   const bt=$("#browse-toggle"), browse=$("#browse"), ps=$("#product-sel"), bs=$("#batch-sel"); const PRODS={};
@@ -704,18 +705,18 @@ body:has(.bulk.show) .proto{display:none}
     const all = list.length && list.every(f=>state.sel.has(f.batch));
     if(state.view==="grid") return `<label class="selall"><input type="checkbox" id="sel-all" ${all?"checked":""}> Select all (${list.length})</label><div class="fgrid">${list.map(f=>`
       <div class="fcard ${state.sel.has(f.batch)?"sel":""}">
-        <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div><b>${esc(f.batch)}</b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small></div>
-        <div class="acts"><small>${esc(f.productId)}</small><span><a class="btn-icon" href="#check/${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} report">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
+        <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet" data-open="${f.batch}" title="View report"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button></b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small></div>
+        <div class="acts"><small>${esc(f.productId)}</small><span><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
       </div>`).join("")}</div>`;
     return `<table class="files"><thead><tr>
         <th class="c-check"><input type="checkbox" id="sel-all" ${all?"checked":""} aria-label="Select all"></th>
         <th>Batch</th><th class="col-hide">Product code</th><th><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${list.map(f=>`<tr class="${state.sel.has(f.batch)?"sel":""}">
         <td><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"></td>
-        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b>${esc(f.batch)}${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
+        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button>${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
         <td class="col-hide"><span class="t-caption">${esc(f.productId)}</span></td>
-        <td><div class="acts"><a class="btn-icon" href="#check/${encodeURIComponent(f.batch)}" aria-label="View ${f.batch} report">${ICON.eye}</a><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
+        <td><div class="acts"><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
       </tr>`).join("")}</tbody></table>`;
   }
 
@@ -760,7 +761,7 @@ body:has(.bulk.show) .proto{display:none}
     if(e.target.id==="sel-all"){ visible.forEach(f=>e.target.checked?state.sel.add(f.batch):state.sel.delete(f.batch)); render(); return; }
     const b=e.target.dataset.sel; if(b){ e.target.checked?state.sel.add(b):state.sel.delete(b); render(); }
   });
-  $("#pane").addEventListener("click",e=>{ const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
+  $("#pane").addEventListener("click",e=>{ const o=e.target.closest("[data-open]"); if(o){ window.KAPIVA_VIEW(byBatch[o.dataset.open]); return; } const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
   $("#bulk-clear").onclick=()=>{ state.sel.clear(); render(); };
   $("#bulk-dl").onclick=()=>toast(`Zip of ${state.sel.size} reports disabled in prototype`);
 

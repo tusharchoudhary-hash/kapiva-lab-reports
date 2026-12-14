@@ -24,6 +24,7 @@ src/
   shared.css          Kapiva design tokens + shared components
   partials.html       site header, lab sub-nav, footer
   data.js             prototype catalogue (replace with API)
+  viewer.js           full-screen PDF viewer (new tab on phones)
   lookup.src.html     batch lookup view
   library.src.html    all-reports library view
 scripts/

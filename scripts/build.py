@@ -15,7 +15,7 @@ css=open(SRC/'shared.css').read()
 parts=open(SRC/'partials.html').read()
 header=parts.split('<!--HEADER-->')[1].split('<!--FOOTER-->')[0]
 footer=parts.split('<!--FOOTER-->')[1].split('<!--END-->')[0]
-data=open(SRC/'catalog.js').read()+chr(10)+open(SRC/'data.js').read()
+data=open(SRC/'catalog.js').read()+chr(10)+open(SRC/'data.js').read()+chr(10)+open(SRC/'viewer.js').read()
 FAQ=[
 ("How do I see the lab report for my product?","Find the batch number printed on your pack and enter it in the box at the top of this page. You can view the lab report for that batch or download it as a PDF.",
  'Find the batch number printed on your pack and <a href="#batch-lookup" data-focus-batch>enter it in the box at the top of this page</a>. You can view the lab report for that batch or download it as a PDF. To browse every product, see <a href="lab-reports-library.html">all reports</a>.'),
