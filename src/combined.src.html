@@ -2,7 +2,8 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F6F1">
 <title>Lab Reports by Batch Number | Kapiva</title>
 <meta name="description" content="Enter the batch number on your Kapiva pack to view and download the lab report for that exact batch.">
 <link rel="canonical" href="https://www.kapiva.in/lab-reports/">
@@ -11,20 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 {{SHARED_CSS}}
-/* ===== Hero — promo-card language (cream-200 ground + leaf orb) ===== */
+/* ===== Hero ===== */
 .hero{position:relative;overflow:hidden;margin-top:var(--s-6);border-radius:var(--r-2xl);background:var(--cream-200);padding:var(--s-8) var(--s-5) var(--s-6);display:grid;gap:var(--s-6)}
-.hero .devanagari{position:absolute;right:-8px;bottom:-14px;font:400 110px/1 "Tiro Devanagari Hindi",serif;color:var(--green-500);opacity:.06;pointer-events:none;user-select:none;white-space:nowrap}
-.hero-copy{position:relative;z-index:1;min-width:0}
+.hero-copy{position:relative;z-index:1;min-width:0;max-width:640px}
+.hero{background:transparent;border-radius:0;padding:var(--s-8) 0 var(--s-4)}
 .hero h1{margin:var(--s-2) 0 var(--s-3);color:var(--ink-90)}
-.hero h1 em{font-style:normal;color:var(--green-500)}
+.hero h1 em{font-style:normal;color:inherit}
 .hero .sub{margin:0;font:var(--t-body-lg);color:var(--ink-70);max-width:520px}
-.orb-wrap{position:relative;justify-self:center;width:200px;height:200px}
-.orb{width:100%;height:100%;border-radius:50%;border:6px solid #fff;background:url("{{BANNER}}") center 30%/cover;box-shadow:var(--shadow-md)}
-.orb-pill{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--r-pill);background:rgba(255,255,255,.95);box-shadow:var(--shadow-sm);font:var(--t-caption);font-weight:600;color:var(--green-700);white-space:nowrap}
-.orb-pill i{width:8px;height:8px;border-radius:50%;background:var(--success)}
-.orb-stat{position:absolute;top:10px;right:-18px;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:8px 12px;text-align:left}
-.orb-stat b{display:block;font:700 18px/1 var(--font-display);color:var(--green-500)}
-.orb-stat span{font:var(--t-caption);color:var(--ink-70)}
 
 /* Lookup form (inside hero) */
 .lookup{position:relative;z-index:1;margin-top:var(--s-6);background:#fff;border-radius:var(--r-lg);padding:var(--s-4);box-shadow:var(--shadow-sm)}
@@ -33,8 +27,6 @@
 .lookup .field input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
 .alt{margin-bottom:0;color:var(--ink-70);margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px dashed var(--ink-12);font:var(--t-body-sm)}
 .alt a{font:var(--t-body-sm);font-weight:600;color:var(--green-500);text-decoration:underline;text-underline-offset:3px;background:none;border:none;padding:0}
-.trust{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
-.trust .tag{background:transparent}
 
 /* Error banner */
 .banner{display:flex;gap:var(--s-3);align-items:flex-start;padding:var(--s-3) var(--s-4);border-radius:var(--r-md);font:var(--t-body-sm);margin-top:var(--s-3)}
@@ -45,66 +37,56 @@
 /* ===== Results ===== */
 .results-card{margin-top:var(--s-6);background:#fff;border-radius:var(--r-2xl);border:1px solid var(--ink-06);box-shadow:var(--shadow-sm);overflow:hidden}
 .results-card[hidden]{display:none}
-.res-top{background:var(--green-500);color:var(--cream-50);padding:var(--s-5);position:relative;overflow:hidden}
-.res-top::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:url("{{BANNER}}") center/cover;opacity:.25}
-.res-top > *{position:relative;z-index:1}
-.results-card .res-top{padding-right:128px}
-.res-top::after{display:none}
-.res-top .res-prod{position:absolute;right:var(--s-5);top:50%;transform:translateY(-50%);width:88px;height:88px;border-radius:50%;background:#fff;object-fit:contain;padding:6px;box-shadow:var(--shadow-md)}
-@media (min-width:768px){ .results-card .res-top{padding-right:200px} .res-top .res-prod{width:128px;height:128px;right:var(--s-8)} }
-.res-top .t-overline{color:var(--green-200)}
-.res-top h2{margin:var(--s-1) 0 var(--s-1);font:var(--t-h2);font-weight:700;color:#fff}
-.res-top p{margin:0;color:rgba(253,252,249,.8);font:var(--t-body-sm)}
-.res-top .ok{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s-3);padding:6px 12px;border-radius:var(--r-pill);background:rgba(253,252,249,.16);font:var(--t-caption);font-weight:600}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3) var(--s-4);margin:0;padding:var(--s-4) var(--s-5);background:var(--cream-100);border-bottom:1px solid var(--ink-06)}
-.summary dt{font:var(--t-caption);color:var(--ink-50)}
-.summary dd{margin:2px 0 0;font:var(--t-body-sm);font-weight:600}
-.summary .span2{grid-column:1/-1}
-.res-body{padding:var(--s-5)}
-.reports{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
-.report{border:1px solid var(--ink-12);border-radius:var(--r-lg);overflow:hidden;background:#fff}
-.report-head{display:flex;align-items:center;gap:var(--s-1);padding-right:var(--s-2)}
-.report-toggle{flex:1;display:flex;align-items:center;gap:var(--s-3);text-align:left;background:none;border:none;padding:var(--s-3) var(--s-2) var(--s-3) var(--s-4);min-height:64px}
-.report-ic{width:40px;height:40px;border-radius:var(--r-md);background:var(--green-100);color:var(--green-500);display:grid;place-items:center;flex:0 0 auto}
-.report-title{font:var(--t-body);font-weight:600;display:block}
-.report-meta{font:var(--t-caption);color:var(--ink-70);display:block;margin-top:2px}
-.chev{margin-left:auto;transition:transform var(--t-base) var(--ease);color:var(--ink-50);flex:0 0 auto}
-.report-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.report-dl .lbl{display:none}
-.report-body{padding:0 var(--s-4) var(--s-4)}
-.report-body[hidden]{display:none}
-.pass{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-sm);background:var(--success-bg);color:var(--success);font:var(--t-body-sm);font-weight:600;margin-bottom:var(--s-3)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--ink-12);border-radius:var(--r-md)}
-.tbl-wrap table{width:100%;border-collapse:collapse;font:var(--t-body-sm)}
-.tbl-wrap th,.tbl-wrap td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ink-06);white-space:nowrap}
-.tbl-wrap th{font:var(--t-caption);font-weight:600;color:var(--ink-70);background:var(--cream-100)}
-.tbl-wrap tr:last-child td{border-bottom:none}
-td.good{color:var(--success);font-weight:600}
-.report-foot{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;justify-content:space-between;margin-top:var(--s-3)}
-.report-static{cursor:default}
-.note{margin:0 0 var(--s-3);font:var(--t-body-sm);color:var(--ink-70)}
-.res-foot{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;justify-content:space-between;margin-top:var(--s-4);padding-top:var(--s-4);border-top:1px solid var(--ink-06)}
+/* ===== Result ===== */
+.results-card{margin-top:var(--s-5);background:#fff;border:1px solid var(--ink-12);border-radius:var(--r-lg);overflow:hidden}
+.results-card[hidden]{display:none}
+.res-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s-3) var(--s-4);align-items:center;padding:var(--s-5)}
+.res-prod[hidden]{display:none}
+.results-card.no-img .res-main{grid-template-columns:minmax(0,1fr)}
+.res-prod{width:72px;height:72px;border-radius:var(--r-md);object-fit:contain;background:#fff;border:1px solid var(--ink-06)}
+.res-info h2{margin:0;font:var(--t-h3);font-weight:700;color:var(--ink-90);outline:none}
+.res-info p{margin:4px 0 0;font:var(--t-body);color:var(--ink-70)}
+.res-actions{grid-column:1/-1;display:flex;gap:var(--s-2);flex-wrap:wrap}
+.res-actions .btn{flex:1 1 160px}
+.res-foot{display:flex;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap;padding:var(--s-3) var(--s-5);border-top:1px solid var(--ink-06);background:var(--cream-50);font:var(--t-body-sm)}
+.res-foot a,.res-foot button{font:var(--t-body-sm);font-weight:600;color:var(--green-500);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+@media (min-width:768px){ .results-card.no-img .res-main{grid-template-columns:minmax(0,1fr) auto} .res-main{grid-template-columns:auto minmax(0,1fr) auto;padding:var(--s-5) var(--s-6)} .res-actions{grid-column:auto} .res-actions .btn{flex:0 0 auto} .res-prod{width:88px;height:88px} .res-foot{padding:var(--s-3) var(--s-6)} }
+/* Pack photo beside the batch box (desktop) */
+.hero-pack{display:none;margin:0}
+.hero-pack .pack-photo{width:100%}
+.hero-pack figcaption{margin-top:var(--s-2);font:var(--t-caption);color:var(--ink-70);text-align:center}
+@media (min-width:1024px){ .hero{grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:var(--s-10)} .hero-pack{display:block} }
+.recent{margin:var(--s-2) 0 0;font:var(--t-body-sm);color:var(--ink-70)}
+.recent[hidden]{display:none}
+.recent button,.suggest button{font:var(--t-body-sm);font-weight:600;color:var(--green-600);background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--r-pill);padding:4px 12px;margin-left:4px;cursor:pointer}
+.recent button:hover,.suggest button:hover{background:var(--green-100)}
+.suggest{margin-top:var(--s-3);font:var(--t-body-sm);color:var(--ink-70);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.suggest button{margin:0}
+/* Report preview in the result card (desktop only) */
+.res-preview{position:relative;display:block;width:100%;height:440px;padding:0;border:0;border-top:1px solid var(--ink-06);background:#525659;cursor:zoom-in;overflow:hidden}
+.res-preview[hidden]{display:none}
+.res-preview iframe{width:100%;height:100%;border:0;pointer-events:none;display:block}
+.res-preview::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(to bottom,rgba(82,86,89,0),rgba(30,30,30,.55))}
+.res-preview .cta{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:1;background:#fff;color:var(--ink-90);font:var(--t-body-sm);font-weight:700;padding:10px 18px;border-radius:var(--r-pill);box-shadow:var(--shadow-md);transition:transform var(--t-base) var(--ease)}
+.res-preview:hover .cta,.res-preview:focus-visible .cta{transform:translateX(-50%) translateY(-2px)}
+/* Motion: only when the user hasn't asked for less */
+@media (prefers-reduced-motion:no-preference){
+  .field.shake{animation:shake .32s ease-in-out}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .results-card:not([hidden]){animation:rise .32s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  .suggest{animation:fadein .2s ease-out}
+  @keyframes fadein{from{opacity:0}}
+}
 .skel{display:grid;gap:var(--s-3);margin-top:var(--s-6)}
 .skel[hidden]{display:none}
 .sk{height:64px;border-radius:var(--r-lg);background:linear-gradient(90deg,var(--ink-06) 0%,rgba(30,30,30,.03) 50%,var(--ink-06) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
 .sk.lg{height:120px;border-radius:var(--r-2xl)}
 @keyframes shimmer{to{background-position:-200% 0}}
 
-/* ===== What we test — home "hero tile" language ===== */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
-.tile{background:#fff;border:1px solid var(--ink-12);border-radius:var(--r-lg);padding:var(--s-5) var(--s-3);display:grid;justify-items:center;text-align:center;gap:var(--s-2)}
-.tile .bub{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--green-50) 0%,var(--green-100) 55%,var(--green-200) 100%);display:grid;place-items:center;color:var(--green-600);margin-bottom:var(--s-1)}
-.tile h3{margin:0;font:var(--t-body);font-weight:700}
-.tile p{margin:0;font:var(--t-caption);color:var(--ink-70)}
+
 
 /* Evidence callout pattern */
-.evidence{margin-top:var(--s-6);background:var(--cream-200);border-radius:var(--r-2xl);padding:var(--s-5);display:grid;gap:var(--s-5)}
-.ev-card{background:#fff;border-left:2px solid var(--green-500);border-radius:0 var(--r-md) var(--r-md) 0;padding:var(--s-5)}
-.ev-card .claim{margin:var(--s-1) 0 var(--s-2);font:var(--t-h2);font-weight:700}
-.ev-card a{font:var(--t-body-sm);font-weight:700;text-decoration:none}
-.ev-list{margin:0;padding:0;list-style:none;display:grid;gap:var(--s-3)}
-.ev-list li{display:flex;gap:var(--s-3);align-items:flex-start;font:var(--t-body)}
-.ev-list .dot{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--green-500);display:grid;place-items:center;flex:0 0 auto}
 
 /* How to find */
 .find{display:grid;gap:var(--s-6);background:#fff;border-radius:var(--r-2xl);padding:var(--s-5);border:1px solid var(--ink-06)}
@@ -159,19 +141,10 @@ td.good{color:var(--success);font-weight:600}
 .cert .tag{margin-top:var(--s-1)}
 
 @media (min-width:768px){
-  .hero{grid-template-columns:1.25fr .75fr;align-items:center;padding:var(--s-12) var(--s-12)}
-  .orb-wrap{width:300px;height:300px}
-  .hero .devanagari{font-size:180px;bottom:-28px}
+  .hero{padding:var(--s-10) 0 var(--s-6)}
   .lookup{padding:var(--s-5)}
   .lookup-row{grid-template-columns:1fr auto;align-items:start}
   .lookup-row .btn{margin-top:22px}
-  .res-top{padding:var(--s-6) var(--s-8)}
-  .summary{grid-template-columns:repeat(4,1fr);padding:var(--s-5) var(--s-8)}
-  .summary .span2{grid-column:span 2}
-  .res-body{padding:var(--s-6) var(--s-8)}
-  .report-dl .lbl{display:inline}
-  .tiles{grid-template-columns:repeat(4,1fr)}
-  .evidence{grid-template-columns:1fr 1fr;align-items:center;padding:var(--s-8)}
   .find{grid-template-columns:1fr 1fr;align-items:center;padding:var(--s-8)}
   .certs{grid-template-columns:repeat(3,1fr)}
 }
@@ -218,6 +191,16 @@ td.good{color:var(--success);font-weight:600}
 .tree a[aria-current="page"]{background:var(--green-50);color:var(--green-600);font-weight:700}
 .tree a .ct{margin-left:auto;font:var(--t-caption);color:var(--ink-50)}
 .tree svg{flex:0 0 auto;color:var(--green-500)}
+.tree .tn{display:flex;align-items:center;gap:2px}
+.tree .tn a{flex:1;min-width:0}
+.tree .tw{flex:0 0 28px;height:28px;border:0;background:none;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--ink-50);cursor:pointer}
+.tree .tw:hover{background:var(--cream-100);color:var(--ink-90)}
+.tree .tw svg{color:inherit;transition:transform var(--t-base) var(--ease)}
+.tree .tw[aria-expanded="true"] svg{transform:rotate(90deg)}
+.tree ul ul[hidden]{display:none}
+.lib-hero p.updated{margin-top:var(--s-2);font:var(--t-caption);color:var(--ink-50)}
+.lib-hero p.updated:empty{display:none}
+@media (prefers-reduced-motion:no-preference){ .tree ul ul:not([hidden]){animation:treein .2s var(--ease)} @keyframes treein{from{opacity:0;transform:translateY(-4px)}} }
 
 .pane{min-width:0;background:#fff;border:1px solid var(--ink-06);border-radius:var(--r-lg);overflow:hidden}
 .pane-head{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--ink-06)}
@@ -241,6 +224,12 @@ td.good{color:var(--success);font-weight:600}
 .folder span{font:var(--t-caption);color:var(--ink-70)}
 .folder .go{margin-left:auto;color:var(--ink-30)}
 
+.folders>*{min-width:0}
+.folder>span:nth-child(2){min-width:0}
+.folder .stack{display:flex;flex:0 0 auto;width:76px}
+.folder .stack img{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink-12);margin-left:-18px}
+.folder .stack img:first-child{margin-left:0}
+.folder b{color:var(--ink-90)}
 /* Files — list view */
 .files{width:100%;border-collapse:collapse}
 .files th{font:var(--t-caption);font-weight:600;color:var(--ink-50);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ink-12);white-space:nowrap}
@@ -310,7 +299,12 @@ body:has(.bulk.show) .proto{display:none}
   .folders{grid-template-columns:repeat(3,1fr)}
   .fgrid{grid-template-columns:repeat(4,1fr)}
 }
+
+/* Pick the view before first paint, so a refresh on All reports never flashes the batch page */
+html.route-lib #view-lookup{display:none}
+html.route-lib #view-library{display:block}
 </style>
+<script>if(location.hash.indexOf("#/library")===0)document.documentElement.classList.add("route-lib");</script>
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body>
@@ -318,9 +312,7 @@ body:has(.bulk.show) .proto{display:none}
 <main class="wrap" id="view-lookup">
   <!-- HERO + LOOKUP -->
   <section class="hero" id="batch-lookup" aria-labelledby="hero-h">
-    <span class="devanagari" aria-hidden="true">शुद्धता</span>
     <div class="hero-copy">
-      <span class="t-overline">Batch-wise lab reports</span>
       <h1 class="t-display" id="hero-h">See the lab report for <em>your batch.</em></h1>
       <p class="sub">Enter the batch number on your pack to view and download its lab report, exactly as it was issued.</p>
 
@@ -335,76 +327,42 @@ body:has(.bulk.show) .proto{display:none}
             <button class="btn btn-primary" type="submit" id="submit-btn">View report</button>
           </div>
         </form>
-        <p class="alt">No batch number to hand? <a href="#/library">Find your product in all reports</a></p>
         <div id="error-slot" aria-live="assertive"></div>
-      </div>
-      <div class="trust" aria-label="Highlights">
-        <span class="tag">Report for your exact batch</span><span class="tag">Original PDF, as issued</span><span class="tag">Free download</span>
+        <p class="recent" id="recent" hidden>Last checked:<button type="button" id="recent-btn"></button></p>
+        <p class="alt">No batch number to hand? <a href="#/library">Find your product in all reports</a></p>
       </div>
     </div>
-    <div class="orb-wrap" aria-hidden="true">
-      <div class="orb"></div>
-      <div class="orb-stat"><b id="orb-n">&nbsp;</b><span>batch reports</span></div>
-      <div class="orb-pill"><i></i>Original lab PDFs</div>
-    </div>
+    <figure class="hero-pack" aria-hidden="true">
+      <div class="pack-photo"><img src="assets/packs/bottle.jpg" alt="" width="600" height="600"><span class="hl" style="left:31%;top:74.5%;width:39%;height:7.5%"><em>Batch no.</em></span></div>
+      <figcaption>Your batch number is printed here, next to the MFG and EXP dates.</figcaption>
+    </figure>
   </section>
 
   <div class="skel" id="skeleton" hidden aria-hidden="true"><div class="sk lg"></div><div class="sk"></div><div class="sk"></div></div>
 
   <!-- RESULTS -->
   <section class="results-card" id="results" hidden aria-live="polite" aria-labelledby="results-h">
-    <div class="res-top">
-      <img class="res-prod" id="res-prod" alt="" width="104" height="104"><span class="t-overline">Your batch</span>
-      <h2 id="results-h" tabindex="-1"></h2>
-      <p id="results-sub"></p>
-      <span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>Report for this exact batch</span>
-    </div>
-    <dl class="summary" id="summary"></dl>
-    <div class="res-body">
-      <ul class="reports" id="reports"></ul>
-      <div class="res-foot">
-        <span class="t-caption" id="verify-line">Shown exactly as issued. Questions about your report? Call <a href="tel:18002742575">1800-274-2575</a>.</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-ghost btn-sm" id="prod-link" href="https://www.kapiva.in" target="_blank" rel="noopener">View product</a>
-          <a class="btn btn-ghost btn-sm" id="all-batches" href="#/library">All batches of this product</a>
-          <button class="btn btn-secondary btn-sm" id="reset-btn" type="button">Check another batch</button>
-        </div>
+    <div class="res-main">
+      <img class="res-prod" id="res-prod" alt="" width="88" height="88">
+      <div class="res-info">
+        <h2 id="results-h" tabindex="-1"></h2>
+        <p id="results-sub"></p>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-primary" type="button" id="view-btn">View report</button>
+        <a class="btn btn-secondary" id="dl-btn" href="#" target="_blank" rel="noopener" download>Download PDF</a>
       </div>
     </div>
-  </section>
-
-  <!-- WHAT WE TEST -->
-  <section class="section" id="what-we-test" aria-labelledby="test-h">
-    <div class="section-head center">
-      <span class="t-overline">What a report can include</span>
-      <h2 id="test-h">What labs check for</h2>
-      <p>Tests vary by product and batch. Your PDF lists exactly which tests were done, with results and limits.</p>
-    </div>
-    <div class="tiles">
-      <div class="tile"><span class="bub" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="17" cy="18" r="2"/><circle cx="6" cy="17" r="1.5"/></svg></span><h3>Microbes</h3><p>Plate count, yeast &amp; mould, E. coli, Salmonella</p><span class="tag">Safety</span></div>
-      <div class="tile"><span class="bub" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Heavy metals</h3><p>Lead, arsenic, cadmium and mercury</p><span class="tag">Safety</span></div>
-      <div class="tile"><span class="bub" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4-3-7-6.5-7-10.5A7 7 0 0 1 12 3a7 7 0 0 1 7 7.5c0 4-3 7.5-7 10.5Z"/><path d="M12 8v5M12 16h.01"/></svg></span><h3>Aflatoxins &amp; pesticides</h3><p>Mould toxins and farm residues at trace levels</p><span class="tag">Purity</span></div>
-      <div class="tile"><span class="bub" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c9 0 14-5 14-14-9 0-14 5-14 14Z"/><path d="M5 19 13 11"/></svg></span><h3>Active compounds</h3><p>The level of key actives, where the report includes an assay</p><span class="tag">Potency</span></div>
-    </div>
-
-    <div class="evidence">
-      <div class="ev-card">
-        <span class="t-overline">Our promise</span>
-        <p class="claim">No summaries. Just the report.</p>
-        <a href="#batch-lookup" data-focus-batch>Check your batch →</a>
-      </div>
-      <ul class="ev-list">
-        <li><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg></span>Each batch number links to its own report</li>
-        <li><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg></span>Shown exactly as issued, nothing retyped</li>
-        <li><span class="dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg></span>Free to view and download as a PDF</li>
-      </ul>
+    <button class="res-preview" id="res-preview" type="button" aria-label="Open the full report" hidden><iframe tabindex="-1" aria-hidden="true" title="Report preview"></iframe><span class="cta">Open full report</span></button>
+    <div class="res-foot">
+      <a id="all-batches" href="#/library">Other batches of this product</a>
+      <button type="button" id="reset-btn">Check another batch</button>
     </div>
   </section>
 
   <!-- HOW TO FIND -->
   <section class="section" id="find-batch" aria-labelledby="find-h">
     <div class="section-head center">
-      <span class="t-overline">Batch number</span>
       <h2 id="find-h">How to find your batch number</h2>
       <p>It's printed on every pack, next to the manufacturing date, expiry date and MRP.</p>
     </div>
@@ -428,7 +386,6 @@ body:has(.bulk.show) .proto{display:none}
   <!-- FAQ -->
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="section-head center">
-      <span class="t-overline">FAQ</span>
       <h2 id="faq-h">Questions about our lab reports</h2>
     </div>
     <div class="faq" id="faq-list"></div>
@@ -437,21 +394,19 @@ body:has(.bulk.show) .proto{display:none}
   <!-- CERTIFICATIONS -->
   <section class="section" id="certifications" aria-labelledby="cert-h">
     <div class="section-head center">
-      <span class="t-overline">Our certifications</span>
-      <h2 id="cert-h">Quality you can check</h2>
+      <h2 id="cert-h">Certifications</h2>
     </div>
     <div class="certs">
-      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-GMP" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M3 20V10l5 3V10l5 3V6h3l1 14z"/><path d="M3 20h18"/><path d="M7 17h2M12 17h2"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">GMP</text></svg><img class="logo" src="assets/certs/gmp.svg" alt="GMP logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">GMP</div><div class="d">Good Manufacturing Practice</div><span class="tag solid">Certified facilities</span></div>
-      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-FSSAI" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M12 12c0-4 2-7 5-8-1 3-2 6-5 8z"/><path d="M12 12c-1-2-3-3-5-3 1 2 2 3 5 3z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">FSSAI</text></svg><img class="logo" src="assets/certs/fssai.png" alt="FSSAI logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">FSSAI</div><div class="d">Food Safety &amp; Standards Authority of India</div><span class="tag solid">Licensed</span></div>
-      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-AYUSH" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M5 13h14l-2 7H7z"/><path d="M14 13 19 4"/><path d="M8 13c0-3 2-5 4-5"/><path d="M12 8c1-2 3-3 5-3"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">AYUSH</text></svg><img class="logo" src="assets/certs/ayush.png" alt="AYUSH logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">AYUSH</div><div class="d">Ministry of AYUSH, Govt. of India</div><span class="tag solid">Licensed</span></div>
-      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-ISO" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.2 3.5 5 3.5 8s-1 5.8-3.5 8c-2.5-2.2-3.5-5-3.5-8s1-5.8 3.5-8z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">ISO</text></svg><img class="logo" src="assets/certs/iso.svg" alt="ISO logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">ISO</div><div class="d">Quality management system</div><span class="tag solid">Certified</span></div>
-      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-TRUSTED" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="m12 5 2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 15.8 7.8 18l.8-4.7L5.2 10l4.7-.7z"/><path d="M4 20c1-1 2-1.5 3-1.5M20 20c-1-1-2-1.5-3-1.5"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">TRUSTED</text></svg><img class="logo" src="assets/certs/most-trusted-brand.png" alt="Most Trusted Brand logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">Most Trusted Brand</div><div class="d">Consumer recognition</div><span class="tag solid">Award</span></div>
+      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-GMP" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M3 20V10l5 3V10l5 3V6h3l1 14z"/><path d="M3 20h18"/><path d="M7 17h2M12 17h2"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">GMP</text></svg><img class="logo" src="assets/certs/gmp.svg" alt="GMP logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">GMP</div><div class="d">Good Manufacturing Practice</div></div>
+      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-FSSAI" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M12 12c0-4 2-7 5-8-1 3-2 6-5 8z"/><path d="M12 12c-1-2-3-3-5-3 1 2 2 3 5 3z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">FSSAI</text></svg><img class="logo" src="assets/certs/fssai.png" alt="FSSAI logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">FSSAI</div><div class="d">Food Safety &amp; Standards Authority of India</div></div>
+      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-AYUSH" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M5 13h14l-2 7H7z"/><path d="M14 13 19 4"/><path d="M8 13c0-3 2-5 4-5"/><path d="M12 8c1-2 3-3 5-3"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">AYUSH</text></svg><img class="logo" src="assets/certs/ayush.png" alt="AYUSH logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">AYUSH</div><div class="d">Ministry of AYUSH, Govt. of India</div></div>
+      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-ISO" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.2 3.5 5 3.5 8s-1 5.8-3.5 8c-2.5-2.2-3.5-5-3.5-8s1-5.8 3.5-8z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">ISO</text></svg><img class="logo" src="assets/certs/iso.svg" alt="ISO logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">ISO</div><div class="d">Quality management system</div></div>
+      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-TRUSTED" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="m12 5 2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 15.8 7.8 18l.8-4.7L5.2 10l4.7-.7z"/><path d="M4 20c1-1 2-1.5 3-1.5M20 20c-1-1-2-1.5-3-1.5"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">TRUSTED</text></svg><img class="logo" src="assets/certs/most-trusted-brand.png" alt="Most Trusted Brand logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">Most Trusted Brand</div><div class="d">Consumer recognition</div></div>
     </div>
   </section>
 
   <div class="help">
     <div>
-      <span class="t-overline" style="color:var(--green-200)">Need help?</span>
       <h2>Still can't find your report?</h2>
       <p>Send us a photo of your pack and we'll share the report for your batch.</p>
     </div>
@@ -466,6 +421,7 @@ body:has(.bulk.show) .proto{display:none}
     <span class="t-overline">Lab reports library</span>
     <h1 class="t-display" id="lib-h">All lab reports, by product.</h1>
     <p>Browse and download the lab report for each batch, organised like a folder. Each report is the original PDF, as issued.</p>
+    <p class="updated" id="updated"></p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -540,18 +496,14 @@ body:has(.bulk.show) .proto{display:none}
   /* FAQ render (same source as JSON-LD) */
   $("#faq-list").innerHTML = FAQS.map((f,i)=>`<details name="faq" ${i===0?"open":""}><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>${f.html||esc(f.a)}</p></div></details>`).join("");
 
-  const NOTE = "This is the original report for your batch. The tests done, the results, the limits and the lab that issued it are all in the PDF.";
-  const ICON_DOC = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>';
-  const ICON_DL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   async function api(code){ if(code.startsWith("ERR")) throw new Error("net"); await window.KAPIVA_LAB.ready; return window.KAPIVA_LAB.findBatch(code); }
-  { const n=$("#orb-n"); if(n) n.textContent = window.KAPIVA_LAB.files.length.toLocaleString("en-IN"); }
 
   /* Elements */
   const form=$("#lookup-form"), input=$("#batch"), field=$("#batch-field"), hint=$("#batch-hint"), btn=$("#submit-btn"), errorSlot=$("#error-slot"), skel=$("#skeleton"), results=$("#results");
   const DEFAULT_HINT = hint.innerHTML, FORMAT=/^(?=.*[A-Z])(?=.*\d)[A-Z0-9-]{4,20}$/;
   let last="";
   const norm = v => v.trim().toUpperCase().replace(/\s+/g,"");
-  function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.add("error");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
+  function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.remove("shake"); void field.offsetWidth; field.classList.add("error","shake");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
   function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View report'; }
   function validate(){ const v=norm(input.value); input.value=v;
     if(!v){ setErr('Enter the batch number from your pack. <a href="#find-batch">Where do I find it?</a>'); return null; }
@@ -560,14 +512,32 @@ body:has(.bulk.show) .proto{display:none}
   input.addEventListener("blur",()=>{ if(input.value) validate(); });
   input.addEventListener("input",()=>{ if(field.classList.contains("error")) setErr(null); });
 
+  field.addEventListener("animationend",()=>field.classList.remove("shake"));
+
+  /* "Did you mean": batches within two edits of what was typed */
+  const KEYS = window.KAPIVA_LAB.files.map(f=>[f.batch.toUpperCase().replace(/[^A-Z0-9]/g,""),f.batch]);
+  function dist(a,b){ if(Math.abs(a.length-b.length)>2) return 9; let prev=[...Array(b.length+1).keys()];
+    for(let i=1;i<=a.length;i++){ const cur=[i]; for(let j=1;j<=b.length;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; } return prev[b.length]; }
+  function nearest(code){ const k=code.replace(/[^A-Z0-9]/g,""); const seen=new Set();
+    return KEYS.map(([kk,b])=>[dist(k,kk),b]).filter(([d,b])=>d<=2&&!seen.has(b)&&seen.add(b)).sort((x,y)=>x[0]-y[0]||x[1].localeCompare(y[1],undefined,{numeric:true})).slice(0,3).map(x=>x[1]); }
+  errorSlot.addEventListener("click",e=>{ const b=e.target.closest("[data-try]"); if(b){ input.value=b.dataset.try; setErr(null); lookup(b.dataset.try); } });
+
+  /* Remember the last batch on this device */
+  const RECENT="kapiva-last-batch";
+  function showRecent(){ let v=null; try{ v=localStorage.getItem(RECENT); }catch(e){} const r=$("#recent"); if(v && r){ $("#recent-btn").textContent=v; r.hidden=false; } }
+  $("#recent-btn").onclick=()=>{ const v=$("#recent-btn").textContent; input.value=v; setErr(null); lookup(v); };
+  showRecent();
+
   async function lookup(code){
     last=code; errorSlot.innerHTML=""; results.hidden=true; loading(true);
     const st=setTimeout(()=>skel.hidden=false,300);
     try{
       const d=await api(code);
-      if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`We couldn't find batch <b>${esc(code)}</b>. Check the code on your pack. <a href="#find-batch">How to find it</a>`); input.focus(); return; }
+      if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`We couldn't find batch <b>${esc(code)}</b>. Check the code on your pack. <a href="#find-batch">How to find it</a>`);
+        const near=nearest(code); if(near.length) errorSlot.innerHTML=`<div class="suggest">Did you mean${near.map(b=>`<button type="button" data-try="${esc(b)}">${esc(b)}</button>`).join("")}</div>`;
+        input.focus(); return; }
       clearTimeout(st); skel.hidden=true;
-      render(d); window.KAPIVA_VIEW(d,{noPopup:true});
+      render(d);
       try{ const u=new URL(location.href); u.searchParams.set("batch",code); history.replaceState(null,"",u);}catch(e){}
     }catch(e){
       errorSlot.innerHTML=`<div class="banner error" role="alert"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg><div>Something went wrong on our side. Your batch number is saved.<div class="actions"><button class="btn btn-secondary btn-sm" type="button" id="retry">Try again</button></div></div></div>`;
@@ -578,27 +548,20 @@ body:has(.bulk.show) .proto{display:none}
   let current=null;
   function render(d){
     current=d;
-    const pdf = esc(encodeURI(d.pdf));
-    $("#results-h").textContent = `${d.product} · ${d.batch}`;
-    $("#res-prod").src=d.img; $("#res-prod").alt=d.product; $("#prod-link").href=d.url;
-    $("#results-sub").textContent = "Lab report for this batch";
-    $("#summary").innerHTML = `<div><dt>Product</dt><dd>${esc(d.product)}</dd></div><div><dt>Batch number</dt><dd>${esc(d.batch)}</dd></div><div><dt>Category</dt><dd>${esc(d.category)}</dd></div><div><dt>Product code</dt><dd>${esc(d.productId)}</dd></div>`;
-    $("#reports").innerHTML = `<li class="report"><div class="report-head">
-        <div class="report-toggle report-static"><span class="report-ic" aria-hidden="true">${ICON_DOC}</span>
-          <span><span class="report-title">Lab report · ${esc(d.batch)}</span><span class="report-meta">Original PDF, as issued</span></span></div>
-        <a class="btn btn-ghost btn-sm report-dl" href="${pdf}" target="_blank" rel="noopener" download aria-label="Download the lab report PDF for ${esc(d.batch)}">${ICON_DL}<span class="lbl">Download PDF</span></a>
-      </div>
-      <div class="report-body">
-        <p class="note">${NOTE}</p>
-        <div class="report-foot"><button class="btn btn-primary" type="button" data-view-pdf>View report</button></div>
-      </div></li>`;
+    $("#results-h").textContent = d.product;
+    $("#results-sub").textContent = `Batch ${d.batch}`;
+    const im=$("#res-prod"); const real=d.img && !/favicon/.test(d.img); im.hidden=!real; if(real){ im.src=d.img; im.onerror=()=>{ im.hidden=true; }; } results.classList.toggle("no-img",!real);
+    const dl=$("#dl-btn"); dl.href=encodeURI(d.pdf); dl.setAttribute("aria-label",`Download the lab report PDF for batch ${d.batch}`);
     $("#all-batches").href = `#/library/${d.categoryId}/${d.productId}`;
+    const pv=$("#res-preview"); pv.hidden=!window.KAPIVA_VIEW.inline(); if(!pv.hidden) pv.querySelector("iframe").src=encodeURI(d.pdf)+"#page=1&toolbar=0&navpanes=0&view=FitH";
+    try{ localStorage.setItem(RECENT,d.batch); }catch(e){} $("#recent").hidden=true;
     results.hidden=false; $("#results-h").focus({preventScroll:true}); results.scrollIntoView({behavior:"smooth",block:"start"});
   }
 
-  $("#reports").addEventListener("click",e=>{ if(e.target.closest("[data-view-pdf]")) window.KAPIVA_VIEW(current); });
+  $("#view-btn").onclick=()=>window.KAPIVA_VIEW(current);
+  $("#res-preview").onclick=()=>window.KAPIVA_VIEW(current);
   form.addEventListener("submit",e=>{ e.preventDefault(); const v=validate(); if(v) lookup(v); else input.focus(); });
-  $("#reset-btn").onclick=()=>{ results.hidden=true; input.value=""; setErr(null); errorSlot.innerHTML=""; try{const u=new URL(location.href);u.searchParams.delete("batch");history.replaceState(null,"",u);}catch(e){} $("#batch-lookup").scrollIntoView({behavior:"smooth"}); input.focus({preventScroll:true}); };
+  $("#reset-btn").onclick=()=>{ showRecent(); results.hidden=true; input.value=""; setErr(null); errorSlot.innerHTML=""; try{const u=new URL(location.href);u.searchParams.delete("batch");history.replaceState(null,"",u);}catch(e){} $("#batch-lookup").scrollIntoView({behavior:"smooth"}); input.focus({preventScroll:true}); };
 
   document.querySelectorAll("[data-focus-batch]").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); $("#batch-lookup").scrollIntoView({behavior:"smooth"}); setTimeout(()=>input.focus({preventScroll:true}),350); }));
   document.addEventListener("click",e=>{ const a=e.target.closest("[data-focus-batch]"); if(a && a.closest("#faq-list")){ e.preventDefault(); $("#batch-lookup").scrollIntoView({behavior:"smooth"}); setTimeout(()=>input.focus({preventScroll:true}),350);} });
@@ -629,6 +592,7 @@ body:has(.bulk.show) .proto{display:none}
     folder:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     folderSm:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     home:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>',
+    chevSm:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>',
     chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>',
     dl:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     eye:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
@@ -642,6 +606,7 @@ body:has(.bulk.show) .proto{display:none}
   /* Stats */
   const renderStats = ()=>{ $("#stats").innerHTML = [[CATALOG.length,"categories"],[Object.keys(prodById).length,"products"],[files.length.toLocaleString("en-IN"),"batch reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
   renderStats();
+  { const d=window.KAPIVA_LAB.snapshotDate, u=$("#updated"); if(d&&u) u.textContent = "Reports updated "+new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
 
   /* Routing via hash: #/cat/prod */
   function readHash(){ const [,lib,c,p] = location.hash.replace(/^#/,"").split("/"); state.cat = catById[c]?c:null; state.prod = state.cat && prodById[p] && prodById[p].catId===c ? p : null; }
@@ -654,13 +619,17 @@ body:has(.bulk.show) .proto{display:none}
   }
   $("#cat-chips").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(b) go(b.dataset.cat||null,null); });
 
-  /* Tree */
+  /* Tree: categories collapse; the one you're in opens */
+  const treeOpen = new Set();
   function renderTree(){
+    if(state.cat) treeOpen.add(state.cat);
     const cur = (c,p)=> (state.cat===c && state.prod===p && !state.q) ? 'aria-current="page"' : "";
     $("#tree").innerHTML = `<li><a href="#/library" ${cur(null,null)}>${ICON.home}All reports<span class="ct">${files.length}</span></a></li>` +
-      CATALOG.map(c=>`<li><a href="#/library/${c.id}" ${cur(c.id,null)}>${ICON.folderSm}${esc(c.name)}<span class="ct">${countFor(c.id)}</span></a>
-        <ul>${c.products.map(p=>`<li><a href="#/library/${c.id}/${p.id}" ${cur(c.id,p.id)}>${ICON.folderSm}${esc(p.name)}<span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`).join("");
+      CATALOG.map(c=>{ const o=treeOpen.has(c.id); return `<li><div class="tn"><button class="tw" type="button" data-tw="${c.id}" aria-expanded="${o}" aria-controls="tw-${c.id}" aria-label="${o?"Hide":"Show"} products in ${esc(c.name)}">${ICON.chevSm}</button><a href="#/library/${c.id}" ${cur(c.id,null)}>${ICON.folderSm}${esc(c.name)}<span class="ct">${countFor(c.id)}</span></a></div>
+        <ul id="tw-${c.id}" ${o?"":"hidden"}>${c.products.map(p=>`<li><a href="#/library/${c.id}/${p.id}" ${cur(c.id,p.id)}>${ICON.folderSm}${esc(p.name)}<span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`; }).join("");
   }
+  $("#tree").addEventListener("click",e=>{ const t=e.target.closest("[data-tw]"); if(!t) return; const id=t.dataset.tw, o=!treeOpen.has(id);
+    o?treeOpen.add(id):treeOpen.delete(id); t.setAttribute("aria-expanded",String(o)); t.setAttribute("aria-label",`${o?"Hide":"Show"} products in ${catById[id].name}`); document.getElementById("tw-"+id).hidden=!o; });
 
   /* Path */
   function renderPath(){
@@ -681,7 +650,12 @@ body:has(.bulk.show) .proto{display:none}
     return l;
   }
 
-  function folderCard(href,name,sub,img){ return `<a class="folder" href="${href}"><span class="fi${img?" ph":""}">${img?`<img src="${img}" alt="" width="44" height="44" loading="lazy">`:ICON.folder}</span><span><b>${esc(name)}</b><span>${sub}</span></span><span class="go">${ICON.chev}</span></a>`; }
+  const realImg = i => i && !/favicon/.test(i);
+  function folderCard(href,name,sub,img,stack){
+    const media = stack && stack.length ? `<span class="stack">${stack.slice(0,3).map(i=>`<img src="${i}" alt="" width="40" height="40" loading="lazy" onerror="this.remove()">`).join("")}</span>`
+      : `<span class="fi${realImg(img)?" ph":""}">${realImg(img)?`<img src="${img}" alt="" width="44" height="44" loading="lazy" onerror="this.parentNode.classList.remove('ph');this.outerHTML=ICON_FOLDER">`:ICON.folder}</span>`;
+    return `<a class="folder" href="${href}">${media}<span><b>${esc(name)}</b><span>${sub}</span></span><span class="go">${ICON.chev}</span></a>`; }
+  window.ICON_FOLDER = ICON.folder;
 
   function fileRows(list, showPath){
     const all = list.length && list.every(f=>state.sel.has(f.batch));
@@ -714,7 +688,7 @@ body:has(.bulk.show) .proto{display:none}
     } else if(!state.cat){
       visible = sorted(files).slice(0,8);
       meta = `${CATALOG.length} folders`;
-      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(`#/library/${c.id}`,c.name,`${c.products.length} products · ${countFor(c.id)} batches`)).join("")}</div>
+      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(`#/library/${c.id}`,c.name,`${c.products.length} product${c.products.length===1?"":"s"} · ${countFor(c.id)} batches`,null,c.products.map(p=>p.img).filter(realImg))).join("")}</div>
               <div class="group-label">Recently added</div>${fileRows(visible,true)}`;
     } else if(!state.prod){
       const c=catById[state.cat];
@@ -770,7 +744,7 @@ body:has(.bulk.show) .proto{display:none}
   function route(){
     const h=location.hash; const lib=h.startsWith("#/library");
     const next = lib?"lib":"lookup";
-    vL.hidden=lib; vB.hidden=!lib;
+    vL.hidden=lib; vB.hidden=!lib; document.documentElement.classList.toggle("route-lib",lib);
     segL.toggleAttribute("aria-current",!lib); segB.toggleAttribute("aria-current",lib);
     if(!lib){ segL.setAttribute("aria-current","page"); } else { segB.setAttribute("aria-current","page"); }
     crumb.innerHTML = lib ? '<a href="#batch-lookup">Lab Reports</a><span class="sep">/</span><span aria-current="page">All reports</span>' : '<span aria-current="page">Lab Reports</span>';

@@ -2,7 +2,8 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F6F1">
 <title>All Lab Reports | Kapiva</title>
 <meta name="description" content="Browse and download batch-wise lab reports for Kapiva products.">
 <link rel="canonical" href="https://www.kapiva.in/lab-reports/all/">
@@ -51,6 +52,16 @@
 .tree a[aria-current="page"]{background:var(--green-50);color:var(--green-600);font-weight:700}
 .tree a .ct{margin-left:auto;font:var(--t-caption);color:var(--ink-50)}
 .tree svg{flex:0 0 auto;color:var(--green-500)}
+.tree .tn{display:flex;align-items:center;gap:2px}
+.tree .tn a{flex:1;min-width:0}
+.tree .tw{flex:0 0 28px;height:28px;border:0;background:none;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--ink-50);cursor:pointer}
+.tree .tw:hover{background:var(--cream-100);color:var(--ink-90)}
+.tree .tw svg{color:inherit;transition:transform var(--t-base) var(--ease)}
+.tree .tw[aria-expanded="true"] svg{transform:rotate(90deg)}
+.tree ul ul[hidden]{display:none}
+.lib-hero p.updated{margin-top:var(--s-2);font:var(--t-caption);color:var(--ink-50)}
+.lib-hero p.updated:empty{display:none}
+@media (prefers-reduced-motion:no-preference){ .tree ul ul:not([hidden]){animation:treein .2s var(--ease)} @keyframes treein{from{opacity:0;transform:translateY(-4px)}} }
 
 .pane{min-width:0;background:#fff;border:1px solid var(--ink-06);border-radius:var(--r-lg);overflow:hidden}
 .pane-head{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--ink-06)}
@@ -74,6 +85,12 @@
 .folder span{font:var(--t-caption);color:var(--ink-70)}
 .folder .go{margin-left:auto;color:var(--ink-30)}
 
+.folders>*{min-width:0}
+.folder>span:nth-child(2){min-width:0}
+.folder .stack{display:flex;flex:0 0 auto;width:76px}
+.folder .stack img{width:40px;height:40px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink-12);margin-left:-18px}
+.folder .stack img:first-child{margin-left:0}
+.folder b{color:var(--ink-90)}
 /* Files — list view */
 .files{width:100%;border-collapse:collapse}
 .files th{font:var(--t-caption);font-weight:600;color:var(--ink-50);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ink-12);white-space:nowrap}
@@ -153,6 +170,7 @@ body:has(.bulk.show) .proto{display:none}
     <span class="t-overline">Lab reports library</span>
     <h1 class="t-display" id="lib-h">All lab reports, by product.</h1>
     <p>Browse and download the lab report for each batch, organised like a folder. Each report is the original PDF, as issued.</p>
+    <p class="updated" id="updated"></p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -228,6 +246,7 @@ body:has(.bulk.show) .proto{display:none}
     folder:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     folderSm:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
     home:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>',
+    chevSm:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg>',
     chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>',
     dl:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     eye:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
@@ -241,6 +260,7 @@ body:has(.bulk.show) .proto{display:none}
   /* Stats */
   const renderStats = ()=>{ $("#stats").innerHTML = [[CATALOG.length,"categories"],[Object.keys(prodById).length,"products"],[files.length.toLocaleString("en-IN"),"batch reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
   renderStats();
+  { const d=window.KAPIVA_LAB.snapshotDate, u=$("#updated"); if(d&&u) u.textContent = "Reports updated "+new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); }
 
   /* Routing via hash: #/cat/prod */
   function readHash(){ const [,c,p] = location.hash.replace(/^#/,"").split("/"); state.cat = catById[c]?c:null; state.prod = state.cat && prodById[p] && prodById[p].catId===c ? p : null; }
@@ -253,13 +273,17 @@ body:has(.bulk.show) .proto{display:none}
   }
   $("#cat-chips").addEventListener("click",e=>{ const b=e.target.closest("[data-cat]"); if(b) go(b.dataset.cat||null,null); });
 
-  /* Tree */
+  /* Tree: categories collapse; the one you're in opens */
+  const treeOpen = new Set();
   function renderTree(){
+    if(state.cat) treeOpen.add(state.cat);
     const cur = (c,p)=> (state.cat===c && state.prod===p && !state.q) ? 'aria-current="page"' : "";
     $("#tree").innerHTML = `<li><a href="#/" ${cur(null,null)}>${ICON.home}All reports<span class="ct">${files.length}</span></a></li>` +
-      CATALOG.map(c=>`<li><a href="#/${c.id}" ${cur(c.id,null)}>${ICON.folderSm}${esc(c.name)}<span class="ct">${countFor(c.id)}</span></a>
-        <ul>${c.products.map(p=>`<li><a href="#/${c.id}/${p.id}" ${cur(c.id,p.id)}>${ICON.folderSm}${esc(p.name)}<span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`).join("");
+      CATALOG.map(c=>{ const o=treeOpen.has(c.id); return `<li><div class="tn"><button class="tw" type="button" data-tw="${c.id}" aria-expanded="${o}" aria-controls="tw-${c.id}" aria-label="${o?"Hide":"Show"} products in ${esc(c.name)}">${ICON.chevSm}</button><a href="#/${c.id}" ${cur(c.id,null)}>${ICON.folderSm}${esc(c.name)}<span class="ct">${countFor(c.id)}</span></a></div>
+        <ul id="tw-${c.id}" ${o?"":"hidden"}>${c.products.map(p=>`<li><a href="#/${c.id}/${p.id}" ${cur(c.id,p.id)}>${ICON.folderSm}${esc(p.name)}<span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`; }).join("");
   }
+  $("#tree").addEventListener("click",e=>{ const t=e.target.closest("[data-tw]"); if(!t) return; const id=t.dataset.tw, o=!treeOpen.has(id);
+    o?treeOpen.add(id):treeOpen.delete(id); t.setAttribute("aria-expanded",String(o)); t.setAttribute("aria-label",`${o?"Hide":"Show"} products in ${catById[id].name}`); document.getElementById("tw-"+id).hidden=!o; });
 
   /* Path */
   function renderPath(){
@@ -280,7 +304,12 @@ body:has(.bulk.show) .proto{display:none}
     return l;
   }
 
-  function folderCard(href,name,sub,img){ return `<a class="folder" href="${href}"><span class="fi${img?" ph":""}">${img?`<img src="${img}" alt="" width="44" height="44" loading="lazy">`:ICON.folder}</span><span><b>${esc(name)}</b><span>${sub}</span></span><span class="go">${ICON.chev}</span></a>`; }
+  const realImg = i => i && !/favicon/.test(i);
+  function folderCard(href,name,sub,img,stack){
+    const media = stack && stack.length ? `<span class="stack">${stack.slice(0,3).map(i=>`<img src="${i}" alt="" width="40" height="40" loading="lazy" onerror="this.remove()">`).join("")}</span>`
+      : `<span class="fi${realImg(img)?" ph":""}">${realImg(img)?`<img src="${img}" alt="" width="44" height="44" loading="lazy" onerror="this.parentNode.classList.remove('ph');this.outerHTML=ICON_FOLDER">`:ICON.folder}</span>`;
+    return `<a class="folder" href="${href}">${media}<span><b>${esc(name)}</b><span>${sub}</span></span><span class="go">${ICON.chev}</span></a>`; }
+  window.ICON_FOLDER = ICON.folder;
 
   function fileRows(list, showPath){
     const all = list.length && list.every(f=>state.sel.has(f.batch));
@@ -313,7 +342,7 @@ body:has(.bulk.show) .proto{display:none}
     } else if(!state.cat){
       visible = sorted(files).slice(0,8);
       meta = `${CATALOG.length} folders`;
-      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(`#/${c.id}`,c.name,`${c.products.length} products · ${countFor(c.id)} batches`)).join("")}</div>
+      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(`#/${c.id}`,c.name,`${c.products.length} product${c.products.length===1?"":"s"} · ${countFor(c.id)} batches`,null,c.products.map(p=>p.img).filter(realImg))).join("")}</div>
               <div class="group-label">Recently added</div>${fileRows(visible,true)}`;
     } else if(!state.prod){
       const c=catById[state.cat];

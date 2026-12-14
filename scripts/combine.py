@@ -49,7 +49,7 @@ router='''
   function route(){
     const h=location.hash; const lib=h.startsWith("#/library");
     const next = lib?"lib":"lookup";
-    vL.hidden=lib; vB.hidden=!lib;
+    vL.hidden=lib; vB.hidden=!lib; document.documentElement.classList.toggle("route-lib",lib);
     segL.toggleAttribute("aria-current",!lib); segB.toggleAttribute("aria-current",lib);
     if(!lib){ segL.setAttribute("aria-current","page"); } else { segB.setAttribute("aria-current","page"); }
     crumb.innerHTML = lib ? '<a href="#batch-lookup">Lab Reports</a><span class="sep">/</span><span aria-current="page">All reports</span>' : '<span aria-current="page">Lab Reports</span>';
@@ -83,7 +83,12 @@ proto='''<div class="proto">
 l_main=re.sub(r'<div class="proto">.*?</div>\s*</div>\s*$','',l_main,flags=re.S) if '<div class="proto">' in l_main else l_main
 b_main=re.sub(r'<div class="proto">.*?</button>\s*</div>','',b_main,flags=re.S)
 head=L[:L.index('{{SHARED_CSS}}')]
-out=head+'{{SHARED_CSS}}'+l_css+'\n/* ===== Library view ===== */'+b_css+'''</style>
+out=head+'{{SHARED_CSS}}'+l_css+'\n/* ===== Library view ===== */'+b_css+'''
+/* Pick the view before first paint, so a refresh on All reports never flashes the batch page */
+html.route-lib #view-lookup{display:none}
+html.route-lib #view-library{display:block}
+</style>
+<script>if(location.hash.indexOf("#/library")===0)document.documentElement.classList.add("route-lib");</script>
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body>
