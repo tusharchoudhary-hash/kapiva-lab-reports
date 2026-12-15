@@ -2,10 +2,15 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+<script>/* Clean URLs: the site root is the folder above /all/; every relative link and asset resolves from it */
+(function(){var b=document.querySelector("base"),p=location.pathname,i=p.search(/\/all(\/|$)/),root;
+if(b){root=new URL(b.href).pathname}else{root=i>-1?p.slice(0,i+1):p.replace(/[^\/]*$/,"");document.write('<base href="'+root+'">');}
+window.LR_ROOT=root;window.LR_PATHS=true;
+if(i>-1||location.hash.indexOf("#/library")===0)document.documentElement.classList.add("route-lib");})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F6F1">
-<title>Lab Reports by Batch Number | Kapiva</title>
-<meta name="description" content="Enter the batch number on your Kapiva pack to view and download the lab report for that exact batch.">
+<title>Kapiva Lab Reports by Batch Number: View and Download</title>
+<meta name="description" content="Type the batch number from any Kapiva pack and open the original lab report for that batch. 1,223 reports for 38 products and packs. Updated 11 December 2026.">
 <link rel="canonical" href="https://www.kapiva.in/lab-reports/">
 <link rel="icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -431,6 +436,7 @@ footer .legal{border-top:1px solid rgba(253,252,249,.15);margin-top:var(--s-10);
 .files tr.sel td{background:var(--green-50)}
 .files .c-check{width:40px}
 .files .c-name{min-width:0}
+.files .c-pub{white-space:nowrap;color:var(--ink-70);font-variant-numeric:tabular-nums}
 .fname{display:flex;align-items:center;gap:var(--s-3);min-width:0}
 .fopen{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .fopen:hover{color:var(--green-500);text-decoration:underline;text-underline-offset:3px}
@@ -500,7 +506,8 @@ body:has(.bulk.show) .proto{display:none}
 body{font-size:15px}
 .t-display,.hero h1,.lib-hero h1{letter-spacing:-.035em;font-weight:700}
 .section-head h2{letter-spacing:-.025em}
-.t-overline,.group-label,.tree h2{display:none}
+.t-overline,.group-label{display:none}
+.tree h2{font:var(--t-body-sm);font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-50);margin:var(--s-1) var(--s-2) var(--s-2)}
 
 /* Links: ink, semibold, a hairline that draws in on hover */
 .alt a,.hint a,.res-foot a,.res-foot button,.faq .ans a,.steps a,.lnk{
@@ -588,12 +595,131 @@ body{font-size:15px}
 .pdf{border-radius:6px}
 .sec-title{font:var(--t-body-lg);font-weight:600;color:var(--ink);margin:var(--s-2) 0 var(--s-3)}
 
+/* ===== Content sections (brand team copy, Dec 2026): one calm reading column ===== */
+.info-wrap,.prose,.checks,.note,.lede{max-width:760px;margin-left:auto;margin-right:auto}
+.section-head p+p{margin-top:var(--s-2)}
+.prose{font:16px/1.7 var(--font-body);color:var(--ink-90)}
+.prose p{margin:0 0 var(--s-4)}
+.prose p:last-child{margin-bottom:0}
+.note{display:block;margin-top:var(--s-3);font:var(--t-body-sm);color:var(--ink-50)}
+
+/* Tables: white card, soft header row */
+.dtable{width:100%;max-width:760px;margin:0 auto;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--ink-line);border-radius:14px;overflow:hidden;font:var(--t-body);box-shadow:0 1px 2px rgba(30,30,30,.04)}
+.dtable th{text-align:left;font-weight:600;color:var(--ink-70);background:var(--cream-50);padding:12px 18px;border-bottom:1px solid var(--ink-line)}
+.dtable td{padding:14px 18px;border-top:1px solid var(--ink-line);vertical-align:top;color:var(--ink-70)}
+.dtable tbody tr:first-child td{border-top:0}
+.dtable td:first-child{color:var(--ink);font-weight:600}
+.dtable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dtable tfoot td{color:var(--ink);font-weight:700;background:var(--cream-50)}
+.dtable a{color:var(--green-600);font-weight:600;text-decoration:none}
+.dtable a:hover{text-decoration:underline;text-underline-offset:3px}
+.dtable tbody tr{transition:background-color .15s}
+.dtable tbody tr:hover td{background:var(--cream-50)}
+@media (max-width:639px){
+  .dtable th,.dtable td{padding:12px 14px}
+  .dtable.stack thead{display:none}
+  .dtable.stack tr{display:block;padding:14px 16px;border-top:1px solid var(--ink-line)}
+  .dtable.stack tbody tr:first-child{border-top:0}
+  .dtable.stack td{display:block;border:0;padding:0;background:none!important}
+  .dtable.stack td:nth-child(2){margin:2px 0 4px;color:var(--ink-90)}
+}
+
+/* Numbered checks: same white card as the tables */
+.checks{list-style:none;padding:0 20px;counter-reset:c;background:#fff;border:1px solid var(--ink-line);border-radius:14px;box-shadow:0 1px 2px rgba(30,30,30,.04)}
+.checks li{position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--ink-line);counter-increment:c;font:var(--t-body);color:var(--ink-70)}
+.checks li:first-child{border-top:0}
+.checks li::before{content:counter(c);position:absolute;left:0;top:15px;width:28px;height:28px;border-radius:50%;background:var(--green-50);color:var(--green-600);display:grid;place-items:center;font:700 13px/1 var(--font-display)}
+.checks.plain li{padding-left:28px}
+.checks.plain li::before{content:"";top:24px;left:4px;width:8px;height:8px;background:var(--green-500)}
+.checks b{display:block;font:var(--t-body-lg);font-weight:600;color:var(--ink);margin-bottom:2px}
+.lede{display:block;margin-bottom:var(--s-4)}
+
+/* Report log: dated card with an olive rule */
+.logline{display:flex;gap:var(--s-5);align-items:baseline;max-width:760px;margin:var(--s-6) auto 0;padding:16px 20px;background:#fff;border:1px solid var(--ink-line);border-left:3px solid var(--green-500);border-radius:10px;font:var(--t-body);color:var(--ink-70)}
+.logline b{flex:0 0 auto;font-weight:700;color:var(--ink)}
+@media (max-width:639px){ .logline{flex-direction:column;gap:var(--s-1)} }
+
+/* Library extras */
+.folder-intro{margin:0 0 var(--s-5);max-width:720px;font:var(--t-body-lg);color:var(--ink-90)}
+.sec-sub{margin:calc(-1 * var(--s-2)) 0 var(--s-3);font:var(--t-body-sm);color:var(--ink-50)}
+
+/* FAQ base (so the library FAQ works on its own page too) */
+.faq{display:grid;max-width:820px;margin:0 auto}
+.faq summary{list-style:none;display:flex;align-items:center;gap:var(--s-3);min-height:60px;cursor:pointer;font:var(--t-body-lg);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pm{margin-left:auto;position:relative;flex:0 0 auto}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.75px;background:var(--ink-90);transform:translate(-50%,-50%);transition:transform var(--t-base) var(--ease)}
+.faq .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .ans{color:var(--ink-70);font:var(--t-body)}
+.faq .ans p{margin:0}
+.dtable th.num{white-space:normal}
+
+/* ===== Warm cream panels for the reading sections ===== */
+.section.panel{margin-top:var(--s-4);padding:var(--s-12) var(--s-6);background:#F3EEE2;border-radius:var(--r-2xl)}
+.section:not(.panel)+.section.panel{margin-top:var(--s-16)}
+.section.panel+.section:not(.panel){padding-top:var(--s-16)}
+.panel .section-head{margin-bottom:var(--s-6)}
+.panel .dtable th,.panel .dtable tfoot td{background:#FBF8F2}
+@media (max-width:767px){
+  .section.panel{margin-left:calc(-1 * var(--s-4));margin-right:calc(-1 * var(--s-4));padding:var(--s-10) var(--s-4);border-radius:0}
+  .section:not(.panel)+.section.panel{margin-top:var(--s-12)}
+  .section.panel+.section.panel{margin-top:var(--s-2)}
+}
+
+/* ===== Certifications: one even row of four, no orphans ===== */
+.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:0;max-width:960px;margin:0 auto;background:#fff;border:1px solid var(--ink-line);border-radius:var(--r-xl);overflow:hidden}
+.cert{border-radius:0;box-shadow:none;padding:var(--s-6) var(--s-3);gap:var(--s-2);align-content:start;border-left:1px solid var(--ink-line);border-top:1px solid var(--ink-line)}
+.cert:nth-child(-n+2){border-top:0}
+.cert:nth-child(2n+1){border-left:0}
+.cert .media,.cert.has-logo .media{width:120px;height:72px;margin:0 auto var(--s-1)}
+.cert .seal{width:72px;height:72px}
+.cert .n{font:var(--t-body);font-weight:700;color:var(--ink)}
+.cert .d{font:var(--t-caption);color:var(--ink-50);max-width:180px;min-height:0}
+@media (min-width:768px){
+  .certs{grid-template-columns:repeat(4,1fr)}
+  .cert{padding:var(--s-8) var(--s-4)}
+  .cert:nth-child(n){border-top:0;border-left:1px solid var(--ink-line)}
+  .cert:first-child{border-left:0}
+}
+
+/* ===== One card language: FAQ uses the same white card, rows and green circles as the checklists ===== */
+.faq{display:block;max-width:760px;margin:0 auto;padding:0 20px;background:#fff;border:1px solid var(--ink-line);border-radius:14px;box-shadow:0 1px 2px rgba(30,30,30,.04)}
+.faq details,.faq details:first-child,.faq details[open]{border:0;border-top:1px solid var(--ink-line);border-radius:0;background:none}
+.faq details:first-child{border-top:0}
+.faq summary{min-height:0;padding:18px 0;gap:var(--s-4);font:var(--t-body-lg);font-weight:600;color:var(--ink)}
+.faq summary:hover{color:var(--green-600)}
+.faq .ans{padding:0 48px 20px 0;font:var(--t-body);color:var(--ink-70)}
+.faq .ans a{color:var(--green-600)}
+.faq .pm,.faq details[open] .pm{width:28px;height:28px;border-radius:50%;background:var(--green-50)}
+.faq .pm::before,.faq .pm::after,.faq details[open] .pm::before,.faq details[open] .pm::after{width:10px;height:1.75px;background:var(--green-600)}
+@media (max-width:639px){ .faq{padding:0 16px} .faq summary{padding:16px 0} .faq .ans{padding-right:0} }
+
+/* Certifications sit in the cream panel like everything else */
+.panel .certs{max-width:760px;box-shadow:0 1px 2px rgba(30,30,30,.04)}
+
+/* ===== Batch page: steps use the numbered card; not-found card ===== */
+.find .checks{max-width:none;margin-top:var(--s-5)}
+.checks li:last-child{border-bottom:0}
+.checks strong{display:block;font:var(--t-body-lg);font-weight:600;color:var(--ink);margin-bottom:2px}
+.checks li > div > span{font:var(--t-body);color:var(--ink-70)}
+.nf-card{margin-top:var(--s-3);padding:var(--s-4) var(--s-5);background:#FBF8F2;border:1px solid var(--ink-line);border-radius:14px;font:var(--t-body);color:var(--ink-70);display:grid;gap:var(--s-2);justify-items:start}
+.nf-card p{margin:0}
+.nf-card .nf-h{font:var(--t-body-lg);font-weight:600;color:var(--ink)}
+.nf-card .suggest{margin:var(--s-1) 0}
+.nf-card .nf-help{font:var(--t-body-sm)}
+.nf-card .nf-help a{color:var(--green-600);font-weight:600}
+.nf-card .nf-explore{margin-top:var(--s-2)}
+.nf-card .nf-explore::after{content:"\2192";margin-left:6px;transition:transform .2s var(--ease)}
+.nf-card .nf-explore:hover::after{transform:translateX(3px)}
+@media (prefers-reduced-motion:no-preference){ .nf-card{animation:fadein .2s ease-out} }
+
 /* Pick the view before first paint, so a refresh on All reports never flashes the batch page */
 html.route-lib #view-lookup{display:none}
 html.route-lib #view-library{display:block}
 </style>
-<script>if(location.hash.indexOf("#/library")===0)document.documentElement.classList.add("route-lib");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Kapiva", "url": "https://www.kapiva.in", "legalName": "Adret Retail Private Limited", "telephone": "1800-274-2575", "email": "info@kapiva.in"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kapiva.in/"}, {"@type": "ListItem", "position": 2, "name": "Lab Reports", "item": "https://www.kapiva.in/lab-reports/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I see the lab report for my product?", "acceptedAnswer": {"@type": "Answer", "text": "Find the batch number printed on your pack and enter it in the box at the top of this page. You can view the lab report for that batch or download it as a PDF."}}, {"@type": "Question", "name": "Where is the batch number on my Kapiva pack?", "acceptedAnswer": {"@type": "Answer", "text": "The batch number is printed on the pack along with the manufacturing date, expiry date and MRP. It is a mix of letters and numbers, for example KAGC-138."}}, {"@type": "Question", "name": "Who issues these reports?", "acceptedAnswer": {"@type": "Answer", "text": "Each report is issued by the testing laboratory named on it. The lab's name, its accreditation details where applicable and the report number are printed in the PDF."}}, {"@type": "Question", "name": "What is each batch tested for?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the product and the batch. Reports can cover microbial safety, heavy metals, aflatoxins, pesticide residues and the level of key active compounds. The PDF lists exactly which tests were done for your batch, with the results and limits."}}, {"@type": "Question", "name": "Why do you show the PDF instead of a summary?", "acceptedAnswer": {"@type": "Answer", "text": "So that what you see is exactly what the lab issued. Nothing is retyped or summarised, and the PDF is the single source for every test, result and limit."}}, {"@type": "Question", "name": "How do I read my lab report?", "acceptedAnswer": {"@type": "Answer", "text": "Each test is listed with its result, and usually the method and the permitted limit. For contaminants, a lower result is better. BLQ means below the limit of quantification: the lab could not detect a measurable amount."}}, {"@type": "Question", "name": "Why is my batch number showing as not found?", "acceptedAnswer": {"@type": "Answer", "text": "Check that you have entered the code exactly as printed. Reports may not yet be available for older batches or batches still being tested. If it is still not found, contact us on 1800-274-2575 or info@kapiva.in with a photo of your pack."}}]}]}</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Kapiva", "url": "https://www.kapiva.in", "legalName": "Adret Retail Private Limited", "telephone": "1800-274-2575", "email": "info@kapiva.in"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kapiva.in/"}, {"@type": "ListItem", "position": 2, "name": "Lab Reports", "item": "https://www.kapiva.in/lab-reports/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is the batch number on a Kapiva pack?", "acceptedAnswer": {"@type": "Answer", "text": "Beside the MFG and EXP dates, marked \"B.No.\" or \"Batch No.\" On bottles, check the bottom of the back label. On cartons, the side or bottom panel."}}, {"@type": "Question", "name": "Does Kapiva publish a lab report for every batch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kapiva publishes a lab report for every batch. Find the B.No. on the pack, type the code into the search box on this page, and the report for that exact batch opens. Can't find a batch? Check the code once more, or email a photo of the pack to info@kapiva.in."}}, {"@type": "Question", "name": "Are Kapiva products tested by a third-party lab?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Independent labs test Kapiva products, with NABL-accredited NAWaL Analytical Labs, Hosur (TC-17375) issuing the biggest share. A few batches carry the manufacturer's own certificate. Every PDF names the issuer."}}, {"@type": "Question", "name": "Do Kapiva products contain heavy metals?", "acceptedAnswer": {"@type": "Answer", "text": "Lead, arsenic, mercury and cadmium are tested on most batches. Results sit on each PDF, next to the limit. Check the report for the batch in hand, since results differ from batch to batch."}}, {"@type": "Question", "name": "What does BLQ mean on a lab report?", "acceptedAnswer": {"@type": "Answer", "text": "Below the limit of quantification. The lab found too little to measure, or none at all. ND, not detected, means much the same."}}, {"@type": "Question", "name": "What are the safe limits for heavy metals in Ayurvedic products?", "acceptedAnswer": {"@type": "Answer", "text": "Under India's AYUSH Standard Mark scheme: lead 10 ppm, arsenic 3 ppm, mercury 1 ppm, cadmium 0.3 ppm."}}, {"@type": "Question", "name": "Why show the PDF and not a summary?", "acceptedAnswer": {"@type": "Answer", "text": "Retyping invites mistakes. The original PDF keeps the lab's name, dates, methods and every result exactly as issued."}}, {"@type": "Question", "name": "Can a lab report replace medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. A report shows quality, not suitability. Check with a doctor before starting any supplement."}}]}]}</script>
 </head>
 <body>
 
@@ -615,8 +741,8 @@ html.route-lib #view-library{display:block}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://www.kapiva.in">Home</a><span class="sep">/</span><span id="crumb-tail"></span></nav>
     <nav class="seg" aria-label="Lab reports">
-      <a href="#batch-lookup" id="seg-lookup">Check your batch</a>
-      <a href="#/library" id="seg-lib">All reports</a>
+      <a href="./" id="seg-lookup">Check your batch</a>
+      <a href="all/" id="seg-lib">All reports</a>
     </nav>
   </div>
 </div>
@@ -625,8 +751,8 @@ html.route-lib #view-library{display:block}
   <!-- HERO + LOOKUP -->
   <section class="hero" id="batch-lookup" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1 class="t-display" id="hero-h">Lab report for <em>your batch</em></h1>
-      <p class="sub">Enter the B.No. printed on your pack to open its lab report.</p>
+      <h1 class="t-display" id="hero-h">Check the lab report for <em>any Kapiva batch</em></h1>
+      <p class="sub">Every Kapiva pack has a batch number on the label. Type that number below and the lab report for that exact batch opens. No sign-up. No email needed.</p>
 
       <div class="lookup">
         <form id="lookup-form" novalidate>
@@ -634,19 +760,19 @@ html.route-lib #view-library{display:block}
             <div class="field" id="batch-field">
               <label for="batch">Batch number (B.No.)</label>
               <input id="batch" name="batch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. KAGC-138" aria-describedby="batch-hint" maxlength="20">
-              <span class="hint" id="batch-hint">Next to the MFG and EXP dates. <a href="#find-batch">Show me where</a></span>
+              <span class="hint" id="batch-hint">Printed beside the MFG and EXP dates. <a href="#find-batch">See where</a></span>
             </div>
-            <button class="btn btn-primary" type="submit" id="submit-btn">View report</button>
+            <button class="btn btn-primary" type="submit" id="submit-btn">Show report</button>
           </div>
         </form>
         <div id="error-slot" aria-live="assertive"></div>
         <p class="recent" id="recent" hidden>Last checked:<button type="button" id="recent-btn"></button></p>
-        <p class="alt">Don't have the pack? <a href="#/library">Browse all reports</a></p>
+        <p class="alt">No pack in hand? <a href="all/">Browse all reports</a></p>
       </div>
     </div>
     <figure class="hero-pack" aria-hidden="true">
       <div class="pack-photo"><img src="assets/packs/bottle.jpg" alt="" width="600" height="600"><span class="hl" style="left:31%;top:74.5%;width:39%;height:7.5%"><em>Batch no.</em></span></div>
-      <figcaption>Your batch number is printed here, next to the MFG and EXP dates.</figcaption>
+      <figcaption>The batch number is printed here, next to the MFG and EXP dates.</figcaption>
     </figure>
   </section>
 
@@ -667,16 +793,16 @@ html.route-lib #view-library{display:block}
     </div>
     <button class="res-preview" id="res-preview" type="button" aria-label="Open the full report" hidden><iframe tabindex="-1" aria-hidden="true" title="Report preview"></iframe><span class="cta">Open full report</span></button>
     <div class="res-foot">
-      <a id="all-batches" href="#/library">Other batches of this product</a>
+      <a id="all-batches" href="all/">Other batches of this product</a>
       <button type="button" id="reset-btn">Check another batch</button>
     </div>
   </section>
 
   <!-- HOW TO FIND -->
-  <section class="section" id="find-batch" aria-labelledby="find-h">
+  <section class="section panel" id="find-batch" aria-labelledby="find-h">
     <div class="section-head center">
-      <h2 id="find-h">Where to find the B.No.</h2>
-      <p>It's printed on every pack, beside the MFG and EXP dates.</p>
+      <h2 id="find-h">Where is the batch number on a Kapiva pack?</h2>
+      <p>Look near the MFG date, EXP date and MRP. That's where "B.No." or "Batch No." is printed on every Kapiva pack.</p>
     </div>
     <div class="find">
       <figure><div id="pack-art"></div><figcaption id="pack-cap"></figcaption></figure>
@@ -685,25 +811,104 @@ html.route-lib #view-library{display:block}
           <button role="tab" aria-selected="true" data-pack="bottle">Bottle</button>
           <button role="tab" aria-selected="false" data-pack="box">Carton</button>
         </div>
-        <ol class="steps">
+        <ol class="steps checks">
           <li><div><strong id="step1"></strong><span id="step1d"></span></div></li>
           <li><div><strong>Find "B.No." or "Batch No."</strong><span>It sits with the Mfg. date, Exp. date and MRP.</span></div></li>
-          <li><div><strong>Enter it exactly as printed</strong><span>Letters, numbers and hyphens, like <span class="code">KAGC-138</span>. <a href="#batch-lookup" data-focus-batch>Enter it above</a></span></div></li>
+          <li><div><strong>Type the code exactly as printed</strong><span>Letters, numbers, hyphens, the lot. <span class="code">KAGC-138</span> and <span class="code">KAGC138</span> look alike, but the hyphen helps the search land on the right batch. <a href="#batch-lookup" data-focus-batch>Enter it above</a></span></div></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section" id="faq" aria-labelledby="faq-h">
+  <!-- ABOUT THE REPORTS -->
+  <section class="section panel" id="covers" aria-labelledby="covers-h">
     <div class="section-head center">
-      <h2 id="faq-h">Common questions</h2>
+      <h2 id="covers-h">What's inside a Kapiva lab report?</h2>
+      <p>One report covers one production batch. Tests aren't identical for every product (a juice and a capsule face different risks), so the PDF always has the final word. Most reports cover some or all of these:</p>
+    </div>
+    <div class="info-wrap">
+      <table class="dtable stack">
+        <thead><tr><th scope="col">Test</th><th scope="col">What gets checked</th><th scope="col">Why this matters</th></tr></thead>
+        <tbody>
+          <tr><td>Heavy metals</td><td>Lead, arsenic, mercury, cadmium</td><td>Plants pull trace metals from soil and water. Small amounts add up with daily use.</td></tr>
+          <tr><td>Microbial safety</td><td>Total plate count, yeast and mould, E. coli, Salmonella</td><td>Juices and powders can pick up microbes during storage and packing.</td></tr>
+          <tr><td>Aflatoxins</td><td>Toxins made by moulds</td><td>Stored herbs, seeds and grains can grow these moulds in heat and humidity.</td></tr>
+          <tr><td>Pesticide residues</td><td>Common farm chemicals</td><td>Mostly checked on herbal powders and extracts.</td></tr>
+          <tr><td>Active compounds</td><td>For example, withanolides in ashwagandha</td><td>Shows the herb is present in measurable amounts. Only on some products.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<section class="section panel" id="who-tests" aria-labelledby="who-tests-h">
+    <div class="section-head center"><h2 id="who-tests-h">Who tests Kapiva products?</h2></div>
+    <div class="prose">
+      <p>Independent labs. NAWaL Analytical Labs in Hosur, accredited by NABL (India's national body for testing labs, certificate TC-17375), has issued the biggest share of reports. Jagdamba, Eureka, Bureau Veritas and Lilaba also appear on reports.</p>
+      <p>And a few batches carry the manufacturer's own certificate of analysis rather than an outside lab's. The issuer's name is printed on every PDF, so anyone can see which is which.</p>
+    </div>
+  </section>
+
+<section class="section panel" id="read" aria-labelledby="read-h">
+    <div class="section-head center">
+      <h2 id="read-h">How to read a Kapiva lab report</h2>
+      <p>Five checks. Two minutes, tops.</p>
+    </div>
+    <ol class="checks">
+      <li><b>Batch number</b>Same code on the report and on the pack? Good. Different code, wrong report.</li>
+      <li><b>Issuer</b>Look at the top for the lab name, address and NABL certificate number.</li>
+      <li><b>Dates</b>Sample received, testing finished. Both are listed.</li>
+      <li><b>Results against limits</b>&ldquo;BLQ&rdquo; means below the limit of quantification, too little to measure. &ldquo;ND&rdquo; means not detected. Both are good results.</li>
+      <li><b>What's missing</b>A test that isn't on the report wasn't done for that batch. Missing doesn't mean passed.</li>
+    </ol>
+  </section>
+
+<section class="section panel" id="doesnt" aria-labelledby="doesnt-h">
+    <div class="section-head center"><h2 id="doesnt-h">What a lab report doesn't tell anyone</h2></div>
+    <div class="prose">
+      <p>A lab report shows what a lab measured in one sample from one batch. Nothing more. A report doesn't confirm every claim on the label. A report doesn't say whether a product suits a particular person, either.</p>
+      <p>Health conditions, other medicines and dose all matter there, so speak to a doctor first, especially during pregnancy, with diabetes, or alongside ongoing treatment.</p>
+    </div>
+  </section>
+
+<section class="section panel" id="limits" aria-labelledby="limits-h">
+    <div class="section-head center">
+      <h2 id="limits-h">Permitted limits for Ayurvedic products in India</h2>
+    </div>
+    <table class="dtable">
+      <thead><tr><th scope="col">Contaminant</th><th scope="col" class="num">Maximum limit</th></tr></thead>
+      <tbody>
+        <tr><td>Lead (Pb)</td><td class="num">10 ppm</td></tr>
+        <tr><td>Arsenic (As)</td><td class="num">3 ppm</td></tr>
+        <tr><td>Mercury (Hg)</td><td class="num">1 ppm</td></tr>
+        <tr><td>Cadmium (Cd)</td><td class="num">0.3 ppm</td></tr>
+        <tr><td>Aflatoxin B1</td><td class="num">5 ppb</td></tr>
+        <tr><td>Total aflatoxins (B1, B2, G1, G2)</td><td class="num">10 ppb</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Source: AYUSH Standard Mark scheme, Quality Council of India. 1 ppm is 1 mg per kg.</p>
+  </section>
+
+  <section class="section panel" id="by-category" aria-labelledby="by-category-h">
+    <div class="section-head center"><h2 id="by-category-h">Kapiva lab reports by category</h2></div>
+    <div class="info-wrap">
+      <table class="dtable">
+        <thead><tr><th scope="col">Category</th><th scope="col" class="num">Products and packs</th><th scope="col" class="num">Batch reports</th></tr></thead>
+        <tbody id="cat-table"></tbody>
+        <tfoot id="cat-total"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section panel" id="faq" aria-labelledby="faq-h">
+    <div class="section-head center">
+      <h2 id="faq-h">Questions people ask about Kapiva lab reports</h2>
     </div>
     <div class="faq" id="faq-list"></div>
   </section>
 
   <!-- CERTIFICATIONS -->
-  <section class="section" id="certifications" aria-labelledby="cert-h">
+  <section class="section panel" id="certifications" aria-labelledby="cert-h">
     <div class="section-head center">
       <h2 id="cert-h">Certifications</h2>
     </div>
@@ -712,25 +917,25 @@ html.route-lib #view-library{display:block}
       <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-FSSAI" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M12 12c0-4 2-7 5-8-1 3-2 6-5 8z"/><path d="M12 12c-1-2-3-3-5-3 1 2 2 3 5 3z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">FSSAI</text></svg><img class="logo" src="assets/certs/fssai.png" alt="FSSAI logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">FSSAI</div><div class="d">Food Safety &amp; Standards Authority of India</div></div>
       <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-AYUSH" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M5 13h14l-2 7H7z"/><path d="M14 13 19 4"/><path d="M8 13c0-3 2-5 4-5"/><path d="M12 8c1-2 3-3 5-3"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">AYUSH</text></svg><img class="logo" src="assets/certs/ayush.png" alt="AYUSH logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">AYUSH</div><div class="d">Ministry of AYUSH, Govt. of India</div></div>
       <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-ISO" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.2 3.5 5 3.5 8s-1 5.8-3.5 8c-2.5-2.2-3.5-5-3.5-8s1-5.8 3.5-8z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">ISO</text></svg><img class="logo" src="assets/certs/iso.svg" alt="ISO logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">ISO</div><div class="d">Quality management system</div></div>
-      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-TRUSTED" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="m12 5 2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 15.8 7.8 18l.8-4.7L5.2 10l4.7-.7z"/><path d="M4 20c1-1 2-1.5 3-1.5M20 20c-1-1-2-1.5-3-1.5"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">TRUSTED</text></svg><img class="logo" src="assets/certs/most-trusted-brand.png" alt="Most Trusted Brand logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">Most Trusted Brand</div><div class="d">Consumer recognition</div></div>
     </div>
   </section>
 
   <div class="help">
     <div>
-      <h2>Still can't find your report?</h2>
-      <p>Send us a photo of your pack and we'll share the report for your batch.</p>
+      <h2>Can't find the report?</h2>
+      <p>Send a photo of the pack. The report for that batch will come back to the same inbox or chat.</p>
     </div>
     <div class="actions">
       <a class="btn btn-light" href="tel:18002742575">Call 1800-274-2575</a>
       <a class="btn btn-ghost" href="mailto:info@kapiva.in">info@kapiva.in</a>
+      <a class="btn btn-ghost" href="https://wa.me/918644864446" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </main>
 <main class="wrap" id="view-library" hidden>
   <section class="lib-hero" aria-labelledby="lib-h">
-    <h1 class="t-display" id="lib-h">All lab reports</h1>
-    <p>Find any product and open the report for each of its batches.</p>
+    <h1 class="t-display" id="lib-h">All Kapiva lab reports</h1>
+    <p>Every batch report Kapiva has published, sorted by health category and product. Pick a folder, open a product, download the PDF. Each file is the original report for one batch, exactly as issued.</p>
     <p class="updated" id="updated"></p>
     <div class="stats" id="stats"></div>
     <div class="lib-visual" aria-hidden="true"><div class="col"><img src="assets/products/DFJ-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/GHE005.jpg" alt="" width="128" height="128" loading="lazy"></div><div class="col"><img src="assets/products/CAP114-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/JUI149.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/POW121.jpg" alt="" width="128" height="128" loading="lazy"></div><div class="col"><img src="assets/products/KJJ-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/CAP112.jpg" alt="" width="128" height="128" loading="lazy"></div></div>
@@ -740,14 +945,14 @@ html.route-lib #view-library{display:block}
     <div class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <label class="sr-only" for="q">Search reports</label>
-      <input id="q" type="search" placeholder="Search product or batch, e.g. KAGC-138" autocomplete="off">
+      <input id="q" type="search" placeholder="Search a product or batch number" autocomplete="off">
       <button class="btn-icon clear" id="clear-q" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="tool-row">
       <div class="chips" id="cat-chips" role="group" aria-label="Filter by category"></div>
       <span class="spacer"></span>
       <label class="sr-only" for="sort">Sort</label>
-      <select class="sort" id="sort"><option value="za">Batch Z–A</option><option value="az">Batch A–Z</option></select>
+      <select class="sort" id="sort"><option value="za">Batch code, Z to A</option><option value="az">Batch code, A to Z</option><option value="new">Published, newest first</option></select>
       <div class="seg view" role="tablist" aria-label="View">
         <button role="tab" aria-selected="true" data-view="list" aria-label="List view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
         <button role="tab" aria-selected="false" data-view="grid" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
@@ -756,7 +961,7 @@ html.route-lib #view-library{display:block}
   </div>
 
   <div class="drive">
-    <nav class="tree" aria-label="Folders"><h2>Folders</h2><ul id="tree"></ul></nav>
+    <nav class="tree" aria-label="Folders"><h2>Browse by category</h2><ul id="tree"></ul></nav>
     <section class="pane" aria-labelledby="pane-h">
       <div class="pane-head">
         <nav class="path" id="path" aria-label="Folder path"></nav>
@@ -767,16 +972,50 @@ html.route-lib #view-library{display:block}
     </section>
   </div>
 
+
+<section class="section panel" id="lib-org" aria-labelledby="lib-org-h">
+    <div class="section-head center"><h2 id="lib-org-h">How the library is organised</h2></div>
+    <div class="prose">
+      <p>Seven folders, one for each health category on kapiva.in. Inside each folder, products. Inside each product, every batch with a published report, sorted by batch code.</p>
+      <p>Pack sizes and combo packs sometimes get separate rows. Shilajit Gold Capsules, for example, appear twice: once for the 30-capsule pack and once for the 60. Same product, different packs, separate batches.</p>
+    </div>
+  </section>
+
+<section class="section panel" id="lib-shows" aria-labelledby="lib-shows-h">
+    <div class="section-head center"><h2 id="lib-shows-h">What each report shows</h2><p>Every PDF covers one batch. Tests depend on the product, but most reports include:</p></div>
+    <ul class="checks plain">
+      <li><b>Heavy metals</b>Lead, arsenic, mercury and cadmium, set against the legal limit.</li>
+      <li><b>Microbial safety</b>Total plate count, yeast and mould, plus pathogens like E. coli and Salmonella.</li>
+      <li><b>Aflatoxins</b>On many herbal products.</li>
+    </ul>
+    <p class="note">Some reports also measure pesticide residues or an active compound, such as withanolides in ashwagandha. The lab name, NABL number (where the lab has one), test dates and methods are printed on the report.</p>
+  </section>
+
+<section class="section panel" id="lib-not" aria-labelledby="lib-not-h">
+    <div class="section-head center"><h2 id="lib-not-h">What the reports don't show</h2></div>
+    <div class="prose"><p>A report covers the sample a lab tested from one batch. That's the scope. A report doesn't vouch for every claim on a label, and doesn't say whether a product suits a particular person. For that, speak to a doctor, especially during pregnancy, with a long-term condition, or when already taking medicine.</p></div>
+  </section>
+
+<section class="section panel" id="lib-who" aria-labelledby="lib-who-h">
+    <div class="section-head center"><h2 id="lib-who-h">Who issues the reports</h2></div>
+    <div class="prose"><p>Independent labs. NAWaL Analytical Labs in Hosur, accredited by NABL (India's national body for testing labs, certificate TC-17375), has issued the biggest share. Jagdamba, Eureka, Bureau Veritas and Lilaba also appear. A few batches carry the manufacturer's own certificate of analysis instead. The issuer is named on every PDF, so nothing has to be taken on trust.</p></div>
+  </section>
+
+  <section class="section panel" id="lib-faq" aria-labelledby="lib-faq-h">
+    <div class="section-head center"><h2 id="lib-faq-h">Questions about the Kapiva lab report library</h2></div>
+    <div class="faq"><details name="lib-faq" open><summary>How many Kapiva lab reports are online?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p><span data-stat="reports">1,223</span> batch reports for <span data-stat="products">38</span> products and pack sizes.</p></div></details><details name="lib-faq"><summary>Which Kapiva product has the most lab reports?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Dia Free Juice, with more than 400 batch reports. Amla Juice (137) and Liver Care Juice (135 for the single bottle) come next.</p></div></details><details name="lib-faq"><summary>Can all the reports for a product be downloaded at once?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. Tick the batches needed and choose &ldquo;Download .zip&rdquo;. The PDFs arrive bundled in one file.</p></div></details><details name="lib-faq"><summary>Why do some products have only one or two reports?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Each report matches one production batch. A product made in fewer batches, or added recently, shows fewer reports. Nothing is padded.</p></div></details><details name="lib-faq"><summary>Can&#x27;t find a product in the library?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Search by product name or by the letters at the start of the batch code (KDFJ, KAGC, VHKP). Still not showing? Email <a href="mailto:info@kapiva.in">info@kapiva.in</a> with the product name and the batch number from the pack.</p></div></details><details name="lib-faq"><summary>What&#x27;s the product code next to each batch?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Kapiva's internal code for that product and pack size, for example JUI151 for Shatavari Balance Juice. Handy when speaking to customer care. Not needed for the search.</p></div></details><details name="lib-faq"><summary>Are older batches kept in the library?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. The library holds reports for older batches as well as new ones, so an older pack still sitting in a cupboard can be checked too.</p></div></details></div>
+  </section>
+
   <div class="help">
     <div>
-      <span class="t-overline" style="color:var(--green-200)">Have a pack in hand?</span>
-      <h2>Check one batch in seconds</h2>
-      <p>Enter the batch number from your pack to open its lab report.</p>
+      <span class="t-overline" style="color:var(--green-200)">Have the pack in hand?</span>
+      <h2>Skip the folders</h2>
+      <p>Type the batch number from the label and the right report opens in seconds.</p>
     </div>
-    <div class="actions"><a class="btn btn-light" href="#batch-lookup">Check your batch</a></div>
+    <div class="actions"><a class="btn btn-light" href="./">Check one batch</a></div>
   </div>
 <div class="bulk" id="bulk" role="region" aria-label="Selection" aria-live="polite">
-  <div><b id="bulk-count">0 selected</b><span id="bulk-sub">PDFs bundled as one .zip</span></div>
+  <div><b id="bulk-count">0 selected</b><span id="bulk-sub">Download the selected PDFs as one .zip</span></div>
   <button class="btn btn-ghost btn-sm" id="bulk-clear" type="button">Clear</button>
   <button class="btn btn-primary" id="bulk-dl" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download .zip</button>
 </div></main>
@@ -790,7 +1029,7 @@ html.route-lib #view-library{display:block}
         <a class="wordmark" href="https://www.kapiva.in"><img src="assets/brand/logo.svg" alt="Kapiva" width="88" height="29"></a>
         <p class="addr">No 16-1 and 17-2, Vaishnavi Tech Park, Ambalipura Village, Varthur Hobli, Varthur, Bengaluru 560103<br>1800-274-2575 · info@kapiva.in · WhatsApp +91 86448 64446</p>
       </div>
-      <div><h3>Shop</h3><ul><li><a href="https://www.kapiva.in/shop-all/">Shop All</a></li><li><a href="https://www.kapiva.in/account.php?action=account_details">My Account</a></li><li><a href="https://www.kapiva.in/faq/">FAQs</a></li><li><a href="#batch-lookup">Lab Reports</a></li></ul></div>
+      <div><h3>Shop</h3><ul><li><a href="https://www.kapiva.in/shop-all/">Shop All</a></li><li><a href="https://www.kapiva.in/account.php?action=account_details">My Account</a></li><li><a href="https://www.kapiva.in/faq/">FAQs</a></li><li><a href="./">Lab Reports</a></li></ul></div>
       <div><h3>Company</h3><ul><li><a href="https://www.kapiva.in">Innovation Fund</a></li><li><a href="https://www.kapiva.in/about-us/">About Us</a></li><li><a href="https://www.kapiva.in/blog/">Blog</a></li><li><a href="https://www.kapiva.in">Media</a></li><li><a href="https://www.kapiva.in/contact-us/">Contact Us</a></li></ul></div>
       <div><h3>Policies</h3><ul><li><a href="https://www.kapiva.in/privacy-policy/">Privacy Policy</a></li><li><a href="https://www.kapiva.in/terms-and-condition/">T&amp;C</a></li><li><a href="https://www.kapiva.in/shipping-policy/">Shipping Policy</a></li><li><a href="https://www.kapiva.in/cancellation-returns-refunds-policy/">Cancellation Policy</a></li></ul></div>
     </div>
@@ -824,6 +1063,36 @@ window.KAPIVA_SNAPSHOT = {"date":"2026-12-11","categories":[{"id":"womens-health
 window.KAPIVA_LAB = (function(){
   const SNAP =window.KAPIVA_SNAPSHOT || {categories:[]};
   const CATALOG = SNAP.categories;
+  /* Content fixes from the brand team (Dec 2026) */
+  const RENAME = {"Himalaya Shilajit 40 Grams":"Himalayan Shilajit Resin (40 g)","Him Foods Shilajit Gold Resin - 20G":"Himalayan Shilajit Resin (20 g)"};
+  const all = CATALOG.flatMap(c=>c.products);
+  all.forEach(p=>{ if(RENAME[p.name]) p.name = RENAME[p.name]; });
+  { // Karela Jamun batches filed under Dia Free Juice in the API
+    const df=all.find(p=>p.id==="JUI122"), kj=all.find(p=>p.id==="JUI119");
+    if(df&&kj) ["VHKP26KJ371","VHKP26KJ372"].forEach(b=>{ const i=df.batches.indexOf(b); if(i>-1){ df.batches.splice(i,1); kj.batches.push(b); kj.pdfs[b]=df.pdfs[b]; delete df.pdfs[b]; } });
+  }
+  CATALOG.forEach(c=>{ c.name = c.name.replace(" & "," and "); });
+  const size = c=>c.products.reduce((n,p)=>n+p.batches.length,0);
+  CATALOG.sort((a,b)=>size(b)-size(a));
+  /* Readable URL slugs, unique within a category */
+  const slugify = t => String(t).toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  CATALOG.forEach(c=>{ const seen={}; c.products.forEach(p=>{ let s=slugify(p.name)||p.id.toLowerCase(); if(seen[s]) s+="-"+p.id.toLowerCase(); seen[s]=1; p.slug=s; }); });
+  /* Library links: clean paths on the combined site (window.LR_PATHS), hash links on the standalone pages */
+  function libHref(cat,prod){
+    const c=CATALOG.find(x=>x.id===cat), p=c&&prod&&c.products.find(x=>x.id===prod);
+    if(window.LR_PATHS) return "all/"+(c?c.id+"/"+(p?p.slug+"/":""):"");
+    return "all/#/"+(c?c.id+(p?"/"+p.id:""):"");
+  }
+  function libRoute(){
+    if(window.LR_PATHS){
+      const rest=decodeURIComponent(location.pathname.slice((window.LR_ROOT||"/").length));
+      const m=rest.match(/^all(?:\/([^/]+))?(?:\/([^/]+))?\/?(?:index\.html)?$/); if(!m) return {lib:false};
+      const c=CATALOG.find(x=>x.id===m[1]), p=c&&m[2]&&c.products.find(x=>x.slug===m[2]||x.id===m[2]);
+      return {lib:true, cat:c?c.id:null, prod:p?p.id:null};
+    }
+    const [,c,p]=location.hash.replace(/^#/,"").split("/"); return {lib:true, cat:c||null, prod:p||null};
+  }
+  const uploadedAt = url => { const m=String(url||"").match(/\/(\d{13})-/); return m ? new Date(+m[1]) : null; };
   const FALLBACK_IMG = "assets/brand/favicon.png";
   const base = new Date(2026,3,14);
   const fmt = d => d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
@@ -833,7 +1102,7 @@ window.KAPIVA_LAB = (function(){
     p.batches.forEach((b,i)=>{
       const d = new Date(base); d.setDate(base.getDate() - (n-1-i));
       files.push({batch:b, productId:p.id, product:p.name, categoryId:c.id, category:c.name, tests:p.tests, date:d,
-        sample:false, live:true, img:p.img||FALLBACK_IMG, url:p.url, pdf:p.pdfs[b], fileName:`${b} · ${p.name}.pdf`});
+        sample:false, live:true, img:p.img||FALLBACK_IMG, url:p.url, pdf:p.pdfs[b], uploaded:uploadedAt(p.pdfs[b]), fileName:`${b} · ${p.name}.pdf`});
     });
   }));
   // A batch can be shared by several SKUs (pack sizes, combos): keep the SKU with the most batches.
@@ -843,7 +1112,7 @@ window.KAPIVA_LAB = (function(){
   files.forEach(f=>{ if(!byBatch[f.batch]) byBatch[f.batch]=f; const k=keyOf(f.batch); if(!byKey[k]) byKey[k]=f; });
   const findBatch = code => byKey[keyOf(code)] || null;
   const ready = Promise.resolve(true);
-  return {CATALOG, files, byBatch, findBatch, fmt, ready, snapshotDate: SNAP.date};
+  return {CATALOG, catalog:CATALOG, libHref, libRoute, files, byBatch, findBatch, fmt, ready, snapshotDate: SNAP.date};
 })();
 
 /* Pop-up PDF viewer shared by both views: window.KAPIVA_VIEW(file).
@@ -911,11 +1180,20 @@ body.pv-open{overflow:hidden}`;
 <script>
 (function(){
   const {CATALOG, byBatch} = window.KAPIVA_LAB;
-  const FAQS = [{"q": "How do I see the lab report for my product?", "a": "Find the batch number printed on your pack and enter it in the box at the top of this page. You can view the lab report for that batch or download it as a PDF.", "html": "Find the batch number printed on your pack and <a href=\"#batch-lookup\" data-focus-batch>enter it in the box at the top of this page</a>. You can view the lab report for that batch or download it as a PDF. To browse every product, see <a href=\"#/library\">all reports</a>."}, {"q": "Where is the batch number on my Kapiva pack?", "a": "The batch number is printed on the pack along with the manufacturing date, expiry date and MRP. It is a mix of letters and numbers, for example KAGC-138.", "html": "The batch number is printed on the pack along with the manufacturing date, expiry date and MRP. It is a mix of letters and numbers, for example KAGC-138. <a href=\"#find-batch\">See where to look</a>."}, {"q": "Who issues these reports?", "a": "Each report is issued by the testing laboratory named on it. The lab's name, its accreditation details where applicable and the report number are printed in the PDF."}, {"q": "What is each batch tested for?", "a": "It depends on the product and the batch. Reports can cover microbial safety, heavy metals, aflatoxins, pesticide residues and the level of key active compounds. The PDF lists exactly which tests were done for your batch, with the results and limits."}, {"q": "Why do you show the PDF instead of a summary?", "a": "So that what you see is exactly what the lab issued. Nothing is retyped or summarised, and the PDF is the single source for every test, result and limit."}, {"q": "How do I read my lab report?", "a": "Each test is listed with its result, and usually the method and the permitted limit. For contaminants, a lower result is better. BLQ means below the limit of quantification: the lab could not detect a measurable amount."}, {"q": "Why is my batch number showing as not found?", "a": "Check that you have entered the code exactly as printed. Reports may not yet be available for older batches or batches still being tested. If it is still not found, contact us on 1800-274-2575 or info@kapiva.in with a photo of your pack."}];
+  const FAQS = [{"q": "Where is the batch number on a Kapiva pack?", "a": "Beside the MFG and EXP dates, marked \"B.No.\" or \"Batch No.\" On bottles, check the bottom of the back label. On cartons, the side or bottom panel."}, {"q": "Does Kapiva publish a lab report for every batch?", "a": "Yes. Kapiva publishes a lab report for every batch. Find the B.No. on the pack, type the code into the search box on this page, and the report for that exact batch opens. Can't find a batch? Check the code once more, or email a photo of the pack to info@kapiva.in."}, {"q": "Are Kapiva products tested by a third-party lab?", "a": "Yes. Independent labs test Kapiva products, with NABL-accredited NAWaL Analytical Labs, Hosur (TC-17375) issuing the biggest share. A few batches carry the manufacturer's own certificate. Every PDF names the issuer."}, {"q": "Do Kapiva products contain heavy metals?", "a": "Lead, arsenic, mercury and cadmium are tested on most batches. Results sit on each PDF, next to the limit. Check the report for the batch in hand, since results differ from batch to batch."}, {"q": "What does BLQ mean on a lab report?", "a": "Below the limit of quantification. The lab found too little to measure, or none at all. ND, not detected, means much the same."}, {"q": "What are the safe limits for heavy metals in Ayurvedic products?", "a": "Under India's AYUSH Standard Mark scheme: lead 10 ppm, arsenic 3 ppm, mercury 1 ppm, cadmium 0.3 ppm."}, {"q": "Why show the PDF and not a summary?", "a": "Retyping invites mistakes. The original PDF keeps the lab's name, dates, methods and every result exactly as issued."}, {"q": "Can a lab report replace medical advice?", "a": "No. A report shows quality, not suitability. Check with a doctor before starting any supplement."}];
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function toast(m){ const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
 
+
+  /* Reports by category (computed from the data, so it never goes stale) */
+  (function(){
+    const L=window.KAPIVA_LAB, F=L.files, fmtL=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+    const cats=L.catalog.map(c=>({c,n:F.filter(f=>f.categoryId===c.id).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+    const tb=$("#cat-table"); if(!tb) return;
+    tb.innerHTML=cats.map(({c,n})=>`<tr><td><a class="lnk" href="${window.KAPIVA_LAB.libHref(c.id)}">${esc(c.name)}</a></td><td class="num">${c.products.length}</td><td class="num">${n.toLocaleString("en-IN")}</td></tr>`).join("");
+    $("#cat-total").innerHTML=`<tr><td>Total</td><td class="num">${cats.reduce((s,x)=>s+x.c.products.length,0)}</td><td class="num">${F.length.toLocaleString("en-IN")}</td></tr>`;
+  })();
   /* FAQ render (same source as JSON-LD) */
   $("#faq-list").innerHTML = FAQS.map((f,i)=>`<details name="faq" ${i===0?"open":""}><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>${f.html||esc(f.a)}</p></div></details>`).join("");
 
@@ -927,7 +1205,7 @@ body.pv-open{overflow:hidden}`;
   let last="";
   const norm = v => v.trim().toUpperCase().replace(/\s+/g,"");
   function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.remove("shake"); void field.offsetWidth; field.classList.add("error","shake");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
-  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View report'; }
+  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'Show report'; }
   function validate(){ const v=norm(input.value); input.value=v;
     if(!v){ setErr('Enter the batch number from your pack. <a href="#find-batch">Where do I find it?</a>'); return null; }
     if(!FORMAT.test(v)){ setErr('That doesn\'t look like a batch number. It\'s usually letters and numbers, like KAGC-138. <a href="#find-batch">Where do I find it?</a>'); return null; }
@@ -956,8 +1234,15 @@ body.pv-open{overflow:hidden}`;
     const st=setTimeout(()=>skel.hidden=false,300);
     try{
       const d=await api(code);
-      if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`We couldn't find batch <b>${esc(code)}</b>. Check the code on your pack. <a href="#find-batch">How to find it</a>`);
-        const near=nearest(code); if(near.length) errorSlot.innerHTML=`<div class="suggest">Did you mean${near.map(b=>`<button type="button" data-try="${esc(b)}">${esc(b)}</button>`).join("")}</div>`;
+      if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`Check the code and try again.`);
+        const near=nearest(code);
+        errorSlot.innerHTML=`<div class="nf-card" role="status">
+          <p class="nf-h">Nothing for <b>${esc(code)}</b> yet</p>
+          <p>Check the code once more. O and 0 trip up a lot of people, and so do the letter I and the number 1.</p>
+          ${near.length?`<div class="suggest">Did you mean${near.map(b=>`<button type="button" data-try="${esc(b)}">${esc(b)}</button>`).join("")}</div>`:""}
+          <p class="nf-help">Still no luck? Send a photo of the pack to <a href="mailto:info@kapiva.in">info@kapiva.in</a> or WhatsApp <a href="https://wa.me/918644864446" target="_blank" rel="noopener">+91 86448 64446</a>.</p>
+          <a class="btn btn-secondary btn-sm nf-explore" href="${window.KAPIVA_LAB.libHref()}">Explore all lab reports</a>
+        </div>`;
         input.focus(); return; }
       clearTimeout(st); skel.hidden=true;
       render(d);
@@ -972,10 +1257,10 @@ body.pv-open{overflow:hidden}`;
   function render(d){
     current=d;
     $("#results-h").textContent = d.product;
-    $("#results-sub").textContent = `Batch ${d.batch}`;
+    $("#results-sub").textContent = `Batch ${d.batch}` + (d.uploaded ? ` · Published ${d.uploaded.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}` : "");
     const im=$("#res-prod"); const real=d.img && !/favicon/.test(d.img); im.hidden=!real; if(real){ im.src=d.img; im.onerror=()=>{ im.hidden=true; }; } results.classList.toggle("no-img",!real);
     const dl=$("#dl-btn"); dl.href=encodeURI(d.pdf); dl.setAttribute("aria-label",`Download the lab report PDF for batch ${d.batch}`);
-    $("#all-batches").href = `#/library/${d.categoryId}/${d.productId}`;
+    $("#all-batches").href = window.KAPIVA_LAB.libHref(d.categoryId,d.productId);
     const pv=$("#res-preview"); pv.hidden=!window.KAPIVA_VIEW.inline(); if(!pv.hidden) pv.querySelector("iframe").src=encodeURI(d.pdf)+"#page=1&toolbar=0&navpanes=0&view=FitH";
     try{ localStorage.setItem(RECENT,d.batch); }catch(e){} $("#recent").hidden=true;
     results.hidden=false; $("#results-h").focus({preventScroll:true}); results.scrollIntoView({behavior:"smooth",block:"start"});
@@ -1025,15 +1310,23 @@ body.pv-open{overflow:hidden}`;
   const countFor = (cat,prod)=>files.filter(f=>(!cat||f.categoryId===cat)&&(!prod||f.productId===prod)).length;
   const latest = list => list.reduce((m,f)=>f.date>m?f.date:m, new Date(0));
 
+  const FOLDER_INTRO = {"sugar-management": "472 reports for Dia Free Juice, Dia Free 2X Juice and Karela Jamun Juice. Dia Free Juice alone has more than 400, the most for any Kapiva product.", "daily-ayurveda-grocery": "308 reports across 13 everyday products. Amla Juice leads with 137, followed by Aloe Vera Juice, Sea Buckthorn Juice, both ghees, Virgin Coconut Oil and more.", "liver-health": "138 reports for Liver Care Juice, including the pack of 2.", "heart-health": "119 reports for Cholest Fit Juice, BP Xpert Juice and Cholest Fit Capsules. Cholest Fit Juice has the most, with 82 for the single bottle.", "energy": "103 reports for shilajit and ashwagandha products, from Ashwagandha Gold Capsules (41 reports) to Shilajit Gold Capsules, resins, tablets and powders.", "pain-management": "53 reports for Artho Sure Juice.", "womens-health": "30 reports for Shatavari Balance Juice and Shatavari Lacta Naturals."};
+
   /* Stats */
   const renderStats = ()=>{ $("#stats").innerHTML = [[CATALOG.length,"categories"],[Object.keys(prodById).length,"products"],[files.length.toLocaleString("en-IN"),"batch reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
   renderStats();
-  { const d=window.KAPIVA_LAB.snapshotDate, u=$("#updated"); if(d&&u) u.textContent = `${files.length.toLocaleString("en-IN")} reports across ${Object.keys(prodById).length} products. Updated ${new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}.`; }
+  { const d=window.KAPIVA_LAB.snapshotDate, u=$("#updated"); if(d&&u) u.textContent = `${files.length.toLocaleString("en-IN")} reports across ${Object.keys(prodById).length} products.`; }
 
-  /* Routing via hash: #/cat/prod */
-  function readHash(){ const [,lib,c,p] = location.hash.replace(/^#/,"").split("/"); state.cat = catById[c]?c:null; state.prod = state.cat && prodById[p] && prodById[p].catId===c ? p : null; }
-  function go(cat,prod){ clearQ(); const h = cat ? `#/library/${cat}${prod?"/"+prod:""}` : "#/library"; if(location.hash!==h) location.hash=h; else render(); }
-  window.addEventListener("hashchange",()=>{ if(!location.hash.startsWith("#/library")) return; readHash(); render(); });
+  { const L=window.KAPIVA_LAB, d=L.snapshotDate, long=x=>x.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+    const set=(k,v)=>document.querySelectorAll(`[data-stat="${k}"]`).forEach(e=>e.textContent=v);
+    set("reports",files.length.toLocaleString("en-IN")); set("products",Object.keys(prodById).length); if(d) set("date",long(new Date(d+"T00:00:00")));
+  }
+
+  /* Routing: clean paths on the combined site, hash on the standalone page */
+  const libHref=(c,p)=>window.KAPIVA_LAB.libHref(c,p), libRoute=()=>window.KAPIVA_LAB.libRoute();
+  function readHash(){ const r=libRoute(), c=r.cat, p=r.prod; state.cat = catById[c]?c:null; state.prod = state.cat && prodById[p] && prodById[p].catId===c ? p : null; }
+  function go(cat,prod){ clearQ(); const h=libHref(cat,prod); if(window.LR_NAV) window.LR_NAV(h); else if(location.hash!==h.slice(h.indexOf("#"))) location.hash=h.slice(h.indexOf("#")); else render(); }
+  
 
   /* Chips */
   function renderChips(){
@@ -1046,19 +1339,19 @@ body.pv-open{overflow:hidden}`;
   function renderTree(){
     if(state.cat) treeOpen.add(state.cat);
     const cur = (c,p)=> (state.cat===c && state.prod===p && !state.q) ? 'aria-current="page"' : "";
-    $("#tree").innerHTML = `<li><a href="#/library" ${cur(null,null)}>${ICON.home}All reports<span class="ct">${files.length}</span></a></li>` +
-      CATALOG.map(c=>{ const o=treeOpen.has(c.id); return `<li><div class="tn"><button class="tw" type="button" data-tw="${c.id}" aria-expanded="${o}" aria-controls="tw-${c.id}" aria-label="${o?"Hide":"Show"} products in ${esc(c.name)}">${ICON.chevSm}</button><a href="#/library/${c.id}" ${cur(c.id,null)}>${ICON.folderSm}${esc(c.name)}<span class="ct">${countFor(c.id)}</span></a></div>
-        <ul id="tw-${c.id}" ${o?"":"hidden"}>${c.products.map(p=>`<li><a href="#/library/${c.id}/${p.id}" ${cur(c.id,p.id)}><span class="pt">${/favicon/.test(p.img||"")||!p.img?"":`<img src="${p.img}" alt="" width="24" height="24" loading="lazy" onerror="this.remove()">`}</span><span class="pn">${esc(p.name)}</span><span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`; }).join("");
+    $("#tree").innerHTML = `<li><a href="${libHref()}" ${cur(null,null)}>${ICON.home}All reports<span class="ct">${files.length}</span></a></li>` +
+      CATALOG.map(c=>{ const o=treeOpen.has(c.id); return `<li><div class="tn"><button class="tw" type="button" data-tw="${c.id}" aria-expanded="${o}" aria-controls="tw-${c.id}" aria-label="${o?"Hide":"Show"} products in ${esc(c.name)}">${ICON.chevSm}</button><a href="${libHref(c.id)}" ${cur(c.id,null)}>${ICON.folderSm}${esc(c.name)}<span class="ct">${countFor(c.id)}</span></a></div>
+        <ul id="tw-${c.id}" ${o?"":"hidden"}>${c.products.map(p=>`<li><a href="${libHref(c.id,p.id)}" ${cur(c.id,p.id)}><span class="pt">${/favicon/.test(p.img||"")||!p.img?"":`<img src="${p.img}" alt="" width="24" height="24" loading="lazy" onerror="this.remove()">`}</span><span class="pn">${esc(p.name)}</span><span class="ct">${countFor(c.id,p.id)}</span></a></li>`).join("")}</ul></li>`; }).join("");
   }
   $("#tree").addEventListener("click",e=>{ const t=e.target.closest("[data-tw]"); if(!t) return; const id=t.dataset.tw, o=!treeOpen.has(id);
     o?treeOpen.add(id):treeOpen.delete(id); t.setAttribute("aria-expanded",String(o)); t.setAttribute("aria-label",`${o?"Hide":"Show"} products in ${catById[id].name}`); document.getElementById("tw-"+id).hidden=!o; });
 
   /* Path */
   function renderPath(){
-    const parts = [`<a href="#/library">All reports</a>`];
+    const parts = [`<a href="${libHref()}">All reports</a>`];
     if(state.q){ parts.push(`<span class="sep">›</span><span aria-current="page">Search: “${esc(state.q)}”</span>`); }
     else {
-      if(state.cat) parts.push(`<span class="sep">›</span>` + (state.prod?`<a href="#/library/${state.cat}">${esc(catById[state.cat].name)}</a>`:`<span aria-current="page">${esc(catById[state.cat].name)}</span>`));
+      if(state.cat) parts.push(`<span class="sep">›</span>` + (state.prod?`<a href="${libHref(state.cat)}">${esc(catById[state.cat].name)}</a>`:`<span aria-current="page">${esc(catById[state.cat].name)}</span>`));
       if(state.prod) parts.push(`<span class="sep">›</span><span aria-current="page">${esc(prodById[state.prod].name)}</span>`);
       if(!state.cat) parts[0] = `<span aria-current="page">All reports</span>`;
     }
@@ -1068,6 +1361,7 @@ body.pv-open{overflow:hidden}`;
   function sorted(list){
     const l=list.slice();
     if(state.sort==="za") l.sort((a,b)=>b.batch.localeCompare(a.batch,undefined,{numeric:true}));
+    if(state.sort==="new") l.sort((a,b)=>(b.uploaded||0)-(a.uploaded||0));
     if(state.sort==="az") l.sort((a,b)=>a.batch.localeCompare(b.batch,undefined,{numeric:true}));
     return l;
   }
@@ -1079,20 +1373,22 @@ body.pv-open{overflow:hidden}`;
     return `<a class="folder" href="${href}">${media}<span><b>${esc(name)}</b><span>${sub}</span></span><span class="go">${ICON.chev}</span></a>`; }
   window.ICON_FOLDER = ICON.folder;
 
+  const pubDate = f => f.uploaded ? f.uploaded.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "–";
   function fileRows(list, showPath){
     const all = list.length && list.every(f=>state.sel.has(f.batch));
     if(state.view==="grid") return `<label class="selall"><input type="checkbox" id="sel-all" ${all?"checked":""}> Select all (${list.length})</label><div class="fgrid">${list.map(f=>`
       <div class="fcard ${state.sel.has(f.batch)?"sel":""}">
         <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet" data-open="${f.batch}" title="View report"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button></b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small></div>
+        <div><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button></b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small><br><small>Published ${pubDate(f)}</small></div>
         <div class="acts"><small>${esc(f.productId)}</small><span><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
       </div>`).join("")}</div>`;
     return `<table class="files"><thead><tr>
         <th class="c-check"><input type="checkbox" id="sel-all" ${all?"checked":""} aria-label="Select all"></th>
-        <th>Batch</th><th class="col-hide">Product code</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <th>Batch</th><th class="col-hide c-pub">Published</th><th class="col-hide">Product code</th><th><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${list.map(f=>`<tr class="${state.sel.has(f.batch)?"sel":""}">
         <td><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"></td>
         <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button>${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
+        <td class="col-hide c-pub">${f.uploaded?`<time datetime="${f.uploaded.toISOString().slice(0,10)}">${pubDate(f)}</time>`:"–"}</td>
         <td class="col-hide"><span class="t-caption">${esc(f.productId)}</span></td>
         <td><div class="acts"><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
       </tr>`).join("")}</tbody></table>`;
@@ -1106,17 +1402,17 @@ body.pv-open{overflow:hidden}`;
       const q=state.q.toLowerCase();
       visible = sorted(files.filter(f=>(!state.cat||f.categoryId===state.cat) && (f.batch.toLowerCase().includes(q)||f.product.toLowerCase().includes(q))));
       meta = `${visible.length} result${visible.length===1?"":"s"}`;
-      html = visible.length ? fileRows(visible,true) : `<div class="empty"><div class="bub">${ICON.folder}</div><h3>No reports match “${esc(state.q)}”</h3><p>Check the batch number on your pack, or browse by product.</p><button class="btn btn-secondary btn-sm" id="reset-q">Clear search</button></div>`;
+      html = visible.length ? fileRows(visible,true) : `<div class="empty"><div class="bub">${ICON.folder}</div><h3>No match for “${esc(state.q)}”</h3><p>Try the product name, or just the letters at the start of the batch code (KDFJ, KAGC, VHKP).</p><button class="btn btn-secondary btn-sm" id="reset-q">Clear search</button></div>`;
     } else if(!state.cat){
-      visible = sorted(files).slice(0,8);
+      visible = files.slice().sort((a,b)=>(b.uploaded||0)-(a.uploaded||0)).slice(0,8);
       meta = `${CATALOG.length} folders`;
-      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(`#/library/${c.id}`,c.name,`${c.products.length} product${c.products.length===1?"":"s"}, ${countFor(c.id)} reports`,null,c.products.map(p=>p.img).filter(realImg))).join("")}</div>
-              <h3 class="sec-title">Recently added</h3>${fileRows(visible,true)}`;
+      html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(libHref(c.id),c.name,`${c.products.length} product${c.products.length===1?"":"s"}, ${countFor(c.id)} reports`,null,c.products.map(p=>p.img).filter(realImg))).join("")}</div>
+              <h3 class="sec-title">Recently added</h3><p class="sec-sub">The newest uploads, latest first.</p>${fileRows(visible,true)}`;
     } else if(!state.prod){
       const c=catById[state.cat];
       visible = sorted(files.filter(f=>f.categoryId===c.id));
       meta = `${c.products.length} folders · ${visible.length} files`;
-      html = `<div class="group-label">Products</div><div class="folders">${c.products.map(p=>{ const l=files.filter(f=>f.productId===p.id); return folderCard(`#/library/${c.id}/${p.id}`,p.name,`${l.length} batch report${l.length===1?"":"s"}`, p.img); }).join("")}</div>
+      html = `${FOLDER_INTRO[c.id]?`<p class="folder-intro">${esc(FOLDER_INTRO[c.id])}</p>`:""}<div class="group-label">Products</div><div class="folders">${c.products.map(p=>{ const l=files.filter(f=>f.productId===p.id); return folderCard(libHref(c.id,p.id),p.name,`${l.length} batch report${l.length===1?"":"s"}`, p.img); }).join("")}</div>
               <h3 class="sec-title">All reports in ${esc(c.name)}</h3>${fileRows(visible,true)}`;
     } else {
       const p=prodById[state.prod];
@@ -1147,7 +1443,7 @@ body.pv-open{overflow:hidden}`;
   let tmr; $("#q").addEventListener("input",e=>{ clearTimeout(tmr); tmr=setTimeout(()=>{ state.q=e.target.value.trim(); $("#clear-q").hidden=!state.q; render(); },150); });
   $("#clear-q").onclick=()=>{ $("#q").value=""; state.q=""; $("#clear-q").hidden=true; render(); $("#q").focus(); };
   function clearQ(){ if(!state.q) return; state.q=""; $("#q").value=""; $("#clear-q").hidden=true; }
-  ["#tree","#path"].forEach(s=>$(s).addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(!a||!state.q) return; clearQ(); if(a.getAttribute("href")===location.hash){ e.preventDefault(); render(); } }));
+  ["#tree","#path"].forEach(s=>$(s).addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(!a||!state.q) return; clearQ(); if(a.href===location.href){ e.preventDefault(); render(); } }));
   $("#sort").onchange=e=>{ state.sort=e.target.value; render(); };
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ state.view=b.dataset.view; document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-selected",String(x===b))); render(); });
 
@@ -1160,27 +1456,43 @@ body.pv-open{overflow:hidden}`;
 </script>
 <script>
 (function(){
+  const ROOT=window.LR_ROOT, LAB=window.KAPIVA_LAB;
   const vL=document.getElementById("view-lookup"), vB=document.getElementById("view-library");
   const segL=document.getElementById("seg-lookup"), segB=document.getElementById("seg-lib"), crumb=document.getElementById("crumb-tail");
+  const META={
+    lookup:["Kapiva Lab Reports by Batch Number: View and Download","Type the batch number from any Kapiva pack and open the original lab report for that batch. 1,223 reports for 38 products and packs. Updated 11 December 2026."],
+    lib:["All Kapiva Lab Reports: 1,223 Batch PDFs in One Place","Browse every Kapiva lab report by health category and product. 1,223 original batch PDFs for 38 products and pack sizes. Updated 11 December 2026."]};
+  const desc=document.querySelector('meta[name="description"]');
+  /* Old #/library/... links move to clean paths */
+  if(location.hash.indexOf("#/library")===0){ const [, , c, p]=location.hash.slice(1).split("/"); history.replaceState(null,"",ROOT+LAB.libHref(c||null,p||null)); }
   let cur=null;
   function route(){
-    const h=location.hash; const lib=h.startsWith("#/library");
-    const next = lib?"lib":"lookup";
+    const h=location.hash, lib=LAB.libRoute().lib, next=lib?"lib":"lookup";
     vL.hidden=lib; vB.hidden=!lib; document.documentElement.classList.toggle("route-lib",lib);
-    segL.toggleAttribute("aria-current",!lib); segB.toggleAttribute("aria-current",lib);
-    if(!lib){ segL.setAttribute("aria-current","page"); } else { segB.setAttribute("aria-current","page"); }
-    crumb.innerHTML = lib ? '<a href="#batch-lookup">Lab Reports</a><span class="sep">/</span><span aria-current="page">All reports</span>' : '<span aria-current="page">Lab Reports</span>';
-    document.title = lib ? "All Lab Reports | Kapiva" : "Lab Reports by Batch Number | Kapiva";
-    if(h.startsWith("#check/")){ const code=decodeURIComponent(h.slice(7)); history.replaceState(null,"","#batch-lookup"); window.kapivaLookup(code); }
-    else if(next!==cur){
-      const id=h.slice(1); const el = !lib && id && document.getElementById(id);
-      if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:"auto"})); else window.scrollTo(0,0);
-    }
+    segL.removeAttribute("aria-current"); segB.removeAttribute("aria-current"); (lib?segB:segL).setAttribute("aria-current","page");
+    crumb.innerHTML = lib ? '<a href="./">Lab Reports</a><span class="sep">/</span><span aria-current="page">All reports</span>' : '<span aria-current="page">Lab Reports</span>';
+    document.title=META[next][0]; if(desc) desc.setAttribute("content",META[next][1]);
+    if(h.indexOf("#check/")===0){ const code=decodeURIComponent(h.slice(7)); history.replaceState(null,"",ROOT+"#batch-lookup"); window.kapivaLookup(code); }
+    else if(next!==cur){ const id=h.slice(1), el=!lib&&id&&document.getElementById(id);
+      if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:"auto"})); else window.scrollTo(0,0); }
     if(!lib) document.getElementById("bulk").classList.remove("show");
     else if(window.kapivaLibRender) window.kapivaLibRender();
     cur=next;
   }
-  window.addEventListener("hashchange",route); route();
+  window.LR_NAV=function(href){ const u=new URL(href,document.baseURI); if(u.href!==location.href) history.pushState(null,"",u); route(); };
+  /* Links inside the lab-reports site change the view without a page load */
+  document.addEventListener("click",e=>{
+    if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    const a=e.target.closest("a[href]"); if(!a||a.target||a.hasAttribute("download")) return;
+    const u=new URL(a.href); if(u.origin!==location.origin||u.pathname.indexOf(ROOT)!==0) return;
+    const rest=u.pathname.slice(ROOT.length);
+    if(!(rest===""||rest==="index.html"||/^all(\/|$)/.test(rest))) return;
+    if(u.pathname===location.pathname && u.hash) return;   /* same page anchor: let the browser scroll */
+    e.preventDefault(); history.pushState(null,"",u); route();
+    if(u.hash.length>1){ const el=document.getElementById(u.hash.slice(1)); if(el) requestAnimationFrame(()=>el.scrollIntoView()); }
+  });
+  window.addEventListener("popstate",route); window.addEventListener("hashchange",route);
+  route();
   const pb=document.getElementById("proto-btn"), pp=document.getElementById("proto-panel"); pb.onclick=()=>{ pp.hidden=!pp.hidden; pb.setAttribute("aria-expanded",String(!pp.hidden)); };
 })();
 </script>

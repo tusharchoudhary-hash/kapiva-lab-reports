@@ -18,15 +18,15 @@ header=parts.split('<!--HEADER-->')[1].split('<!--FOOTER-->')[0]
 footer=parts.split('<!--FOOTER-->')[1].split('<!--END-->')[0]
 data=open(SRC/'catalog.js').read()+chr(10)+open(SRC/'data.js').read()+chr(10)+open(SRC/'viewer.js').read()
 FAQ=[
-("How do I see the lab report for my product?","Find the batch number printed on your pack and enter it in the box at the top of this page. You can view the lab report for that batch or download it as a PDF.",
- 'Find the batch number printed on your pack and <a href="#batch-lookup" data-focus-batch>enter it in the box at the top of this page</a>. You can view the lab report for that batch or download it as a PDF. To browse every product, see <a href="lab-reports-library.html">all reports</a>.'),
-("Where is the batch number on my Kapiva pack?","The batch number is printed on the pack along with the manufacturing date, expiry date and MRP. It is a mix of letters and numbers, for example KAGC-138.",
- 'The batch number is printed on the pack along with the manufacturing date, expiry date and MRP. It is a mix of letters and numbers, for example KAGC-138. <a href="#find-batch">See where to look</a>.'),
-("Who issues these reports?","Each report is issued by the testing laboratory named on it. The lab's name, its accreditation details where applicable and the report number are printed in the PDF.",None),
-("What is each batch tested for?","It depends on the product and the batch. Reports can cover microbial safety, heavy metals, aflatoxins, pesticide residues and the level of key active compounds. The PDF lists exactly which tests were done for your batch, with the results and limits.",None),
-("Why do you show the PDF instead of a summary?","So that what you see is exactly what the lab issued. Nothing is retyped or summarised, and the PDF is the single source for every test, result and limit.",None),
-("How do I read my lab report?","Each test is listed with its result, and usually the method and the permitted limit. For contaminants, a lower result is better. BLQ means below the limit of quantification: the lab could not detect a measurable amount.",None),
-("Why is my batch number showing as not found?","Check that you have entered the code exactly as printed. Reports may not yet be available for older batches or batches still being tested. If it is still not found, contact us on 1800-274-2575 or info@kapiva.in with a photo of your pack.",None)]
+("Where is the batch number on a Kapiva pack?","Beside the MFG and EXP dates, marked \"B.No.\" or \"Batch No.\" On bottles, check the bottom of the back label. On cartons, the side or bottom panel.",None),
+("Does Kapiva publish a lab report for every batch?","Yes. Kapiva publishes a lab report for every batch. Find the B.No. on the pack, type the code into the search box on this page, and the report for that exact batch opens. Can't find a batch? Check the code once more, or email a photo of the pack to info@kapiva.in.",None),
+("Are Kapiva products tested by a third-party lab?","Yes. Independent labs test Kapiva products, with NABL-accredited NAWaL Analytical Labs, Hosur (TC-17375) issuing the biggest share. A few batches carry the manufacturer's own certificate. Every PDF names the issuer.",None),
+("Do Kapiva products contain heavy metals?","Lead, arsenic, mercury and cadmium are tested on most batches. Results sit on each PDF, next to the limit. Check the report for the batch in hand, since results differ from batch to batch.",None),
+("What does BLQ mean on a lab report?","Below the limit of quantification. The lab found too little to measure, or none at all. ND, not detected, means much the same.",None),
+("What are the safe limits for heavy metals in Ayurvedic products?","Under India's AYUSH Standard Mark scheme: lead 10 ppm, arsenic 3 ppm, mercury 1 ppm, cadmium 0.3 ppm.",None),
+("Why show the PDF and not a summary?","Retyping invites mistakes. The original PDF keeps the lab's name, dates, methods and every result exactly as issued.",None),
+("Can a lab report replace medical advice?","No. A report shows quality, not suitability. Check with a doctor before starting any supplement.",None),
+]
 faqjs=json.dumps([{"q":q,"a":a,**({"html":h} if h else {})} for q,a,h in FAQ],ensure_ascii=False)
 jsonld=json.dumps({"@context":"https://schema.org","@graph":[
  {"@type":"Organization","name":"Kapiva","url":"https://www.kapiva.in","legalName":"Adret Retail Private Limited","telephone":"1800-274-2575","email":"info@kapiva.in"},
@@ -45,12 +45,23 @@ build('lookup.src.html',str(DIST/'lab-reports.html'),'<a href="https://www.kapiv
 build('library.src.html',str(DIST/'lab-reports-library.html'),'<a href="https://www.kapiva.in">Home</a><span class="sep">/</span><a href="lab-reports.html">Lab Reports</a><span class="sep">/</span><span aria-current="page">All reports</span>','b')
 # Combined single-file app
 hc=header.replace('{{CRUMBS}}','<a href="https://www.kapiva.in">Home</a><span class="sep">/</span><span id="crumb-tail"></span>')
-hc=hc.replace('<a href="lab-reports.html" {{CUR_LOOKUP}}>','<a href="#batch-lookup" id="seg-lookup">').replace('<a href="lab-reports-library.html" {{CUR_LIB}}>','<a href="#/library" id="seg-lib">')
-fc=footer.replace('href="lab-reports.html"','href="#batch-lookup"')
+hc=hc.replace('<a href="lab-reports.html" {{CUR_LOOKUP}}>','<a href="./" id="seg-lookup">').replace('<a href="lab-reports-library.html" {{CUR_LIB}}>','<a href="all/" id="seg-lib">')
+fc=footer.replace('href="lab-reports.html"','href="./"')
 s=open(SRC/'combined.src.html').read()
 for k,v in [('{{REFINE_CSS}}',refine),('{{SHARED_CSS}}',css),('{{HEADER}}',hc),('{{FOOTER}}',fc),('{{DATA_JS}}',data),('{{FAQS}}',faqjs),('{{JSONLD}}',jsonld)]:
     s=s.replace(k,v)
 s=s.replace('url("{{BANNER}}")','var(--leaf)').replace('<style>','<style>\n:root{--leaf:url("'+B+'")}',1).replace('{{BANNER}}',B).replace('{{ICON}}',I)
-s=s.replace('lab-reports-library.html','#/library').replace('href="lab-reports.html"','href="#batch-lookup"')
+s=s.replace('lab-reports-library.html','all/').replace('href="lab-reports.html"','href="./"')
 assert '{{' not in s and 'lab-reports.html' not in s and 'lab-reports-library.html' not in s, 'leftover'
 open(ROOT/'index.html','w').write(s); print('combined',len(s))
+# Clean URLs on static hosting: every library address gets a copy of the app with a relative <base> (so assets load from the site root)
+import subprocess, shutil
+routes=subprocess.run(['node','-e','global.window={};eval(require("fs").readFileSync(process.argv[1],"utf8"));const L=window.KAPIVA_LAB;window.LR_PATHS=true;const r=["all/"];L.catalog.forEach(c=>{r.push(L.libHref(c.id));c.products.forEach(p=>r.push(L.libHref(c.id,p.id)));});console.log(r.join("\\n"))',str(SRC/'_routes.js')] if (open(SRC/'_routes.js','w').write(data) or True) else [],capture_output=True,text=True,check=True).stdout.split()
+(SRC/'_routes.js').unlink()
+if (ROOT/'all').exists(): shutil.rmtree(ROOT/'all')
+for r in routes:
+    d=ROOT/r; d.mkdir(parents=True,exist_ok=True)
+    up='../'*r.strip('/').count('/')+'../'
+    open(d/'index.html','w').write(s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="'+up+'">',1))
+open(ROOT/'404.html','w').write(s)
+print('routes',len(routes))

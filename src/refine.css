@@ -5,7 +5,8 @@
 body{font-size:15px}
 .t-display,.hero h1,.lib-hero h1{letter-spacing:-.035em;font-weight:700}
 .section-head h2{letter-spacing:-.025em}
-.t-overline,.group-label,.tree h2{display:none}
+.t-overline,.group-label{display:none}
+.tree h2{font:var(--t-body-sm);font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-50);margin:var(--s-1) var(--s-2) var(--s-2)}
 
 /* Links: ink, semibold, a hairline that draws in on hover */
 .alt a,.hint a,.res-foot a,.res-foot button,.faq .ans a,.steps a,.lnk{
@@ -92,3 +93,122 @@ body{font-size:15px}
 .files th{color:var(--ink-50);font-weight:500}
 .pdf{border-radius:6px}
 .sec-title{font:var(--t-body-lg);font-weight:600;color:var(--ink);margin:var(--s-2) 0 var(--s-3)}
+
+/* ===== Content sections (brand team copy, Dec 2026): one calm reading column ===== */
+.info-wrap,.prose,.checks,.note,.lede{max-width:760px;margin-left:auto;margin-right:auto}
+.section-head p+p{margin-top:var(--s-2)}
+.prose{font:16px/1.7 var(--font-body);color:var(--ink-90)}
+.prose p{margin:0 0 var(--s-4)}
+.prose p:last-child{margin-bottom:0}
+.note{display:block;margin-top:var(--s-3);font:var(--t-body-sm);color:var(--ink-50)}
+
+/* Tables: white card, soft header row */
+.dtable{width:100%;max-width:760px;margin:0 auto;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--ink-line);border-radius:14px;overflow:hidden;font:var(--t-body);box-shadow:0 1px 2px rgba(30,30,30,.04)}
+.dtable th{text-align:left;font-weight:600;color:var(--ink-70);background:var(--cream-50);padding:12px 18px;border-bottom:1px solid var(--ink-line)}
+.dtable td{padding:14px 18px;border-top:1px solid var(--ink-line);vertical-align:top;color:var(--ink-70)}
+.dtable tbody tr:first-child td{border-top:0}
+.dtable td:first-child{color:var(--ink);font-weight:600}
+.dtable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dtable tfoot td{color:var(--ink);font-weight:700;background:var(--cream-50)}
+.dtable a{color:var(--green-600);font-weight:600;text-decoration:none}
+.dtable a:hover{text-decoration:underline;text-underline-offset:3px}
+.dtable tbody tr{transition:background-color .15s}
+.dtable tbody tr:hover td{background:var(--cream-50)}
+@media (max-width:639px){
+  .dtable th,.dtable td{padding:12px 14px}
+  .dtable.stack thead{display:none}
+  .dtable.stack tr{display:block;padding:14px 16px;border-top:1px solid var(--ink-line)}
+  .dtable.stack tbody tr:first-child{border-top:0}
+  .dtable.stack td{display:block;border:0;padding:0;background:none!important}
+  .dtable.stack td:nth-child(2){margin:2px 0 4px;color:var(--ink-90)}
+}
+
+/* Numbered checks: same white card as the tables */
+.checks{list-style:none;padding:0 20px;counter-reset:c;background:#fff;border:1px solid var(--ink-line);border-radius:14px;box-shadow:0 1px 2px rgba(30,30,30,.04)}
+.checks li{position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--ink-line);counter-increment:c;font:var(--t-body);color:var(--ink-70)}
+.checks li:first-child{border-top:0}
+.checks li::before{content:counter(c);position:absolute;left:0;top:15px;width:28px;height:28px;border-radius:50%;background:var(--green-50);color:var(--green-600);display:grid;place-items:center;font:700 13px/1 var(--font-display)}
+.checks.plain li{padding-left:28px}
+.checks.plain li::before{content:"";top:24px;left:4px;width:8px;height:8px;background:var(--green-500)}
+.checks b{display:block;font:var(--t-body-lg);font-weight:600;color:var(--ink);margin-bottom:2px}
+.lede{display:block;margin-bottom:var(--s-4)}
+
+/* Report log: dated card with an olive rule */
+.logline{display:flex;gap:var(--s-5);align-items:baseline;max-width:760px;margin:var(--s-6) auto 0;padding:16px 20px;background:#fff;border:1px solid var(--ink-line);border-left:3px solid var(--green-500);border-radius:10px;font:var(--t-body);color:var(--ink-70)}
+.logline b{flex:0 0 auto;font-weight:700;color:var(--ink)}
+@media (max-width:639px){ .logline{flex-direction:column;gap:var(--s-1)} }
+
+/* Library extras */
+.folder-intro{margin:0 0 var(--s-5);max-width:720px;font:var(--t-body-lg);color:var(--ink-90)}
+.sec-sub{margin:calc(-1 * var(--s-2)) 0 var(--s-3);font:var(--t-body-sm);color:var(--ink-50)}
+
+/* FAQ base (so the library FAQ works on its own page too) */
+.faq{display:grid;max-width:820px;margin:0 auto}
+.faq summary{list-style:none;display:flex;align-items:center;gap:var(--s-3);min-height:60px;cursor:pointer;font:var(--t-body-lg);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pm{margin-left:auto;position:relative;flex:0 0 auto}
+.faq .pm::before,.faq .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.75px;background:var(--ink-90);transform:translate(-50%,-50%);transition:transform var(--t-base) var(--ease)}
+.faq .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .ans{color:var(--ink-70);font:var(--t-body)}
+.faq .ans p{margin:0}
+.dtable th.num{white-space:normal}
+
+/* ===== Warm cream panels for the reading sections ===== */
+.section.panel{margin-top:var(--s-4);padding:var(--s-12) var(--s-6);background:#F3EEE2;border-radius:var(--r-2xl)}
+.section:not(.panel)+.section.panel{margin-top:var(--s-16)}
+.section.panel+.section:not(.panel){padding-top:var(--s-16)}
+.panel .section-head{margin-bottom:var(--s-6)}
+.panel .dtable th,.panel .dtable tfoot td{background:#FBF8F2}
+@media (max-width:767px){
+  .section.panel{margin-left:calc(-1 * var(--s-4));margin-right:calc(-1 * var(--s-4));padding:var(--s-10) var(--s-4);border-radius:0}
+  .section:not(.panel)+.section.panel{margin-top:var(--s-12)}
+  .section.panel+.section.panel{margin-top:var(--s-2)}
+}
+
+/* ===== Certifications: one even row of four, no orphans ===== */
+.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:0;max-width:960px;margin:0 auto;background:#fff;border:1px solid var(--ink-line);border-radius:var(--r-xl);overflow:hidden}
+.cert{border-radius:0;box-shadow:none;padding:var(--s-6) var(--s-3);gap:var(--s-2);align-content:start;border-left:1px solid var(--ink-line);border-top:1px solid var(--ink-line)}
+.cert:nth-child(-n+2){border-top:0}
+.cert:nth-child(2n+1){border-left:0}
+.cert .media,.cert.has-logo .media{width:120px;height:72px;margin:0 auto var(--s-1)}
+.cert .seal{width:72px;height:72px}
+.cert .n{font:var(--t-body);font-weight:700;color:var(--ink)}
+.cert .d{font:var(--t-caption);color:var(--ink-50);max-width:180px;min-height:0}
+@media (min-width:768px){
+  .certs{grid-template-columns:repeat(4,1fr)}
+  .cert{padding:var(--s-8) var(--s-4)}
+  .cert:nth-child(n){border-top:0;border-left:1px solid var(--ink-line)}
+  .cert:first-child{border-left:0}
+}
+
+/* ===== One card language: FAQ uses the same white card, rows and green circles as the checklists ===== */
+.faq{display:block;max-width:760px;margin:0 auto;padding:0 20px;background:#fff;border:1px solid var(--ink-line);border-radius:14px;box-shadow:0 1px 2px rgba(30,30,30,.04)}
+.faq details,.faq details:first-child,.faq details[open]{border:0;border-top:1px solid var(--ink-line);border-radius:0;background:none}
+.faq details:first-child{border-top:0}
+.faq summary{min-height:0;padding:18px 0;gap:var(--s-4);font:var(--t-body-lg);font-weight:600;color:var(--ink)}
+.faq summary:hover{color:var(--green-600)}
+.faq .ans{padding:0 48px 20px 0;font:var(--t-body);color:var(--ink-70)}
+.faq .ans a{color:var(--green-600)}
+.faq .pm,.faq details[open] .pm{width:28px;height:28px;border-radius:50%;background:var(--green-50)}
+.faq .pm::before,.faq .pm::after,.faq details[open] .pm::before,.faq details[open] .pm::after{width:10px;height:1.75px;background:var(--green-600)}
+@media (max-width:639px){ .faq{padding:0 16px} .faq summary{padding:16px 0} .faq .ans{padding-right:0} }
+
+/* Certifications sit in the cream panel like everything else */
+.panel .certs{max-width:760px;box-shadow:0 1px 2px rgba(30,30,30,.04)}
+
+/* ===== Batch page: steps use the numbered card; not-found card ===== */
+.find .checks{max-width:none;margin-top:var(--s-5)}
+.checks li:last-child{border-bottom:0}
+.checks strong{display:block;font:var(--t-body-lg);font-weight:600;color:var(--ink);margin-bottom:2px}
+.checks li > div > span{font:var(--t-body);color:var(--ink-70)}
+.nf-card{margin-top:var(--s-3);padding:var(--s-4) var(--s-5);background:#FBF8F2;border:1px solid var(--ink-line);border-radius:14px;font:var(--t-body);color:var(--ink-70);display:grid;gap:var(--s-2);justify-items:start}
+.nf-card p{margin:0}
+.nf-card .nf-h{font:var(--t-body-lg);font-weight:600;color:var(--ink)}
+.nf-card .suggest{margin:var(--s-1) 0}
+.nf-card .nf-help{font:var(--t-body-sm)}
+.nf-card .nf-help a{color:var(--green-600);font-weight:600}
+.nf-card .nf-explore{margin-top:var(--s-2)}
+.nf-card .nf-explore::after{content:"\2192";margin-left:6px;transition:transform .2s var(--ease)}
+.nf-card .nf-explore:hover::after{transform:translateX(3px)}
+@media (prefers-reduced-motion:no-preference){ .nf-card{animation:fadein .2s ease-out} }

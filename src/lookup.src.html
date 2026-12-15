@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F8F6F1">
-<title>Lab Reports by Batch Number | Kapiva</title>
-<meta name="description" content="Enter the batch number on your Kapiva pack to view and download the lab report for that exact batch.">
+<title>Kapiva Lab Reports by Batch Number: View and Download</title>
+<meta name="description" content="Type the batch number from any Kapiva pack and open the original lab report for that batch. 1,223 reports for 38 products and packs. Updated 11 December 2026.">
 <link rel="canonical" href="https://www.kapiva.in/lab-reports/">
 <link rel="icon" href="{{ICON}}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,8 +160,8 @@
   <!-- HERO + LOOKUP -->
   <section class="hero" id="batch-lookup" aria-labelledby="hero-h">
     <div class="hero-copy">
-      <h1 class="t-display" id="hero-h">Lab report for <em>your batch</em></h1>
-      <p class="sub">Enter the B.No. printed on your pack to open its lab report.</p>
+      <h1 class="t-display" id="hero-h">Check the lab report for <em>any Kapiva batch</em></h1>
+      <p class="sub">Every Kapiva pack has a batch number on the label. Type that number below and the lab report for that exact batch opens. No sign-up. No email needed.</p>
 
       <div class="lookup">
         <form id="lookup-form" novalidate>
@@ -169,19 +169,19 @@
             <div class="field" id="batch-field">
               <label for="batch">Batch number (B.No.)</label>
               <input id="batch" name="batch" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. KAGC-138" aria-describedby="batch-hint" maxlength="20">
-              <span class="hint" id="batch-hint">Next to the MFG and EXP dates. <a href="#find-batch">Show me where</a></span>
+              <span class="hint" id="batch-hint">Printed beside the MFG and EXP dates. <a href="#find-batch">See where</a></span>
             </div>
-            <button class="btn btn-primary" type="submit" id="submit-btn">View report</button>
+            <button class="btn btn-primary" type="submit" id="submit-btn">Show report</button>
           </div>
         </form>
         <div id="error-slot" aria-live="assertive"></div>
         <p class="recent" id="recent" hidden>Last checked:<button type="button" id="recent-btn"></button></p>
-        <p class="alt">Don't have the pack? <a href="lab-reports-library.html">Browse all reports</a></p>
+        <p class="alt">No pack in hand? <a href="lab-reports-library.html">Browse all reports</a></p>
       </div>
     </div>
     <figure class="hero-pack" aria-hidden="true">
       <div class="pack-photo"><img src="assets/packs/bottle.jpg" alt="" width="600" height="600"><span class="hl" style="left:31%;top:74.5%;width:39%;height:7.5%"><em>Batch no.</em></span></div>
-      <figcaption>Your batch number is printed here, next to the MFG and EXP dates.</figcaption>
+      <figcaption>The batch number is printed here, next to the MFG and EXP dates.</figcaption>
     </figure>
   </section>
 
@@ -208,10 +208,10 @@
   </section>
 
   <!-- HOW TO FIND -->
-  <section class="section" id="find-batch" aria-labelledby="find-h">
+  <section class="section panel" id="find-batch" aria-labelledby="find-h">
     <div class="section-head center">
-      <h2 id="find-h">Where to find the B.No.</h2>
-      <p>It's printed on every pack, beside the MFG and EXP dates.</p>
+      <h2 id="find-h">Where is the batch number on a Kapiva pack?</h2>
+      <p>Look near the MFG date, EXP date and MRP. That's where "B.No." or "Batch No." is printed on every Kapiva pack.</p>
     </div>
     <div class="find">
       <figure><div id="pack-art"></div><figcaption id="pack-cap"></figcaption></figure>
@@ -220,25 +220,104 @@
           <button role="tab" aria-selected="true" data-pack="bottle">Bottle</button>
           <button role="tab" aria-selected="false" data-pack="box">Carton</button>
         </div>
-        <ol class="steps">
+        <ol class="steps checks">
           <li><div><strong id="step1"></strong><span id="step1d"></span></div></li>
           <li><div><strong>Find "B.No." or "Batch No."</strong><span>It sits with the Mfg. date, Exp. date and MRP.</span></div></li>
-          <li><div><strong>Enter it exactly as printed</strong><span>Letters, numbers and hyphens, like <span class="code">KAGC-138</span>. <a href="#batch-lookup" data-focus-batch>Enter it above</a></span></div></li>
+          <li><div><strong>Type the code exactly as printed</strong><span>Letters, numbers, hyphens, the lot. <span class="code">KAGC-138</span> and <span class="code">KAGC138</span> look alike, but the hyphen helps the search land on the right batch. <a href="#batch-lookup" data-focus-batch>Enter it above</a></span></div></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section" id="faq" aria-labelledby="faq-h">
+  <!-- ABOUT THE REPORTS -->
+  <section class="section panel" id="covers" aria-labelledby="covers-h">
     <div class="section-head center">
-      <h2 id="faq-h">Common questions</h2>
+      <h2 id="covers-h">What's inside a Kapiva lab report?</h2>
+      <p>One report covers one production batch. Tests aren't identical for every product (a juice and a capsule face different risks), so the PDF always has the final word. Most reports cover some or all of these:</p>
+    </div>
+    <div class="info-wrap">
+      <table class="dtable stack">
+        <thead><tr><th scope="col">Test</th><th scope="col">What gets checked</th><th scope="col">Why this matters</th></tr></thead>
+        <tbody>
+          <tr><td>Heavy metals</td><td>Lead, arsenic, mercury, cadmium</td><td>Plants pull trace metals from soil and water. Small amounts add up with daily use.</td></tr>
+          <tr><td>Microbial safety</td><td>Total plate count, yeast and mould, E. coli, Salmonella</td><td>Juices and powders can pick up microbes during storage and packing.</td></tr>
+          <tr><td>Aflatoxins</td><td>Toxins made by moulds</td><td>Stored herbs, seeds and grains can grow these moulds in heat and humidity.</td></tr>
+          <tr><td>Pesticide residues</td><td>Common farm chemicals</td><td>Mostly checked on herbal powders and extracts.</td></tr>
+          <tr><td>Active compounds</td><td>For example, withanolides in ashwagandha</td><td>Shows the herb is present in measurable amounts. Only on some products.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<section class="section panel" id="who-tests" aria-labelledby="who-tests-h">
+    <div class="section-head center"><h2 id="who-tests-h">Who tests Kapiva products?</h2></div>
+    <div class="prose">
+      <p>Independent labs. NAWaL Analytical Labs in Hosur, accredited by NABL (India's national body for testing labs, certificate TC-17375), has issued the biggest share of reports. Jagdamba, Eureka, Bureau Veritas and Lilaba also appear on reports.</p>
+      <p>And a few batches carry the manufacturer's own certificate of analysis rather than an outside lab's. The issuer's name is printed on every PDF, so anyone can see which is which.</p>
+    </div>
+  </section>
+
+<section class="section panel" id="read" aria-labelledby="read-h">
+    <div class="section-head center">
+      <h2 id="read-h">How to read a Kapiva lab report</h2>
+      <p>Five checks. Two minutes, tops.</p>
+    </div>
+    <ol class="checks">
+      <li><b>Batch number</b>Same code on the report and on the pack? Good. Different code, wrong report.</li>
+      <li><b>Issuer</b>Look at the top for the lab name, address and NABL certificate number.</li>
+      <li><b>Dates</b>Sample received, testing finished. Both are listed.</li>
+      <li><b>Results against limits</b>&ldquo;BLQ&rdquo; means below the limit of quantification, too little to measure. &ldquo;ND&rdquo; means not detected. Both are good results.</li>
+      <li><b>What's missing</b>A test that isn't on the report wasn't done for that batch. Missing doesn't mean passed.</li>
+    </ol>
+  </section>
+
+<section class="section panel" id="doesnt" aria-labelledby="doesnt-h">
+    <div class="section-head center"><h2 id="doesnt-h">What a lab report doesn't tell anyone</h2></div>
+    <div class="prose">
+      <p>A lab report shows what a lab measured in one sample from one batch. Nothing more. A report doesn't confirm every claim on the label. A report doesn't say whether a product suits a particular person, either.</p>
+      <p>Health conditions, other medicines and dose all matter there, so speak to a doctor first, especially during pregnancy, with diabetes, or alongside ongoing treatment.</p>
+    </div>
+  </section>
+
+<section class="section panel" id="limits" aria-labelledby="limits-h">
+    <div class="section-head center">
+      <h2 id="limits-h">Permitted limits for Ayurvedic products in India</h2>
+    </div>
+    <table class="dtable">
+      <thead><tr><th scope="col">Contaminant</th><th scope="col" class="num">Maximum limit</th></tr></thead>
+      <tbody>
+        <tr><td>Lead (Pb)</td><td class="num">10 ppm</td></tr>
+        <tr><td>Arsenic (As)</td><td class="num">3 ppm</td></tr>
+        <tr><td>Mercury (Hg)</td><td class="num">1 ppm</td></tr>
+        <tr><td>Cadmium (Cd)</td><td class="num">0.3 ppm</td></tr>
+        <tr><td>Aflatoxin B1</td><td class="num">5 ppb</td></tr>
+        <tr><td>Total aflatoxins (B1, B2, G1, G2)</td><td class="num">10 ppb</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Source: AYUSH Standard Mark scheme, Quality Council of India. 1 ppm is 1 mg per kg.</p>
+  </section>
+
+  <section class="section panel" id="by-category" aria-labelledby="by-category-h">
+    <div class="section-head center"><h2 id="by-category-h">Kapiva lab reports by category</h2></div>
+    <div class="info-wrap">
+      <table class="dtable">
+        <thead><tr><th scope="col">Category</th><th scope="col" class="num">Products and packs</th><th scope="col" class="num">Batch reports</th></tr></thead>
+        <tbody id="cat-table"></tbody>
+        <tfoot id="cat-total"></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section panel" id="faq" aria-labelledby="faq-h">
+    <div class="section-head center">
+      <h2 id="faq-h">Questions people ask about Kapiva lab reports</h2>
     </div>
     <div class="faq" id="faq-list"></div>
   </section>
 
   <!-- CERTIFICATIONS -->
-  <section class="section" id="certifications" aria-labelledby="cert-h">
+  <section class="section panel" id="certifications" aria-labelledby="cert-h">
     <div class="section-head center">
       <h2 id="cert-h">Certifications</h2>
     </div>
@@ -247,18 +326,18 @@
       <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-FSSAI" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M12 12c0-4 2-7 5-8-1 3-2 6-5 8z"/><path d="M12 12c-1-2-3-3-5-3 1 2 2 3 5 3z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">FSSAI</text></svg><img class="logo" src="assets/certs/fssai.png" alt="FSSAI logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">FSSAI</div><div class="d">Food Safety &amp; Standards Authority of India</div></div>
       <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-AYUSH" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="M5 13h14l-2 7H7z"/><path d="M14 13 19 4"/><path d="M8 13c0-3 2-5 4-5"/><path d="M12 8c1-2 3-3 5-3"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">AYUSH</text></svg><img class="logo" src="assets/certs/ayush.png" alt="AYUSH logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">AYUSH</div><div class="d">Ministry of AYUSH, Govt. of India</div></div>
       <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-ISO" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.2 3.5 5 3.5 8s-1 5.8-3.5 8c-2.5-2.2-3.5-5-3.5-8s1-5.8 3.5-8z"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">ISO</text></svg><img class="logo" src="assets/certs/iso.svg" alt="ISO logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">ISO</div><div class="d">Quality management system</div></div>
-      <div class="cert"><div class="media"><svg class="seal" viewBox="0 0 92 92" aria-hidden="true"><polygon class="ring" points="46.00,0.00 51.55,3.86 57.91,1.57 62.26,6.74 69.00,6.16 71.87,12.28 78.53,13.47 79.72,20.13 85.84,23.00 85.26,29.74 90.43,34.09 88.14,40.45 92.00,46.00 88.14,51.55 90.43,57.91 85.26,62.26 85.84,69.00 79.72,71.87 78.53,78.53 71.87,79.72 69.00,85.84 62.26,85.26 57.91,90.43 51.55,88.14 46.00,92.00 40.45,88.14 34.09,90.43 29.74,85.26 23.00,85.84 20.13,79.72 13.47,78.53 12.28,71.87 6.16,69.00 6.74,62.26 1.57,57.91 3.86,51.55 0.00,46.00 3.86,40.45 1.57,34.09 6.74,29.74 6.16,23.00 12.28,20.13 13.47,13.47 20.13,12.28 23.00,6.16 29.74,6.74 34.09,1.57 40.45,3.86"/><circle class="inner" cx="46" cy="46" r="34"/><circle class="dash" cx="46" cy="46" r="30"/><path id="arc-TRUSTED" d="M20 50 A26 26 0 0 0 72 50" fill="none"/><g transform="translate(34 26)"><svg width="24" height="24" viewBox="0 0 24 24"><g class="ico"><path d="m12 5 2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 15.8 7.8 18l.8-4.7L5.2 10l4.7-.7z"/><path d="M4 20c1-1 2-1.5 3-1.5M20 20c-1-1-2-1.5-3-1.5"/></g></svg></g><rect x="22" y="56" width="48" height="14" rx="7" fill="var(--green-500)"/><text x="46" y="65.5" text-anchor="middle">TRUSTED</text></svg><img class="logo" src="assets/certs/most-trusted-brand.png" alt="Most Trusted Brand logo" onload="this.closest('.cert').classList.add('has-logo')" onerror="this.remove()"></div><div class="n">Most Trusted Brand</div><div class="d">Consumer recognition</div></div>
     </div>
   </section>
 
   <div class="help">
     <div>
-      <h2>Still can't find your report?</h2>
-      <p>Send us a photo of your pack and we'll share the report for your batch.</p>
+      <h2>Can't find the report?</h2>
+      <p>Send a photo of the pack. The report for that batch will come back to the same inbox or chat.</p>
     </div>
     <div class="actions">
       <a class="btn btn-light" href="tel:18002742575">Call 1800-274-2575</a>
       <a class="btn btn-ghost" href="mailto:info@kapiva.in">info@kapiva.in</a>
+      <a class="btn btn-ghost" href="https://wa.me/918644864446" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </main>
@@ -287,6 +366,15 @@
   const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function toast(m){ const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
 
+
+  /* Reports by category (computed from the data, so it never goes stale) */
+  (function(){
+    const L=window.KAPIVA_LAB, F=L.files, fmtL=d=>d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+    const cats=L.catalog.map(c=>({c,n:F.filter(f=>f.categoryId===c.id).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+    const tb=$("#cat-table"); if(!tb) return;
+    tb.innerHTML=cats.map(({c,n})=>`<tr><td><a class="lnk" href="${window.KAPIVA_LAB.libHref(c.id)}">${esc(c.name)}</a></td><td class="num">${c.products.length}</td><td class="num">${n.toLocaleString("en-IN")}</td></tr>`).join("");
+    $("#cat-total").innerHTML=`<tr><td>Total</td><td class="num">${cats.reduce((s,x)=>s+x.c.products.length,0)}</td><td class="num">${F.length.toLocaleString("en-IN")}</td></tr>`;
+  })();
   /* FAQ render (same source as JSON-LD) */
   $("#faq-list").innerHTML = FAQS.map((f,i)=>`<details name="faq" ${i===0?"open":""}><summary>${esc(f.q)}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>${f.html||esc(f.a)}</p></div></details>`).join("");
 
@@ -298,7 +386,7 @@
   let last="";
   const norm = v => v.trim().toUpperCase().replace(/\s+/g,"");
   function setErr(m){ if(!m){field.classList.remove("error");input.removeAttribute("aria-invalid");hint.innerHTML=DEFAULT_HINT;return;} field.classList.remove("shake"); void field.offsetWidth; field.classList.add("error","shake");input.setAttribute("aria-invalid","true");hint.innerHTML=m; }
-  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'View report'; }
+  function loading(on){ btn.disabled=on; btn.innerHTML = on?'<span class="spinner" aria-hidden="true"></span>Checking…':'Show report'; }
   function validate(){ const v=norm(input.value); input.value=v;
     if(!v){ setErr('Enter the batch number from your pack. <a href="#find-batch">Where do I find it?</a>'); return null; }
     if(!FORMAT.test(v)){ setErr('That doesn\'t look like a batch number. It\'s usually letters and numbers, like KAGC-138. <a href="#find-batch">Where do I find it?</a>'); return null; }
@@ -327,8 +415,15 @@
     const st=setTimeout(()=>skel.hidden=false,300);
     try{
       const d=await api(code);
-      if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`We couldn't find batch <b>${esc(code)}</b>. Check the code on your pack. <a href="#find-batch">How to find it</a>`);
-        const near=nearest(code); if(near.length) errorSlot.innerHTML=`<div class="suggest">Did you mean${near.map(b=>`<button type="button" data-try="${esc(b)}">${esc(b)}</button>`).join("")}</div>`;
+      if(!d){ try{ const u=new URL(location.href); u.searchParams.delete("batch"); history.replaceState(null,"",u);}catch(e){} setErr(`Check the code and try again.`);
+        const near=nearest(code);
+        errorSlot.innerHTML=`<div class="nf-card" role="status">
+          <p class="nf-h">Nothing for <b>${esc(code)}</b> yet</p>
+          <p>Check the code once more. O and 0 trip up a lot of people, and so do the letter I and the number 1.</p>
+          ${near.length?`<div class="suggest">Did you mean${near.map(b=>`<button type="button" data-try="${esc(b)}">${esc(b)}</button>`).join("")}</div>`:""}
+          <p class="nf-help">Still no luck? Send a photo of the pack to <a href="mailto:info@kapiva.in">info@kapiva.in</a> or WhatsApp <a href="https://wa.me/918644864446" target="_blank" rel="noopener">+91 86448 64446</a>.</p>
+          <a class="btn btn-secondary btn-sm nf-explore" href="${window.KAPIVA_LAB.libHref()}">Explore all lab reports</a>
+        </div>`;
         input.focus(); return; }
       clearTimeout(st); skel.hidden=true;
       render(d);
@@ -343,10 +438,10 @@
   function render(d){
     current=d;
     $("#results-h").textContent = d.product;
-    $("#results-sub").textContent = `Batch ${d.batch}`;
+    $("#results-sub").textContent = `Batch ${d.batch}` + (d.uploaded ? ` · Published ${d.uploaded.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}` : "");
     const im=$("#res-prod"); const real=d.img && !/favicon/.test(d.img); im.hidden=!real; if(real){ im.src=d.img; im.onerror=()=>{ im.hidden=true; }; } results.classList.toggle("no-img",!real);
     const dl=$("#dl-btn"); dl.href=encodeURI(d.pdf); dl.setAttribute("aria-label",`Download the lab report PDF for batch ${d.batch}`);
-    $("#all-batches").href = `lab-reports-library.html#/${d.categoryId}/${d.productId}`;
+    $("#all-batches").href = window.KAPIVA_LAB.libHref(d.categoryId,d.productId);
     const pv=$("#res-preview"); pv.hidden=!window.KAPIVA_VIEW.inline(); if(!pv.hidden) pv.querySelector("iframe").src=encodeURI(d.pdf)+"#page=1&toolbar=0&navpanes=0&view=FitH";
     try{ localStorage.setItem(RECENT,d.batch); }catch(e){} $("#recent").hidden=true;
     results.hidden=false; $("#results-h").focus({preventScroll:true}); results.scrollIntoView({behavior:"smooth",block:"start"});
