@@ -735,6 +735,30 @@ body{font-size:15px}
   .lib-deep .folder{flex:0 0 148px;scroll-snap-align:start}
 }
 
+/* ===== Phones: calmer rhythm, every section reads as a card ===== */
+@media (max-width:639px){
+  /* panels: inset rounded blocks with clear gaps instead of one cream wall */
+  .section.panel{margin-left:0;margin-right:0;padding:var(--s-8) var(--s-4) var(--s-4);border-radius:20px}
+  .section.panel+.section.panel{margin-top:var(--s-3)}
+  /* headings: left aligned, smaller, short intro */
+  .section-head.center{text-align:left}
+  .section-head.center p{margin:0}
+  .panel .section-head{margin-bottom:var(--s-4)}
+  .section-head h2{font-size:22px;line-height:1.25}
+  .section-head p{font:var(--t-body);color:var(--ink-70)}
+  /* plain paragraphs get the same white card as everything else */
+  .panel .prose{background:#fff;border:1px solid var(--ink-line);border-radius:14px;padding:var(--s-4);font:15px/1.6 var(--font-body);color:var(--ink-70);box-shadow:0 1px 2px rgba(30,30,30,.04)}
+  .panel .prose p:first-child:not(:only-child){color:var(--ink);font-weight:500}
+  .panel .prose p{margin-bottom:var(--s-3)}
+  .panel .note{font:var(--t-caption)}
+  /* hero: lighter purpose line, form sooner */
+  .hero-copy h1{font-size:30px}
+  .hero-copy .sub{font:15px/1.55 var(--font-body);color:var(--ink-70)}
+  .hero-copy .sub.sub2{display:none}
+  .lib-hero p{font:15px/1.55 var(--font-body)}
+}
+@media (max-width:639px){ .certs>*{min-width:0} .cert{padding:var(--s-5) var(--s-2)} .cert .media,.cert.has-logo .media{width:100%;max-width:120px} }
+
 /* Pick the view before first paint, so a refresh on All reports never flashes the batch page */
 html.route-lib #view-lookup{display:none}
 html.route-lib #view-library{display:block}
