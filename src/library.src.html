@@ -140,6 +140,8 @@
 .acts .btn-icon{width:36px;height:36px;min-height:36px;background:transparent;color:var(--green-500)}
 .acts .btn-icon:hover{background:var(--green-50)}
 .col-hide{display:none}
+.files small.m-pub{color:var(--ink-50)}
+.more-row{display:flex;justify-content:center;margin-top:var(--s-4)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor:pointer}
 .sample{font:var(--t-caption);color:var(--ink-50);font-style:italic}
 
@@ -163,11 +165,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
 
 /* Bulk bar — sticky CTA bar pattern (r-md, shadow-up) */
 @media (max-width:767px){ .files .c-name{width:100%;max-width:0} .files td:last-child{white-space:nowrap;padding-left:0} }
-body:has(
 @media (min-width:640px){ .folders{grid-template-columns:repeat(2,1fr)} .fgrid{grid-template-columns:repeat(3,1fr)} }
 @media (min-width:768px){
   .lib-hero{padding:var(--s-8) var(--s-12)}
   .col-hide{display:table-cell}
+  .files small.m-pub{display:none}
 }
 @media (min-width:1024px){
   .drive{grid-template-columns:260px minmax(0,1fr)}
@@ -361,7 +363,7 @@ body:has(
     return `<table class="files"><thead><tr>
         <th>Batch</th><th class="col-hide c-pub">Published</th><th class="col-hide">Product code</th><th><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${list.map(f=>`<tr>
-        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button>${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
+        <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button>${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small>${f.uploaded?`<small class="m-pub">Published ${pubDate(f)}</small>`:""}</span></div></td>
         <td class="col-hide c-pub">${f.uploaded?`<time datetime="${f.uploaded.toISOString().slice(0,10)}">${pubDate(f)}</time>`:"–"}</td>
         <td class="col-hide"><span class="t-caption">${esc(f.productId)}</span></td>
         <td><div class="acts"><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></div></td>
@@ -371,6 +373,7 @@ body:has(
   let visible = [];
   function render(){
     renderChips(); renderTree(); renderPath();
+    document.body.classList.toggle("lib-deep", !!(state.cat||state.q));
     const pane=$("#pane"); let html="", meta="";
     if(state.q){
       const q=state.q.toLowerCase();
@@ -378,10 +381,10 @@ body:has(
       meta = `${visible.length} result${visible.length===1?"":"s"}`;
       html = visible.length ? fileRows(visible,true) : `<div class="empty"><div class="bub">${ICON.folder}</div><h3>No match for “${esc(state.q)}”</h3><p>Try the product name, or just the letters at the start of the batch code (KDFJ, KAGC, VHKP).</p><button class="btn btn-secondary btn-sm" id="reset-q">Clear search</button></div>`;
     } else if(!state.cat){
-      visible = files.slice().sort((a,b)=>(b.uploaded||0)-(a.uploaded||0)).slice(0,8);
+      visible = files.slice().sort((a,b)=>(b.uploaded||0)-(a.uploaded||0)).slice(0,state.recentN||20);
       meta = `${CATALOG.length} folders`;
       html = `<div class="group-label">Categories</div><div class="folders">${CATALOG.map(c=>folderCard(libHref(c.id),c.name,`${c.products.length} product${c.products.length===1?"":"s"}, ${countFor(c.id)} reports`,null,c.products.map(p=>p.img).filter(realImg))).join("")}</div>
-              <h3 class="sec-title">Recently added</h3><p class="sec-sub">The newest uploads, latest first.</p>${fileRows(visible,true)}`;
+              <h3 class="sec-title">Recently added</h3><p class="sec-sub">The newest uploads, latest first.</p>${fileRows(visible,true)}${visible.length<files.length?`<div class="more-row"><button class="btn btn-secondary btn-sm" id="more-recent" type="button">Show 20 more</button></div>`:""}`;
     } else if(!state.prod){
       const c=catById[state.cat];
       visible = sorted(files.filter(f=>f.categoryId===c.id));
@@ -399,7 +402,7 @@ body:has(
     const rq=$("#reset-q"); if(rq) rq.onclick=()=>{ $("#q").value=""; state.q=""; $("#clear-q").hidden=true; render(); };
   }
 
-  $("#pane").addEventListener("click",e=>{ const o=e.target.closest("[data-open]"); if(o){ window.KAPIVA_VIEW(byBatch[o.dataset.open]); return; } const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
+  $("#pane").addEventListener("click",e=>{ if(e.target.closest("#more-recent")){ state.recentN=(state.recentN||20)+20; render(); return; } const o=e.target.closest("[data-open]"); if(o){ window.KAPIVA_VIEW(byBatch[o.dataset.open]); return; } const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
 
   /* Search, sort, view */
   let tmr; $("#q").addEventListener("input",e=>{ clearTimeout(tmr); tmr=setTimeout(()=>{ state.q=e.target.value.trim(); $("#clear-q").hidden=!state.q; render(); },150); });
