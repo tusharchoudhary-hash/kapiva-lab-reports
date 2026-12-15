@@ -23,10 +23,6 @@ l_main=between(L,'{{HEADER}}','{{FOOTER}}').strip()
 b_main=between(B,'{{HEADER}}','{{FOOTER}}').strip()
 l_main=l_main.replace('<main class="wrap">','<main class="wrap" id="view-lookup">',1)
 b_main=b_main.replace('<main class="wrap">','<main class="wrap" id="view-library" hidden>',1)
-# move bulk bar inside library main
-bulk_start=b_main.index('<div class="bulk"'); bulk_end=b_main.index('</div>',b_main.index('Download .zip',bulk_start))+6
-bulk=b_main[bulk_start:bulk_end]; b_main=b_main[:bulk_start]+b_main[bulk_end:]
-b_main=b_main.replace('</main>',bulk+'</main>',1)
 # links
 l_main=l_main.replace('href="lab-reports-library.html"','href="all/"')
 b_main=b_main.replace('href="lab-reports.html"','href="./"')
@@ -59,7 +55,6 @@ router='''
     if(h.indexOf("#check/")===0){ const code=decodeURIComponent(h.slice(7)); history.replaceState(null,"",ROOT+"#batch-lookup"); window.kapivaLookup(code); }
     else if(next!==cur){ const id=h.slice(1), el=!lib&&id&&document.getElementById(id);
       if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:"auto"})); else window.scrollTo(0,0); }
-    if(!lib) document.getElementById("bulk").classList.remove("show");
     else if(window.kapivaLibRender) window.kapivaLibRender();
     cur=next;
   }
@@ -88,7 +83,7 @@ proto='''<div class="proto">
       <li>Real data: a snapshot of Kapiva's public lab-reports API for every SKU in D2C skus.xlsx: 38 SKUs, 1,223 batch PDFs. Categories are kapiva.in's concern categories, matched by SKU name.</li>
       <li>The page shows only product, batch and category. Results, tests, dates and lab details live in the PDF only: a review of 50 sample PDFs found they vary by batch.</li>
       <li>Try: <b>KAGC-138</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b>, <b>KSGC-999</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
-      <li>Certification marks need confirmation and usage rights. Bulk .zip download needs a backend endpoint.</li>
+      <li>Certification marks need confirmation and usage rights.</li>
     </ul>
   </div>
   <button class="proto-btn" id="proto-btn" aria-expanded="false" aria-controls="proto-panel">Prototype notes</button>

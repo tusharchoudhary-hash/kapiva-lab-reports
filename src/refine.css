@@ -212,3 +212,7 @@ body{font-size:15px}
 .nf-card .nf-explore::after{content:"\2192";margin-left:6px;transition:transform .2s var(--ease)}
 .nf-card .nf-explore:hover::after{transform:translateX(3px)}
 @media (prefers-reduced-motion:no-preference){ .nf-card{animation:fadein .2s ease-out} }
+
+/* Purpose paragraph + short instruction under it */
+.hero-copy .sub.sub2{margin-top:var(--s-3);font:var(--t-body);color:var(--ink-50)}
+.lib-hero p.lib-sub2{margin-top:var(--s-3);font:var(--t-body);color:var(--ink-50)}

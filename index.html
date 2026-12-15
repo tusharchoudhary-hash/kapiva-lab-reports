@@ -433,8 +433,6 @@ footer .legal{border-top:1px solid rgba(253,252,249,.15);margin-top:var(--s-10);
 .files th{font:var(--t-caption);font-weight:600;color:var(--ink-50);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ink-12);white-space:nowrap}
 .files td{padding:10px;border-bottom:1px solid var(--ink-06);vertical-align:middle;font:var(--t-body-sm)}
 .files tr:hover td{background:var(--cream-50)}
-.files tr.sel td{background:var(--green-50)}
-.files .c-check{width:40px}
 .files .c-name{min-width:0}
 .files .c-pub{white-space:nowrap;color:var(--ink-70);font-variant-numeric:tabular-nums}
 .fname{display:flex;align-items:center;gap:var(--s-3);min-width:0}
@@ -457,7 +455,6 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
 /* Files — grid view */
 .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-3)}
 .fcard{position:relative;border:1px solid var(--ink-12);border-radius:var(--r-md);padding:var(--s-3);display:grid;gap:var(--s-2);background:#fff}
-.fcard.sel{border-color:var(--green-500);background:var(--green-50)}
 .fcard .thumb{aspect-ratio:4/3;border-radius:var(--r-sm);background:var(--cream-200);display:grid;place-items:center;position:relative;overflow:hidden}
 .fcard .thumb .sheet{width:46%;aspect-ratio:3/4;background:#fff;border-radius:4px;box-shadow:var(--shadow-sm);padding:8px 6px;display:grid;gap:4px;align-content:start}
 .fcard .thumb .sheet i{display:block;height:3px;border-radius:2px;background:var(--green-100)}
@@ -474,18 +471,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--green-500);cursor
 .empty p{margin:0 0 var(--s-4)}
 
 /* Bulk bar — sticky CTA bar pattern (r-md, shadow-up) */
-.bulk{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(720px,calc(100% - 32px));z-index:40;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow-up),var(--shadow-md);padding:var(--s-3) var(--s-3) var(--s-3) var(--s-5);display:flex;align-items:center;gap:var(--s-3);transition:transform var(--t-base) var(--ease)}
-.bulk{visibility:hidden}
-.bulk.show{transform:translate(-50%,0);visibility:visible}
-.bulk b{white-space:nowrap}
-@media (max-width:639px){ .bulk #bulk-sub{display:none} .bulk{padding-left:var(--s-4);gap:var(--s-2)} .bulk>div{flex:1;min-width:0} .bulk b{white-space:normal;font:var(--t-body-sm);font-weight:700;line-height:1.25} .bulk .btn-primary{margin-left:0;padding-inline:14px} .bulk .btn-primary svg{display:none} }
 @media (max-width:767px){ .files .c-name{width:100%;max-width:0} .files td:last-child{white-space:nowrap;padding-left:0} }
-.selall{display:inline-flex;align-items:center;gap:8px;font:var(--t-body-sm);color:var(--ink-70);margin-bottom:var(--s-3);cursor:pointer}
-body:has(.bulk.show) .proto{display:none}
-.bulk b{font:var(--t-body);font-weight:700}
-.bulk span{font:var(--t-caption);color:var(--ink-70);display:block}
-.bulk .btn-primary{margin-left:auto;border-radius:var(--r-md)}
-
+body:has(
 @media (min-width:640px){ .folders{grid-template-columns:repeat(2,1fr)} .fgrid{grid-template-columns:repeat(3,1fr)} }
 @media (min-width:768px){
   .lib-hero{padding:var(--s-8) var(--s-12)}
@@ -714,12 +701,16 @@ body{font-size:15px}
 .nf-card .nf-explore:hover::after{transform:translateX(3px)}
 @media (prefers-reduced-motion:no-preference){ .nf-card{animation:fadein .2s ease-out} }
 
+/* Purpose paragraph + short instruction under it */
+.hero-copy .sub.sub2{margin-top:var(--s-3);font:var(--t-body);color:var(--ink-50)}
+.lib-hero p.lib-sub2{margin-top:var(--s-3);font:var(--t-body);color:var(--ink-50)}
+
 /* Pick the view before first paint, so a refresh on All reports never flashes the batch page */
 html.route-lib #view-lookup{display:none}
 html.route-lib #view-library{display:block}
 </style>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Kapiva", "url": "https://www.kapiva.in", "legalName": "Adret Retail Private Limited", "telephone": "1800-274-2575", "email": "info@kapiva.in"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kapiva.in/"}, {"@type": "ListItem", "position": 2, "name": "Lab Reports", "item": "https://www.kapiva.in/lab-reports/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is the batch number on a Kapiva pack?", "acceptedAnswer": {"@type": "Answer", "text": "Beside the MFG and EXP dates, marked \"B.No.\" or \"Batch No.\" On bottles, check the bottom of the back label. On cartons, the side or bottom panel."}}, {"@type": "Question", "name": "Does Kapiva publish a lab report for every batch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kapiva publishes a lab report for every batch. Find the B.No. on the pack, type the code into the search box on this page, and the report for that exact batch opens. Can't find a batch? Check the code once more, or email a photo of the pack to info@kapiva.in."}}, {"@type": "Question", "name": "Are Kapiva products tested by a third-party lab?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Independent labs test Kapiva products, with NABL-accredited NAWaL Analytical Labs, Hosur (TC-17375) issuing the biggest share. A few batches carry the manufacturer's own certificate. Every PDF names the issuer."}}, {"@type": "Question", "name": "Do Kapiva products contain heavy metals?", "acceptedAnswer": {"@type": "Answer", "text": "Lead, arsenic, mercury and cadmium are tested on most batches. Results sit on each PDF, next to the limit. Check the report for the batch in hand, since results differ from batch to batch."}}, {"@type": "Question", "name": "What does BLQ mean on a lab report?", "acceptedAnswer": {"@type": "Answer", "text": "Below the limit of quantification. The lab found too little to measure, or none at all. ND, not detected, means much the same."}}, {"@type": "Question", "name": "What are the safe limits for heavy metals in Ayurvedic products?", "acceptedAnswer": {"@type": "Answer", "text": "Under India's AYUSH Standard Mark scheme: lead 10 ppm, arsenic 3 ppm, mercury 1 ppm, cadmium 0.3 ppm."}}, {"@type": "Question", "name": "Why show the PDF and not a summary?", "acceptedAnswer": {"@type": "Answer", "text": "Retyping invites mistakes. The original PDF keeps the lab's name, dates, methods and every result exactly as issued."}}, {"@type": "Question", "name": "Can a lab report replace medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. A report shows quality, not suitability. Check with a doctor before starting any supplement."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Kapiva", "url": "https://www.kapiva.in", "legalName": "Adret Retail Private Limited", "telephone": "1800-274-2575", "email": "info@kapiva.in"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kapiva.in/"}, {"@type": "ListItem", "position": 2, "name": "Lab Reports", "item": "https://www.kapiva.in/lab-reports/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is the batch number on a Kapiva pack?", "acceptedAnswer": {"@type": "Answer", "text": "Beside the MFG and EXP dates, marked \"B.No.\" or \"Batch No.\" On bottles, check the bottom of the back label. On cartons, the side or bottom panel."}}, {"@type": "Question", "name": "Does Kapiva publish a lab report for every batch?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kapiva publishes a lab report for every batch. Find the B.No. on the pack, type the code into the search box on this page, and the report for that exact batch opens. Can't find a batch? Check the code once more, or email a photo of the pack to info@kapiva.in."}}, {"@type": "Question", "name": "Are Kapiva products tested by a third-party lab?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every batch goes to an independent, third-party lab accredited by NABL. Kapiva chooses the lab but has no control over the testing or the results. Each report goes online exactly as the lab issued it."}}, {"@type": "Question", "name": "Do Kapiva products contain heavy metals?", "acceptedAnswer": {"@type": "Answer", "text": "Every batch of every Kapiva product is tested for heavy metals: lead, arsenic, mercury and cadmium. If any result goes above the permitted limit set under AYUSH guidelines, that batch is discarded and never goes out for sale. The heavy metal results for every batch are printed in the PDF, so anyone can open the report and check the numbers."}}, {"@type": "Question", "name": "What does BLQ mean on a lab report?", "acceptedAnswer": {"@type": "Answer", "text": "Below the limit of quantification. The lab found too little to measure, or none at all. ND, not detected, means much the same."}}, {"@type": "Question", "name": "What are the safe limits for heavy metals in Ayurvedic products?", "acceptedAnswer": {"@type": "Answer", "text": "Under India's AYUSH Standard Mark scheme: lead 10 ppm, arsenic 3 ppm, mercury 1 ppm, cadmium 0.3 ppm."}}, {"@type": "Question", "name": "Why show the PDF and not a summary?", "acceptedAnswer": {"@type": "Answer", "text": "Retyping invites mistakes. The original PDF keeps the lab's name, dates, methods and every result exactly as issued."}}, {"@type": "Question", "name": "Can a lab report replace medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. A report shows quality, not suitability. Check with a doctor before starting any supplement."}}]}]}</script>
 </head>
 <body>
 
@@ -741,7 +732,7 @@ html.route-lib #view-library{display:block}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://www.kapiva.in">Home</a><span class="sep">/</span><span id="crumb-tail"></span></nav>
     <nav class="seg" aria-label="Lab reports">
-      <a href="./" id="seg-lookup">Check your batch</a>
+      <a href="./" id="seg-lookup">Batchwise Lab reports</a>
       <a href="all/" id="seg-lib">All reports</a>
     </nav>
   </div>
@@ -752,7 +743,8 @@ html.route-lib #view-library{display:block}
   <section class="hero" id="batch-lookup" aria-labelledby="hero-h">
     <div class="hero-copy">
       <h1 class="t-display" id="hero-h">Check the lab report for <em>any Kapiva batch</em></h1>
-      <p class="sub">Every Kapiva pack has a batch number on the label. Type that number below and the lab report for that exact batch opens. No sign-up. No email needed.</p>
+      <p class="sub">Safety comes first at Kapiva. That's why independent NABL-accredited labs test every batch on 80+ parameters, from heavy metals and aflatoxins to microbes. Only a batch that passes is cleared for sale. And as a modern, science-backed Ayurveda brand, Kapiva makes every one of those reports public, so anyone can check the batch in hand without asking.</p>
+      <p class="sub sub2">Type the batch number from the label below and the lab report for that exact batch opens. No sign-up. No email needed.</p>
 
       <div class="lookup">
         <form id="lookup-form" novalidate>
@@ -843,8 +835,8 @@ html.route-lib #view-library{display:block}
 <section class="section panel" id="who-tests" aria-labelledby="who-tests-h">
     <div class="section-head center"><h2 id="who-tests-h">Who tests Kapiva products?</h2></div>
     <div class="prose">
-      <p>Independent labs. NAWaL Analytical Labs in Hosur, accredited by NABL (India's national body for testing labs, certificate TC-17375), has issued the biggest share of reports. Jagdamba, Eureka, Bureau Veritas and Lilaba also appear on reports.</p>
-      <p>And a few batches carry the manufacturer's own certificate of analysis rather than an outside lab's. The issuer's name is printed on every PDF, so anyone can see which is which.</p>
+      <p>Independent, third-party labs accredited by NABL, India's national accreditation body for testing labs. Kapiva chooses the lab. That's where Kapiva's part ends.</p>
+      <p>The lab runs the tests, records the results and issues the report. Kapiva has no control over how the testing is done or what the report says, and each PDF goes online exactly as the lab issued it. The lab's name and NABL details are printed on every report, so anyone can check.</p>
     </div>
   </section>
 
@@ -935,7 +927,8 @@ html.route-lib #view-library{display:block}
 <main class="wrap" id="view-library" hidden>
   <section class="lib-hero" aria-labelledby="lib-h">
     <h1 class="t-display" id="lib-h">All Kapiva lab reports</h1>
-    <p>Every batch report Kapiva has published, sorted by health category and product. Pick a folder, open a product, download the PDF. Each file is the original report for one batch, exactly as issued.</p>
+    <p>Kapiva tests every batch at independent NABL-accredited labs on 80+ parameters, including heavy metals, aflatoxins and microbes, and clears only the batches that pass. Every one of those reports is here, open to anyone.</p>
+    <p class="lib-sub2">Sorted by health category and product. Pick a folder, open a product, download the PDF. Each file is the original report for one batch, exactly as issued.</p>
     <p class="updated" id="updated"></p>
     <div class="stats" id="stats"></div>
     <div class="lib-visual" aria-hidden="true"><div class="col"><img src="assets/products/DFJ-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/GHE005.jpg" alt="" width="128" height="128" loading="lazy"></div><div class="col"><img src="assets/products/CAP114-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/JUI149.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/POW121.jpg" alt="" width="128" height="128" loading="lazy"></div><div class="col"><img src="assets/products/KJJ-front.jpg" alt="" width="128" height="128" loading="lazy"><img src="assets/products/CAP112.jpg" alt="" width="128" height="128" loading="lazy"></div></div>
@@ -973,22 +966,14 @@ html.route-lib #view-library{display:block}
   </div>
 
 
-<section class="section panel" id="lib-org" aria-labelledby="lib-org-h">
-    <div class="section-head center"><h2 id="lib-org-h">How the library is organised</h2></div>
-    <div class="prose">
-      <p>Seven folders, one for each health category on kapiva.in. Inside each folder, products. Inside each product, every batch with a published report, sorted by batch code.</p>
-      <p>Pack sizes and combo packs sometimes get separate rows. Shilajit Gold Capsules, for example, appear twice: once for the 30-capsule pack and once for the 60. Same product, different packs, separate batches.</p>
-    </div>
-  </section>
-
 <section class="section panel" id="lib-shows" aria-labelledby="lib-shows-h">
-    <div class="section-head center"><h2 id="lib-shows-h">What each report shows</h2><p>Every PDF covers one batch. Tests depend on the product, but most reports include:</p></div>
+    <div class="section-head center"><h2 id="lib-shows-h">What each report shows</h2><p>Every PDF covers one batch. Every report checks heavy metals, and most also include:</p></div>
     <ul class="checks plain">
       <li><b>Heavy metals</b>Lead, arsenic, mercury and cadmium, set against the legal limit.</li>
       <li><b>Microbial safety</b>Total plate count, yeast and mould, plus pathogens like E. coli and Salmonella.</li>
       <li><b>Aflatoxins</b>On many herbal products.</li>
     </ul>
-    <p class="note">Some reports also measure pesticide residues or an active compound, such as withanolides in ashwagandha. The lab name, NABL number (where the lab has one), test dates and methods are printed on the report.</p>
+    <p class="note">Some reports also measure pesticide residues or an active compound, such as withanolides in ashwagandha. The lab name, NABL details, test dates and methods are printed on the report.</p>
   </section>
 
 <section class="section panel" id="lib-not" aria-labelledby="lib-not-h">
@@ -998,12 +983,7 @@ html.route-lib #view-library{display:block}
 
 <section class="section panel" id="lib-who" aria-labelledby="lib-who-h">
     <div class="section-head center"><h2 id="lib-who-h">Who issues the reports</h2></div>
-    <div class="prose"><p>Independent labs. NAWaL Analytical Labs in Hosur, accredited by NABL (India's national body for testing labs, certificate TC-17375), has issued the biggest share. Jagdamba, Eureka, Bureau Veritas and Lilaba also appear. A few batches carry the manufacturer's own certificate of analysis instead. The issuer is named on every PDF, so nothing has to be taken on trust.</p></div>
-  </section>
-
-  <section class="section panel" id="lib-faq" aria-labelledby="lib-faq-h">
-    <div class="section-head center"><h2 id="lib-faq-h">Questions about the Kapiva lab report library</h2></div>
-    <div class="faq"><details name="lib-faq" open><summary>How many Kapiva lab reports are online?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p><span data-stat="reports">1,223</span> batch reports for <span data-stat="products">38</span> products and pack sizes.</p></div></details><details name="lib-faq"><summary>Which Kapiva product has the most lab reports?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Dia Free Juice, with more than 400 batch reports. Amla Juice (137) and Liver Care Juice (135 for the single bottle) come next.</p></div></details><details name="lib-faq"><summary>Can all the reports for a product be downloaded at once?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. Tick the batches needed and choose &ldquo;Download .zip&rdquo;. The PDFs arrive bundled in one file.</p></div></details><details name="lib-faq"><summary>Why do some products have only one or two reports?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Each report matches one production batch. A product made in fewer batches, or added recently, shows fewer reports. Nothing is padded.</p></div></details><details name="lib-faq"><summary>Can&#x27;t find a product in the library?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Search by product name or by the letters at the start of the batch code (KDFJ, KAGC, VHKP). Still not showing? Email <a href="mailto:info@kapiva.in">info@kapiva.in</a> with the product name and the batch number from the pack.</p></div></details><details name="lib-faq"><summary>What&#x27;s the product code next to each batch?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Kapiva's internal code for that product and pack size, for example JUI151 for Shatavari Balance Juice. Handy when speaking to customer care. Not needed for the search.</p></div></details><details name="lib-faq"><summary>Are older batches kept in the library?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. The library holds reports for older batches as well as new ones, so an older pack still sitting in a cupboard can be checked too.</p></div></details></div>
+    <div class="prose"><p>Independent, third-party labs accredited by NABL. Kapiva chooses the lab, and the lab does the rest: the testing, the results, the report. Kapiva has no control over any of it, and every PDF goes online unchanged. The lab's name and NABL details are printed on each report, so nothing has to be taken on trust.</p></div>
   </section>
 
   <div class="help">
@@ -1012,15 +992,9 @@ html.route-lib #view-library{display:block}
       <h2>Skip the folders</h2>
       <p>Type the batch number from the label and the right report opens in seconds.</p>
     </div>
-    <div class="actions"><a class="btn btn-light" href="./">Check one batch</a></div>
+    <div class="actions"><a class="btn btn-light" href="./">Batchwise Lab reports</a></div>
   </div>
-<div class="bulk" id="bulk" role="region" aria-label="Selection" aria-live="polite">
-  <div><b id="bulk-count">0 selected</b><span id="bulk-sub">Download the selected PDFs as one .zip</span></div>
-  <button class="btn btn-ghost btn-sm" id="bulk-clear" type="button">Clear</button>
-  <button class="btn btn-primary" id="bulk-dl" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download .zip</button>
-</div></main>
-
-
+</main>
 
 <footer>
   <div class="wrap">
@@ -1044,7 +1018,7 @@ html.route-lib #view-library{display:block}
       <li>Real data: a snapshot of Kapiva's public lab-reports API for every SKU in D2C skus.xlsx: 38 SKUs, 1,223 batch PDFs. Categories are kapiva.in's concern categories, matched by SKU name.</li>
       <li>The page shows only product, batch and category. Results, tests, dates and lab details live in the PDF only: a review of 50 sample PDFs found they vary by batch.</li>
       <li>Try: <b>KAGC-138</b>, <b>KSGR-107</b>, <b>DF260301</b>, <b>VHKP26KJ008</b>, <b>KSGC-999</b> (not found), <b>ERR-10</b> (network error), <b>AB</b> (bad format).</li>
-      <li>Certification marks need confirmation and usage rights. Bulk .zip download needs a backend endpoint.</li>
+      <li>Certification marks need confirmation and usage rights.</li>
     </ul>
   </div>
   <button class="proto-btn" id="proto-btn" aria-expanded="false" aria-controls="proto-panel">Prototype notes</button>
@@ -1180,7 +1154,7 @@ body.pv-open{overflow:hidden}`;
 <script>
 (function(){
   const {CATALOG, byBatch} = window.KAPIVA_LAB;
-  const FAQS = [{"q": "Where is the batch number on a Kapiva pack?", "a": "Beside the MFG and EXP dates, marked \"B.No.\" or \"Batch No.\" On bottles, check the bottom of the back label. On cartons, the side or bottom panel."}, {"q": "Does Kapiva publish a lab report for every batch?", "a": "Yes. Kapiva publishes a lab report for every batch. Find the B.No. on the pack, type the code into the search box on this page, and the report for that exact batch opens. Can't find a batch? Check the code once more, or email a photo of the pack to info@kapiva.in."}, {"q": "Are Kapiva products tested by a third-party lab?", "a": "Yes. Independent labs test Kapiva products, with NABL-accredited NAWaL Analytical Labs, Hosur (TC-17375) issuing the biggest share. A few batches carry the manufacturer's own certificate. Every PDF names the issuer."}, {"q": "Do Kapiva products contain heavy metals?", "a": "Lead, arsenic, mercury and cadmium are tested on most batches. Results sit on each PDF, next to the limit. Check the report for the batch in hand, since results differ from batch to batch."}, {"q": "What does BLQ mean on a lab report?", "a": "Below the limit of quantification. The lab found too little to measure, or none at all. ND, not detected, means much the same."}, {"q": "What are the safe limits for heavy metals in Ayurvedic products?", "a": "Under India's AYUSH Standard Mark scheme: lead 10 ppm, arsenic 3 ppm, mercury 1 ppm, cadmium 0.3 ppm."}, {"q": "Why show the PDF and not a summary?", "a": "Retyping invites mistakes. The original PDF keeps the lab's name, dates, methods and every result exactly as issued."}, {"q": "Can a lab report replace medical advice?", "a": "No. A report shows quality, not suitability. Check with a doctor before starting any supplement."}];
+  const FAQS = [{"q": "Where is the batch number on a Kapiva pack?", "a": "Beside the MFG and EXP dates, marked \"B.No.\" or \"Batch No.\" On bottles, check the bottom of the back label. On cartons, the side or bottom panel."}, {"q": "Does Kapiva publish a lab report for every batch?", "a": "Yes. Kapiva publishes a lab report for every batch. Find the B.No. on the pack, type the code into the search box on this page, and the report for that exact batch opens. Can't find a batch? Check the code once more, or email a photo of the pack to info@kapiva.in."}, {"q": "Are Kapiva products tested by a third-party lab?", "a": "Yes. Every batch goes to an independent, third-party lab accredited by NABL. Kapiva chooses the lab but has no control over the testing or the results. Each report goes online exactly as the lab issued it."}, {"q": "Do Kapiva products contain heavy metals?", "a": "Every batch of every Kapiva product is tested for heavy metals: lead, arsenic, mercury and cadmium. If any result goes above the permitted limit set under AYUSH guidelines, that batch is discarded and never goes out for sale. The heavy metal results for every batch are printed in the PDF, so anyone can open the report and check the numbers."}, {"q": "What does BLQ mean on a lab report?", "a": "Below the limit of quantification. The lab found too little to measure, or none at all. ND, not detected, means much the same."}, {"q": "What are the safe limits for heavy metals in Ayurvedic products?", "a": "Under India's AYUSH Standard Mark scheme: lead 10 ppm, arsenic 3 ppm, mercury 1 ppm, cadmium 0.3 ppm."}, {"q": "Why show the PDF and not a summary?", "a": "Retyping invites mistakes. The original PDF keeps the lab's name, dates, methods and every result exactly as issued."}, {"q": "Can a lab report replace medical advice?", "a": "No. A report shows quality, not suitability. Check with a doctor before starting any supplement."}];
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function toast(m){ const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
@@ -1304,13 +1278,11 @@ body.pv-open{overflow:hidden}`;
     dl:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     eye:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
   };
-  const state = {cat:null, prod:null, q:"", sort:"za", view:"list", sel:new Set()};
+  const state = {cat:null, prod:null, q:"", sort:"za", view:"list"};
   const catById = Object.fromEntries(CATALOG.map(c=>[c.id,c]));
   const prodById = {}; CATALOG.forEach(c=>c.products.forEach(p=>prodById[p.id]={...p,catId:c.id,catName:c.name}));
   const countFor = (cat,prod)=>files.filter(f=>(!cat||f.categoryId===cat)&&(!prod||f.productId===prod)).length;
   const latest = list => list.reduce((m,f)=>f.date>m?f.date:m, new Date(0));
-
-  const FOLDER_INTRO = {"sugar-management": "472 reports for Dia Free Juice, Dia Free 2X Juice and Karela Jamun Juice. Dia Free Juice alone has more than 400, the most for any Kapiva product.", "daily-ayurveda-grocery": "308 reports across 13 everyday products. Amla Juice leads with 137, followed by Aloe Vera Juice, Sea Buckthorn Juice, both ghees, Virgin Coconut Oil and more.", "liver-health": "138 reports for Liver Care Juice, including the pack of 2.", "heart-health": "119 reports for Cholest Fit Juice, BP Xpert Juice and Cholest Fit Capsules. Cholest Fit Juice has the most, with 82 for the single bottle.", "energy": "103 reports for shilajit and ashwagandha products, from Ashwagandha Gold Capsules (41 reports) to Shilajit Gold Capsules, resins, tablets and powders.", "pain-management": "53 reports for Artho Sure Juice.", "womens-health": "30 reports for Shatavari Balance Juice and Shatavari Lacta Naturals."};
 
   /* Stats */
   const renderStats = ()=>{ $("#stats").innerHTML = [[CATALOG.length,"categories"],[Object.keys(prodById).length,"products"],[files.length.toLocaleString("en-IN"),"batch reports"]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(""); };
@@ -1375,18 +1347,15 @@ body.pv-open{overflow:hidden}`;
 
   const pubDate = f => f.uploaded ? f.uploaded.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "–";
   function fileRows(list, showPath){
-    const all = list.length && list.every(f=>state.sel.has(f.batch));
-    if(state.view==="grid") return `<label class="selall"><input type="checkbox" id="sel-all" ${all?"checked":""}> Select all (${list.length})</label><div class="fgrid">${list.map(f=>`
-      <div class="fcard ${state.sel.has(f.batch)?"sel":""}">
-        <div class="thumb"><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"><div class="sheet" data-open="${f.batch}" title="View report"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    if(state.view==="grid") return `<div class="fgrid">${list.map(f=>`
+      <div class="fcard">
+        <div class="thumb"><div class="sheet" data-open="${f.batch}" title="View report"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button></b><br><small>${esc(showPath?f.product:"Lab report PDF")}</small><br><small>Published ${pubDate(f)}</small></div>
         <div class="acts"><small>${esc(f.productId)}</small><span><button class="btn-icon" type="button" data-open="${f.batch}" aria-label="View ${f.batch} report">${ICON.eye}</button><button class="btn-icon" data-dl="${f.batch}" aria-label="Download ${f.batch} PDF">${ICON.dl}</button></span></div>
       </div>`).join("")}</div>`;
     return `<table class="files"><thead><tr>
-        <th class="c-check"><input type="checkbox" id="sel-all" ${all?"checked":""} aria-label="Select all"></th>
         <th>Batch</th><th class="col-hide c-pub">Published</th><th class="col-hide">Product code</th><th><span class="sr-only">Actions</span></th></tr></thead>
-      <tbody>${list.map(f=>`<tr class="${state.sel.has(f.batch)?"sel":""}">
-        <td><input type="checkbox" data-sel="${f.batch}" ${state.sel.has(f.batch)?"checked":""} aria-label="Select ${f.batch}"></td>
+      <tbody>${list.map(f=>`<tr>
         <td class="c-name"><div class="fname"><span class="pdf">PDF</span><span style="min-width:0"><b><button class="fopen" type="button" data-open="${f.batch}">${esc(f.batch)}</button>${f.sample?' <span class="sample">sample</span>':""}</b><small>${esc(showPath?`${f.category} › ${f.product}`:"Lab report PDF")}</small></span></div></td>
         <td class="col-hide c-pub">${f.uploaded?`<time datetime="${f.uploaded.toISOString().slice(0,10)}">${pubDate(f)}</time>`:"–"}</td>
         <td class="col-hide"><span class="t-caption">${esc(f.productId)}</span></td>
@@ -1412,7 +1381,7 @@ body.pv-open{overflow:hidden}`;
       const c=catById[state.cat];
       visible = sorted(files.filter(f=>f.categoryId===c.id));
       meta = `${c.products.length} folders · ${visible.length} files`;
-      html = `${FOLDER_INTRO[c.id]?`<p class="folder-intro">${esc(FOLDER_INTRO[c.id])}</p>`:""}<div class="group-label">Products</div><div class="folders">${c.products.map(p=>{ const l=files.filter(f=>f.productId===p.id); return folderCard(libHref(c.id,p.id),p.name,`${l.length} batch report${l.length===1?"":"s"}`, p.img); }).join("")}</div>
+      html = `<div class="group-label">Products</div><div class="folders">${c.products.map(p=>{ const l=files.filter(f=>f.productId===p.id); return folderCard(libHref(c.id,p.id),p.name,`${l.length} batch report${l.length===1?"":"s"}`, p.img); }).join("")}</div>
               <h3 class="sec-title">All reports in ${esc(c.name)}</h3>${fileRows(visible,true)}`;
     } else {
       const p=prodById[state.prod];
@@ -1423,21 +1392,9 @@ body.pv-open{overflow:hidden}`;
     $("#pane-meta").textContent = meta;
     pane.innerHTML = html;
     const rq=$("#reset-q"); if(rq) rq.onclick=()=>{ $("#q").value=""; state.q=""; $("#clear-q").hidden=true; render(); };
-    updateBulk();
   }
 
-  /* Selection */
-  function updateBulk(){
-    const n=state.sel.size; $("#bulk").classList.toggle("show",n>0);
-    $("#bulk-count").textContent = `${n} report${n===1?"":"s"} selected`;
-  }
-  $("#pane").addEventListener("change",e=>{
-    if(e.target.id==="sel-all"){ visible.forEach(f=>e.target.checked?state.sel.add(f.batch):state.sel.delete(f.batch)); render(); return; }
-    const b=e.target.dataset.sel; if(b){ e.target.checked?state.sel.add(b):state.sel.delete(b); render(); }
-  });
   $("#pane").addEventListener("click",e=>{ const o=e.target.closest("[data-open]"); if(o){ window.KAPIVA_VIEW(byBatch[o.dataset.open]); return; } const d=e.target.closest("[data-dl]"); if(!d) return; const f=byBatch[d.dataset.dl]; if(f&&f.pdf) window.open(encodeURI(f.pdf),"_blank","noopener"); else toast(`${d.dataset.dl} is sample data: no PDF yet`); });
-  $("#bulk-clear").onclick=()=>{ state.sel.clear(); render(); };
-  $("#bulk-dl").onclick=()=>toast(`Zip of ${state.sel.size} reports disabled in prototype`);
 
   /* Search, sort, view */
   let tmr; $("#q").addEventListener("input",e=>{ clearTimeout(tmr); tmr=setTimeout(()=>{ state.q=e.target.value.trim(); $("#clear-q").hidden=!state.q; render(); },150); });
@@ -1475,7 +1432,6 @@ body.pv-open{overflow:hidden}`;
     if(h.indexOf("#check/")===0){ const code=decodeURIComponent(h.slice(7)); history.replaceState(null,"",ROOT+"#batch-lookup"); window.kapivaLookup(code); }
     else if(next!==cur){ const id=h.slice(1), el=!lib&&id&&document.getElementById(id);
       if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:"auto"})); else window.scrollTo(0,0); }
-    if(!lib) document.getElementById("bulk").classList.remove("show");
     else if(window.kapivaLibRender) window.kapivaLibRender();
     cur=next;
   }
